@@ -1,0 +1,5 @@
+log10 of the level below which all candidates are pooled (357 series)
+ experiment  p median    q90  min
+        ETS 15  -94.5 -123.4 -140
+      ARIMA 16  -95.3 -105.9 -136
+      Cross 36  -58.2  -81.2 -117

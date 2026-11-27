@@ -1,0 +1,1589 @@
+==== Part A: size of the pooling test (rejection = pool smaller than p) ====
+ correction rho  p obs rejectPool pairRejection rejectFriedman poolSize factor
+        hac 0.0  5  48      0.056         0.007          0.064    4.939  1.026
+        hac 0.3  5  48      0.100         0.014          0.216    4.880  1.337
+        hac 0.6  5  48      0.251         0.042          0.594    4.665  1.915
+        hac 0.9  5  48      0.792         0.233          0.967    3.501  2.709
+        hac 0.0  5  96      0.043         0.005          0.043    4.952  1.022
+        hac 0.3  5  96      0.090         0.012          0.226    4.896  1.392
+        hac 0.6  5  96      0.204         0.033          0.586    4.735  2.022
+        hac 0.9  5  96      0.775         0.231          0.968    3.536  2.967
+        hac 0.0  5 160      0.040         0.005          0.043    4.955  1.024
+        hac 0.3  5 160      0.092         0.012          0.230    4.894  1.451
+        hac 0.6  5 160      0.180         0.028          0.579    4.776  2.242
+        hac 0.9  5 160      0.685         0.185          0.964    3.784  3.635
+        hac 0.0 15  48      0.045         0.001          0.047   14.943  1.007
+        hac 0.3 15  48      0.142         0.002          0.477   14.806  1.385
+        hac 0.6 15  48      0.404         0.011          0.957   14.266  2.027
+        hac 0.9 15  48      0.985         0.128          1.000    9.928  2.899
+        hac 0.0 15  96      0.054         0.001          0.051   14.937  1.008
+        hac 0.3 15  96      0.138         0.002          0.500   14.816  1.441
+        hac 0.6 15  96      0.362         0.009          0.954   14.360  2.140
+        hac 0.9 15  96      0.989         0.133          1.000    9.755  3.155
+        hac 0.0 15 160      0.035         0.001          0.047   14.948  1.008
+        hac 0.3 15 160      0.116         0.002          0.500   14.843  1.503
+        hac 0.6 15 160      0.285         0.006          0.961   14.533  2.381
+        hac 0.9 15 160      0.960         0.102          1.000   10.551  3.871
+       none 0.0  5  48      0.062         0.008          0.064    4.932  1.000
+       none 0.3  5  48      0.198         0.030          0.216    4.750  1.000
+       none 0.6  5  48      0.585         0.138          0.594    4.040  1.000
+       none 0.9  5  48      0.966         0.476          0.967    2.466  1.000
+       none 0.0  5  96      0.045         0.006          0.043    4.948  1.000
+       none 0.3  5  96      0.212         0.033          0.226    4.730  1.000
+       none 0.6  5  96      0.577         0.136          0.586    4.057  1.000
+       none 0.9  5  96      0.963         0.494          0.968    2.416  1.000
+       none 0.0  5 160      0.043         0.005          0.043    4.952  1.000
+       none 0.3  5 160      0.216         0.035          0.230    4.726  1.000
+       none 0.6  5 160      0.561         0.135          0.579    4.069  1.000
+       none 0.9  5 160      0.959         0.493          0.964    2.413  1.000
+       none 0.0 15  48      0.046         0.001          0.047   14.941  1.000
+       none 0.3 15  48      0.393         0.010          0.477   14.287  1.000
+       none 0.6 15  48      0.918         0.075          0.957   11.486  1.000
+       none 0.9 15  48      1.000         0.383          1.000    5.363  1.000
+       none 0.0 15  96      0.056         0.001          0.051   14.934  1.000
+       none 0.3 15  96      0.386         0.010          0.500   14.279  1.000
+       none 0.6 15  96      0.915         0.076          0.954   11.456  1.000
+       none 0.9 15  96      1.000         0.404          1.000    5.002  1.000
+       none 0.0 15 160      0.036         0.001          0.047   14.947  1.000
+       none 0.3 15 160      0.402         0.011          0.500   14.277  1.000
+       none 0.6 15 160      0.915         0.077          0.961   11.328  1.000
+       none 0.9 15 160      1.000         0.411          1.000    4.861  1.000
+
+==== Part B: excluded replications ====
+ scenario obs replications excluded redraws repsWithRedraw parameterRedraws
+      ANA  60         1000        0       0              0                0
+      ANA 160         1000        0       4              4                0
+     AAdA  60         1000        0      24             19                0
+     AAdA 160         1000        2     195            128                0
+      MAM  60         1000        0      18             18                0
+      MAM 160         1000        0     572            263                0
+  MAM-out  60         1000        0      18             18                0
+  MAM-out 160         1000        0     572            263                0
+  airline  60         1000        0     145            114                0
+  airline 160         1000        0    1023            455                0
+         failures
+                 
+                 
+                 
+ non-finite pAICc
+                 
+                 
+                 
+                 
+                 
+                 
+
+==== Part B: pools ====
+ scenario obs extra correction    n  p poolSize factor oracleIn eloOracleIn
+     AAdA  60     0        hac 1000 15    7.215  1.039    0.970       0.916
+     AAdA  60     0       none 1000 15    7.125  1.000    0.966       0.906
+     AAdA  60     5        hac 1000 20    8.042  1.014    0.993       0.960
+     AAdA  60     5       none 1000 20    8.002  1.000    0.993       0.958
+     AAdA  60    15        hac 1000 30    9.781  1.009    0.999       0.983
+     AAdA  60    15       none 1000 30    9.746  1.000    0.999       0.983
+     AAdA 160     0        hac  998 15    6.195  1.069    0.987       0.920
+     AAdA 160     0       none  998 15    6.102  1.000    0.987       0.908
+     AAdA 160     5        hac  998 20    6.871  1.027    0.998       0.966
+     AAdA 160     5       none  998 20    6.829  1.000    0.998       0.963
+     AAdA 160    15        hac  998 30    7.651  1.017    1.000       0.985
+     AAdA 160    15       none  998 30    7.627  1.000    1.000       0.983
+      ANA  60     0        hac 1000 15    6.720  1.047    1.000       0.808
+      ANA  60     0       none 1000 15    6.600  1.000    1.000       0.794
+      ANA  60     5        hac 1000 20    7.848  1.009    1.000       0.922
+      ANA  60     5       none 1000 20    7.819  1.000    1.000       0.921
+      ANA  60    15        hac 1000 30    9.563  1.002    1.000       0.984
+      ANA  60    15       none 1000 30    9.549  1.000    1.000       0.984
+      ANA 160     0        hac 1000 15    6.204  1.058    1.000       0.724
+      ANA 160     0       none 1000 15    6.076  1.000    1.000       0.709
+      ANA 160     5        hac 1000 20    7.371  1.011    1.000       0.909
+      ANA 160     5       none 1000 20    7.351  1.000    1.000       0.907
+      ANA 160    15        hac 1000 30    8.228  1.003    1.000       0.994
+      ANA 160    15       none 1000 30    8.224  1.000    1.000       0.994
+      MAM  60     0        hac 1000 15    6.587  1.043    1.000       0.959
+      MAM  60     0       none 1000 15    6.479  1.000    1.000       0.957
+      MAM  60     5        hac 1000 20    7.742  1.017    1.000       0.989
+      MAM  60     5       none 1000 20    7.692  1.000    1.000       0.986
+      MAM  60    15        hac 1000 30    9.377  1.013    1.000       0.999
+      MAM  60    15       none 1000 30    9.303  1.000    1.000       0.999
+      MAM 160     0        hac 1000 15    3.817  1.145    0.983       0.960
+      MAM 160     0       none 1000 15    3.674  1.000    0.980       0.956
+      MAM 160     5        hac 1000 20    4.563  1.117    0.983       0.970
+      MAM 160     5       none 1000 20    4.453  1.000    0.983       0.970
+      MAM 160    15        hac 1000 30    6.141  1.094    0.985       0.989
+      MAM 160    15       none 1000 30    5.929  1.000    0.983       0.988
+  MAM-out  60     0        hac 1000 13    6.234  1.052       NA       0.928
+  MAM-out  60     0       none 1000 13    6.146  1.000       NA       0.919
+  MAM-out  60     5        hac 1000 18    6.909  1.018       NA       0.972
+  MAM-out  60     5       none 1000 18    6.859  1.000       NA       0.968
+  MAM-out  60    15        hac 1000 28    8.611  1.014       NA       0.990
+  MAM-out  60    15       none 1000 28    8.522  1.000       NA       0.989
+  MAM-out 160     0        hac 1000 13    3.964  1.184       NA       0.652
+  MAM-out 160     0       none 1000 13    3.619  1.000       NA       0.607
+  MAM-out 160     5        hac 1000 18    4.878  1.135       NA       0.808
+  MAM-out 160     5       none 1000 18    4.589  1.000       NA       0.758
+  MAM-out 160    15        hac 1000 28    5.981  1.101       NA       0.943
+  MAM-out 160    15       none 1000 28    5.782  1.000       NA       0.919
+  airline  60     0        hac 1000 15    6.871  1.055       NA       0.864
+  airline  60     0       none 1000 15    6.740  1.000       NA       0.852
+  airline  60     5        hac 1000 20    7.714  1.020       NA       0.941
+  airline  60     5       none 1000 20    7.669  1.000       NA       0.939
+  airline  60    15        hac 1000 30    8.770  1.011       NA       0.989
+  airline  60    15       none 1000 30    8.727  1.000       NA       0.989
+  airline 160     0        hac 1000 15    5.849  1.126       NA       0.930
+  airline 160     0       none 1000 15    5.685  1.000       NA       0.917
+  airline 160     5        hac 1000 20    6.553  1.069       NA       0.968
+  airline 160     5       none 1000 20    6.468  1.000       NA       0.959
+  airline 160    15        hac 1000 30    7.456  1.039       NA       0.985
+  airline 160    15       none 1000 30    7.417  1.000       NA       0.984
+ falseInclusion falseExclusion poorInclusion jaccard
+          0.446          0.030            NA   0.788
+          0.440          0.034            NA   0.782
+          0.371          0.007         0.038   0.821
+          0.369          0.007         0.037   0.820
+          0.303          0.001         0.094   0.790
+          0.302          0.001         0.092   0.790
+          0.372          0.013            NA   0.754
+          0.365          0.013            NA   0.744
+          0.309          0.002         0.000   0.801
+          0.307          0.002         0.000   0.796
+          0.229          0.000         0.000   0.854
+          0.229          0.000         0.000   0.852
+          0.320          0.041            NA   0.779
+          0.312          0.047            NA   0.774
+          0.286          0.007         0.021   0.846
+          0.285          0.007         0.019   0.844
+          0.243          0.000         0.071   0.840
+          0.243          0.000         0.070   0.840
+          0.277          0.040            NA   0.748
+          0.268          0.045            NA   0.737
+          0.258          0.005         0.000   0.861
+          0.257          0.005         0.000   0.859
+          0.194          0.000         0.000   0.957
+          0.193          0.000         0.000   0.957
+          0.354          0.006            NA   0.733
+          0.346          0.006            NA   0.726
+          0.319          0.001         0.023   0.803
+          0.316          0.001         0.022   0.800
+          0.263          0.000         0.055   0.827
+          0.261          0.000         0.052   0.825
+          0.141          0.009            NA   0.760
+          0.130          0.010            NA   0.745
+          0.143          0.009         0.000   0.715
+          0.137          0.009         0.000   0.714
+          0.148          0.007         0.000   0.692
+          0.141          0.009         0.000   0.682
+             NA             NA            NA   0.839
+             NA             NA            NA   0.828
+             NA             NA         0.046   0.866
+             NA             NA         0.042   0.866
+             NA             NA         0.106   0.787
+             NA             NA         0.102   0.789
+             NA             NA            NA   0.603
+             NA             NA            NA   0.593
+             NA             NA         0.000   0.679
+             NA             NA         0.000   0.649
+             NA             NA         0.001   0.825
+             NA             NA         0.001   0.796
+             NA             NA            NA   0.768
+             NA             NA            NA   0.757
+             NA             NA         0.012   0.826
+             NA             NA         0.011   0.822
+             NA             NA         0.032   0.829
+             NA             NA         0.029   0.830
+             NA             NA            NA   0.735
+             NA             NA            NA   0.723
+             NA             NA         0.000   0.779
+             NA             NA         0.000   0.769
+             NA             NA         0.000   0.819
+             NA             NA         0.000   0.813
+
+==== Part B: accuracy (relative to IC Selection, geometric mean) ====
+ scenario obs extra correction          method meanRMSSE medianRMSSE relGeo
+     AAdA  60     0        hac    IC Selection     0.739       0.629  1.000
+     AAdA  60     0        hac      IC Weights     0.722       0.610  0.979
+     AAdA  60     0        hac            Mean     1.088       0.994  1.624
+     AAdA  60     0        hac          Median     0.823       0.710  1.134
+     AAdA  60     0        hac       Pool Mean     0.706       0.611  0.968
+     AAdA  60     0        hac     Pool Median     0.721       0.623  0.984
+     AAdA  60     0        hac Pool IC Weights     0.722       0.610  0.979
+     AAdA  60     0       none    IC Selection     0.739       0.629  1.000
+     AAdA  60     0       none      IC Weights     0.722       0.610  0.979
+     AAdA  60     0       none            Mean     1.088       0.994  1.624
+     AAdA  60     0       none          Median     0.823       0.710  1.134
+     AAdA  60     0       none       Pool Mean     0.706       0.611  0.967
+     AAdA  60     0       none     Pool Median     0.719       0.621  0.982
+     AAdA  60     0       none Pool IC Weights     0.722       0.610  0.979
+     AAdA  60     5        hac    IC Selection     0.739       0.629  1.000
+     AAdA  60     5        hac      IC Weights     0.723       0.610  0.979
+     AAdA  60     5        hac            Mean     1.623       1.499  2.421
+     AAdA  60     5        hac          Median     1.427       1.281  2.058
+     AAdA  60     5        hac       Pool Mean     0.717       0.613  0.976
+     AAdA  60     5        hac     Pool Median     0.722       0.623  0.987
+     AAdA  60     5        hac Pool IC Weights     0.723       0.610  0.979
+     AAdA  60     5       none    IC Selection     0.739       0.629  1.000
+     AAdA  60     5       none      IC Weights     0.723       0.610  0.979
+     AAdA  60     5       none            Mean     1.623       1.499  2.421
+     AAdA  60     5       none          Median     1.427       1.281  2.058
+     AAdA  60     5       none       Pool Mean     0.717       0.614  0.977
+     AAdA  60     5       none     Pool Median     0.722       0.623  0.987
+     AAdA  60     5       none Pool IC Weights     0.723       0.610  0.979
+     AAdA  60    15        hac    IC Selection     0.739       0.629  1.000
+     AAdA  60    15        hac      IC Weights     0.723       0.610  0.979
+     AAdA  60    15        hac            Mean     1.762       1.667  2.657
+     AAdA  60    15        hac          Median     1.735       1.616  2.580
+     AAdA  60    15        hac       Pool Mean     0.768       0.649  1.043
+     AAdA  60    15        hac     Pool Median     0.748       0.631  1.010
+     AAdA  60    15        hac Pool IC Weights     0.723       0.610  0.979
+     AAdA  60    15       none    IC Selection     0.739       0.629  1.000
+     AAdA  60    15       none      IC Weights     0.723       0.610  0.979
+     AAdA  60    15       none            Mean     1.762       1.667  2.657
+     AAdA  60    15       none          Median     1.735       1.616  2.580
+     AAdA  60    15       none       Pool Mean     0.767       0.647  1.041
+     AAdA  60    15       none     Pool Median     0.748       0.631  1.010
+     AAdA  60    15       none Pool IC Weights     0.723       0.610  0.979
+     AAdA 160     0        hac    IC Selection     0.659       0.541  1.000
+     AAdA 160     0        hac      IC Weights     0.653       0.543  0.995
+     AAdA 160     0        hac            Mean     1.119       1.023  1.868
+     AAdA 160     0        hac          Median     0.765       0.641  1.170
+     AAdA 160     0        hac       Pool Mean     0.650       0.540  0.997
+     AAdA 160     0        hac     Pool Median     0.657       0.544  1.002
+     AAdA 160     0        hac Pool IC Weights     0.653       0.543  0.995
+     AAdA 160     0       none    IC Selection     0.659       0.541  1.000
+     AAdA 160     0       none      IC Weights     0.653       0.543  0.995
+     AAdA 160     0       none            Mean     1.119       1.023  1.868
+     AAdA 160     0       none          Median     0.765       0.641  1.170
+     AAdA 160     0       none       Pool Mean     0.651       0.540  0.997
+     AAdA 160     0       none     Pool Median     0.658       0.544  1.003
+     AAdA 160     0       none Pool IC Weights     0.653       0.543  0.995
+     AAdA 160     5        hac    IC Selection     0.659       0.541  1.000
+     AAdA 160     5        hac      IC Weights     0.653       0.543  0.995
+     AAdA 160     5        hac            Mean     1.661       1.508  2.760
+     AAdA 160     5        hac          Median     1.715       1.548  2.761
+     AAdA 160     5        hac       Pool Mean     0.652       0.543  1.001
+     AAdA 160     5        hac     Pool Median     0.658       0.544  1.003
+     AAdA 160     5        hac Pool IC Weights     0.653       0.543  0.995
+     AAdA 160     5       none    IC Selection     0.659       0.541  1.000
+     AAdA 160     5       none      IC Weights     0.653       0.543  0.995
+     AAdA 160     5       none            Mean     1.661       1.508  2.760
+     AAdA 160     5       none          Median     1.715       1.548  2.761
+     AAdA 160     5       none       Pool Mean     0.653       0.545  1.002
+     AAdA 160     5       none     Pool Median     0.658       0.544  1.003
+     AAdA 160     5       none Pool IC Weights     0.653       0.543  0.995
+     AAdA 160    15        hac    IC Selection     0.659       0.541  1.000
+     AAdA 160    15        hac      IC Weights     0.653       0.543  0.995
+     AAdA 160    15        hac            Mean     1.813       1.689  3.056
+     AAdA 160    15        hac          Median     1.971       1.827  3.291
+     AAdA 160    15        hac       Pool Mean     0.656       0.556  1.008
+     AAdA 160    15        hac     Pool Median     0.659       0.548  1.005
+     AAdA 160    15        hac Pool IC Weights     0.653       0.543  0.995
+     AAdA 160    15       none    IC Selection     0.659       0.541  1.000
+     AAdA 160    15       none      IC Weights     0.653       0.543  0.995
+     AAdA 160    15       none            Mean     1.813       1.689  3.056
+     AAdA 160    15       none          Median     1.971       1.827  3.291
+     AAdA 160    15       none       Pool Mean     0.656       0.556  1.009
+     AAdA 160    15       none     Pool Median     0.659       0.549  1.005
+     AAdA 160    15       none Pool IC Weights     0.653       0.543  0.995
+      ANA  60     0        hac    IC Selection     0.559       0.513  1.000
+      ANA  60     0        hac      IC Weights     0.558       0.517  0.998
+      ANA  60     0        hac            Mean     0.945       0.905  1.803
+      ANA  60     0        hac          Median     0.620       0.565  1.106
+      ANA  60     0        hac       Pool Mean     0.570       0.518  1.016
+      ANA  60     0        hac     Pool Median     0.571       0.519  1.018
+      ANA  60     0        hac Pool IC Weights     0.558       0.517  0.998
+      ANA  60     0       none    IC Selection     0.559       0.513  1.000
+      ANA  60     0       none      IC Weights     0.558       0.517  0.998
+      ANA  60     0       none            Mean     0.945       0.905  1.803
+      ANA  60     0       none          Median     0.620       0.565  1.106
+      ANA  60     0       none       Pool Mean     0.570       0.519  1.016
+      ANA  60     0       none     Pool Median     0.572       0.519  1.018
+      ANA  60     0       none Pool IC Weights     0.558       0.517  0.998
+      ANA  60     5        hac    IC Selection     0.559       0.513  1.000
+      ANA  60     5        hac      IC Weights     0.558       0.517  0.998
+      ANA  60     5        hac            Mean     1.494       1.412  2.797
+      ANA  60     5        hac          Median     1.208       1.151  2.248
+      ANA  60     5        hac       Pool Mean     0.575       0.524  1.021
+      ANA  60     5        hac     Pool Median     0.573       0.522  1.019
+      ANA  60     5        hac Pool IC Weights     0.558       0.517  0.998
+      ANA  60     5       none    IC Selection     0.559       0.513  1.000
+      ANA  60     5       none      IC Weights     0.558       0.517  0.998
+      ANA  60     5       none            Mean     1.494       1.412  2.797
+      ANA  60     5       none          Median     1.208       1.151  2.248
+      ANA  60     5       none       Pool Mean     0.574       0.523  1.020
+      ANA  60     5       none     Pool Median     0.571       0.522  1.017
+      ANA  60     5       none Pool IC Weights     0.558       0.517  0.998
+      ANA  60    15        hac    IC Selection     0.559       0.513  1.000
+      ANA  60    15        hac      IC Weights     0.558       0.517  0.998
+      ANA  60    15        hac            Mean     1.630       1.569  3.091
+      ANA  60    15        hac          Median     1.474       1.420  2.798
+      ANA  60    15        hac       Pool Mean     0.601       0.540  1.061
+      ANA  60    15        hac     Pool Median     0.582       0.525  1.029
+      ANA  60    15        hac Pool IC Weights     0.558       0.517  0.998
+      ANA  60    15       none    IC Selection     0.559       0.513  1.000
+      ANA  60    15       none      IC Weights     0.558       0.517  0.998
+      ANA  60    15       none            Mean     1.630       1.569  3.091
+      ANA  60    15       none          Median     1.474       1.420  2.798
+      ANA  60    15       none       Pool Mean     0.600       0.540  1.060
+      ANA  60    15       none     Pool Median     0.582       0.525  1.029
+      ANA  60    15       none Pool IC Weights     0.558       0.517  0.998
+      ANA 160     0        hac    IC Selection     0.519       0.474  1.000
+      ANA 160     0        hac      IC Weights     0.520       0.474  1.001
+      ANA 160     0        hac            Mean     0.929       0.875  1.888
+      ANA 160     0        hac          Median     0.544       0.501  1.043
+      ANA 160     0        hac       Pool Mean     0.525       0.481  1.011
+      ANA 160     0        hac     Pool Median     0.525       0.477  1.009
+      ANA 160     0        hac Pool IC Weights     0.520       0.474  1.001
+      ANA 160     0       none    IC Selection     0.519       0.474  1.000
+      ANA 160     0       none      IC Weights     0.520       0.474  1.001
+      ANA 160     0       none            Mean     0.929       0.875  1.888
+      ANA 160     0       none          Median     0.544       0.501  1.043
+      ANA 160     0       none       Pool Mean     0.525       0.482  1.010
+      ANA 160     0       none     Pool Median     0.525       0.478  1.008
+      ANA 160     0       none Pool IC Weights     0.520       0.474  1.001
+      ANA 160     5        hac    IC Selection     0.519       0.474  1.000
+      ANA 160     5        hac      IC Weights     0.520       0.474  1.001
+      ANA 160     5        hac            Mean     1.507       1.398  3.011
+      ANA 160     5        hac          Median     1.320       1.176  2.586
+      ANA 160     5        hac       Pool Mean     0.525       0.480  1.011
+      ANA 160     5        hac     Pool Median     0.525       0.476  1.010
+      ANA 160     5        hac Pool IC Weights     0.520       0.474  1.001
+      ANA 160     5       none    IC Selection     0.519       0.474  1.000
+      ANA 160     5       none      IC Weights     0.520       0.474  1.001
+      ANA 160     5       none            Mean     1.507       1.398  3.011
+      ANA 160     5       none          Median     1.320       1.176  2.586
+      ANA 160     5       none       Pool Mean     0.525       0.481  1.011
+      ANA 160     5       none     Pool Median     0.525       0.476  1.010
+      ANA 160     5       none Pool IC Weights     0.520       0.474  1.001
+      ANA 160    15        hac    IC Selection     0.519       0.474  1.000
+      ANA 160    15        hac      IC Weights     0.520       0.474  1.001
+      ANA 160    15        hac            Mean     1.646       1.574  3.340
+      ANA 160    15        hac          Median     1.574       1.447  3.157
+      ANA 160    15        hac       Pool Mean     0.526       0.480  1.012
+      ANA 160    15        hac     Pool Median     0.524       0.475  1.008
+      ANA 160    15        hac Pool IC Weights     0.520       0.474  1.001
+      ANA 160    15       none    IC Selection     0.519       0.474  1.000
+      ANA 160    15       none      IC Weights     0.520       0.474  1.001
+      ANA 160    15       none            Mean     1.646       1.574  3.340
+      ANA 160    15       none          Median     1.574       1.447  3.157
+      ANA 160    15       none       Pool Mean     0.526       0.480  1.012
+      ANA 160    15       none     Pool Median     0.524       0.475  1.008
+      ANA 160    15       none Pool IC Weights     0.520       0.474  1.001
+      MAM  60     0        hac    IC Selection     0.694       0.614  1.000
+      MAM  60     0        hac      IC Weights     0.688       0.601  0.990
+      MAM  60     0        hac            Mean     1.252       1.163  1.905
+      MAM  60     0        hac          Median     0.984       0.866  1.400
+      MAM  60     0        hac       Pool Mean     0.739       0.642  1.071
+      MAM  60     0        hac     Pool Median     0.737       0.634  1.065
+      MAM  60     0        hac Pool IC Weights     0.688       0.601  0.990
+      MAM  60     0       none    IC Selection     0.694       0.614  1.000
+      MAM  60     0       none      IC Weights     0.688       0.601  0.990
+      MAM  60     0       none            Mean     1.252       1.163  1.905
+      MAM  60     0       none          Median     0.984       0.866  1.400
+      MAM  60     0       none       Pool Mean     0.736       0.641  1.068
+      MAM  60     0       none     Pool Median     0.735       0.636  1.064
+      MAM  60     0       none Pool IC Weights     0.688       0.601  0.990
+      MAM  60     5        hac    IC Selection     0.694       0.614  1.000
+      MAM  60     5        hac      IC Weights     0.688       0.601  0.990
+      MAM  60     5        hac            Mean     1.864       1.717  2.817
+      MAM  60     5        hac          Median     1.551       1.412  2.320
+      MAM  60     5        hac       Pool Mean     0.760       0.662  1.097
+      MAM  60     5        hac     Pool Median     0.754       0.653  1.090
+      MAM  60     5        hac Pool IC Weights     0.688       0.601  0.990
+      MAM  60     5       none    IC Selection     0.694       0.614  1.000
+      MAM  60     5       none      IC Weights     0.688       0.601  0.990
+      MAM  60     5       none            Mean     1.864       1.717  2.817
+      MAM  60     5       none          Median     1.551       1.412  2.320
+      MAM  60     5       none       Pool Mean     0.759       0.662  1.096
+      MAM  60     5       none     Pool Median     0.752       0.653  1.089
+      MAM  60     5       none Pool IC Weights     0.688       0.601  0.990
+      MAM  60    15        hac    IC Selection     0.694       0.614  1.000
+      MAM  60    15        hac      IC Weights     0.689       0.601  0.990
+      MAM  60    15        hac            Mean     2.055       1.909  3.143
+      MAM  60    15        hac          Median     2.041       1.815  3.072
+      MAM  60    15        hac       Pool Mean     0.819       0.704  1.171
+      MAM  60    15        hac     Pool Median     0.794       0.685  1.133
+      MAM  60    15        hac Pool IC Weights     0.689       0.601  0.990
+      MAM  60    15       none    IC Selection     0.694       0.614  1.000
+      MAM  60    15       none      IC Weights     0.689       0.601  0.990
+      MAM  60    15       none            Mean     2.055       1.909  3.143
+      MAM  60    15       none          Median     2.041       1.815  3.072
+      MAM  60    15       none       Pool Mean     0.815       0.703  1.168
+      MAM  60    15       none     Pool Median     0.792       0.682  1.131
+      MAM  60    15       none Pool IC Weights     0.689       0.601  0.990
+      MAM 160     0        hac    IC Selection     0.674       0.578  1.000
+      MAM 160     0        hac      IC Weights     0.672       0.578  0.998
+      MAM 160     0        hac            Mean     1.483       1.297  2.315
+      MAM 160     0        hac          Median     1.326       0.983  1.822
+      MAM 160     0        hac       Pool Mean     0.728       0.602  1.114
+      MAM 160     0        hac     Pool Median     0.692       0.598  1.043
+      MAM 160     0        hac Pool IC Weights     0.672       0.578  0.998
+      MAM 160     0       none    IC Selection     0.674       0.578  1.000
+      MAM 160     0       none      IC Weights     0.672       0.578  0.998
+      MAM 160     0       none            Mean     1.483       1.297  2.315
+      MAM 160     0       none          Median     1.326       0.983  1.822
+      MAM 160     0       none       Pool Mean     0.721       0.601  1.095
+      MAM 160     0       none     Pool Median     0.690       0.597  1.038
+      MAM 160     0       none Pool IC Weights     0.672       0.578  0.998
+      MAM 160     5        hac    IC Selection     0.674       0.578  1.000
+      MAM 160     5        hac      IC Weights     0.672       0.578  0.998
+      MAM 160     5        hac            Mean     2.077       1.874  3.232
+      MAM 160     5        hac          Median     2.168       1.871  3.292
+      MAM 160     5        hac       Pool Mean     0.748       0.613  1.153
+      MAM 160     5        hac     Pool Median     0.709       0.601  1.069
+      MAM 160     5        hac Pool IC Weights     0.672       0.578  0.998
+      MAM 160     5       none    IC Selection     0.674       0.578  1.000
+      MAM 160     5       none      IC Weights     0.672       0.578  0.998
+      MAM 160     5       none            Mean     2.077       1.874  3.232
+      MAM 160     5       none          Median     2.168       1.871  3.292
+      MAM 160     5       none       Pool Mean     0.743       0.613  1.142
+      MAM 160     5       none     Pool Median     0.701       0.601  1.061
+      MAM 160     5       none Pool IC Weights     0.672       0.578  0.998
+      MAM 160    15        hac    IC Selection     0.674       0.578  1.000
+      MAM 160    15        hac      IC Weights     0.672       0.578  0.998
+      MAM 160    15        hac            Mean     2.329       2.113  3.729
+      MAM 160    15        hac          Median     2.496       2.226  3.931
+      MAM 160    15        hac       Pool Mean     0.788       0.639  1.210
+      MAM 160    15        hac     Pool Median     0.763       0.631  1.148
+      MAM 160    15        hac Pool IC Weights     0.672       0.578  0.998
+      MAM 160    15       none    IC Selection     0.674       0.578  1.000
+      MAM 160    15       none      IC Weights     0.672       0.578  0.998
+      MAM 160    15       none            Mean     2.329       2.113  3.729
+      MAM 160    15       none          Median     2.496       2.226  3.931
+      MAM 160    15       none       Pool Mean     0.778       0.630  1.196
+      MAM 160    15       none     Pool Median     0.750       0.625  1.129
+      MAM 160    15       none Pool IC Weights     0.672       0.578  0.998
+  MAM-out  60     0        hac    IC Selection     0.895       0.744  1.000
+  MAM-out  60     0        hac      IC Weights     0.883       0.736  0.988
+  MAM-out  60     0        hac            Mean     1.390       1.295  1.680
+  MAM-out  60     0        hac          Median     1.277       1.157  1.484
+  MAM-out  60     0        hac       Pool Mean     0.849       0.729  0.962
+  MAM-out  60     0        hac     Pool Median     0.846       0.729  0.960
+  MAM-out  60     0        hac Pool IC Weights     0.883       0.736  0.988
+  MAM-out  60     0       none    IC Selection     0.895       0.744  1.000
+  MAM-out  60     0       none      IC Weights     0.883       0.736  0.988
+  MAM-out  60     0       none            Mean     1.390       1.295  1.680
+  MAM-out  60     0       none          Median     1.277       1.157  1.484
+  MAM-out  60     0       none       Pool Mean     0.848       0.727  0.961
+  MAM-out  60     0       none     Pool Median     0.846       0.729  0.961
+  MAM-out  60     0       none Pool IC Weights     0.883       0.736  0.988
+  MAM-out  60     5        hac    IC Selection     0.895       0.744  1.000
+  MAM-out  60     5        hac      IC Weights     0.883       0.736  0.988
+  MAM-out  60     5        hac            Mean     2.043       1.894  2.449
+  MAM-out  60     5        hac          Median     1.734       1.564  2.067
+  MAM-out  60     5        hac       Pool Mean     0.878       0.755  0.985
+  MAM-out  60     5        hac     Pool Median     0.863       0.734  0.971
+  MAM-out  60     5        hac Pool IC Weights     0.883       0.736  0.988
+  MAM-out  60     5       none    IC Selection     0.895       0.744  1.000
+  MAM-out  60     5       none      IC Weights     0.883       0.736  0.988
+  MAM-out  60     5       none            Mean     2.043       1.894  2.449
+  MAM-out  60     5       none          Median     1.734       1.564  2.067
+  MAM-out  60     5       none       Pool Mean     0.873       0.753  0.983
+  MAM-out  60     5       none     Pool Median     0.858       0.734  0.970
+  MAM-out  60     5       none Pool IC Weights     0.883       0.736  0.988
+  MAM-out  60    15        hac    IC Selection     0.895       0.744  1.000
+  MAM-out  60    15        hac      IC Weights     0.883       0.736  0.988
+  MAM-out  60    15        hac            Mean     2.186       2.028  2.653
+  MAM-out  60    15        hac          Median     2.164       1.942  2.598
+  MAM-out  60    15        hac       Pool Mean     1.018       0.851  1.129
+  MAM-out  60    15        hac     Pool Median     0.934       0.764  1.026
+  MAM-out  60    15        hac Pool IC Weights     0.883       0.736  0.988
+  MAM-out  60    15       none    IC Selection     0.895       0.744  1.000
+  MAM-out  60    15       none      IC Weights     0.883       0.736  0.988
+  MAM-out  60    15       none            Mean     2.186       2.028  2.653
+  MAM-out  60    15       none          Median     2.164       1.942  2.598
+  MAM-out  60    15       none       Pool Mean     1.009       0.847  1.121
+  MAM-out  60    15       none     Pool Median     0.929       0.764  1.023
+  MAM-out  60    15       none Pool IC Weights     0.883       0.736  0.988
+  MAM-out 160     0        hac    IC Selection     1.066       0.820  1.000
+  MAM-out 160     0        hac      IC Weights     1.060       0.819  0.996
+  MAM-out 160     0        hac            Mean     1.666       1.466  1.643
+  MAM-out 160     0        hac          Median     1.782       1.433  1.634
+  MAM-out 160     0        hac       Pool Mean     0.990       0.752  0.923
+  MAM-out 160     0        hac     Pool Median     1.015       0.749  0.932
+  MAM-out 160     0        hac Pool IC Weights     1.060       0.819  0.996
+  MAM-out 160     0       none    IC Selection     1.066       0.820  1.000
+  MAM-out 160     0       none      IC Weights     1.060       0.819  0.996
+  MAM-out 160     0       none            Mean     1.666       1.466  1.643
+  MAM-out 160     0       none          Median     1.782       1.433  1.634
+  MAM-out 160     0       none       Pool Mean     0.973       0.747  0.918
+  MAM-out 160     0       none     Pool Median     0.991       0.748  0.929
+  MAM-out 160     0       none Pool IC Weights     1.060       0.819  0.996
+  MAM-out 160     5        hac    IC Selection     1.066       0.820  1.000
+  MAM-out 160     5        hac      IC Weights     1.060       0.819  0.996
+  MAM-out 160     5        hac            Mean     2.285       2.064  2.247
+  MAM-out 160     5        hac          Median     2.315       2.046  2.266
+  MAM-out 160     5        hac       Pool Mean     0.984       0.746  0.919
+  MAM-out 160     5        hac     Pool Median     0.999       0.743  0.919
+  MAM-out 160     5        hac Pool IC Weights     1.060       0.819  0.996
+  MAM-out 160     5       none    IC Selection     1.066       0.820  1.000
+  MAM-out 160     5       none      IC Weights     1.060       0.819  0.996
+  MAM-out 160     5       none            Mean     2.285       2.064  2.247
+  MAM-out 160     5       none          Median     2.315       2.046  2.266
+  MAM-out 160     5       none       Pool Mean     0.971       0.745  0.913
+  MAM-out 160     5       none     Pool Median     0.981       0.743  0.914
+  MAM-out 160     5       none Pool IC Weights     1.060       0.819  0.996
+  MAM-out 160    15        hac    IC Selection     1.066       0.820  1.000
+  MAM-out 160    15        hac      IC Weights     1.060       0.819  0.996
+  MAM-out 160    15        hac            Mean     2.482       2.242  2.513
+  MAM-out 160    15        hac          Median     2.582       2.329  2.594
+  MAM-out 160    15        hac       Pool Mean     0.977       0.778  0.931
+  MAM-out 160    15        hac     Pool Median     0.959       0.741  0.909
+  MAM-out 160    15        hac Pool IC Weights     1.060       0.819  0.996
+  MAM-out 160    15       none    IC Selection     1.066       0.820  1.000
+  MAM-out 160    15       none      IC Weights     1.060       0.819  0.996
+  MAM-out 160    15       none            Mean     2.482       2.242  2.513
+  MAM-out 160    15       none          Median     2.582       2.329  2.594
+  MAM-out 160    15       none       Pool Mean     0.974       0.771  0.928
+  MAM-out 160    15       none     Pool Median     0.963       0.740  0.910
+  MAM-out 160    15       none Pool IC Weights     1.060       0.819  0.996
+  airline  60     0        hac    IC Selection     0.698       0.593  1.000
+  airline  60     0        hac      IC Weights     0.680       0.575  0.978
+  airline  60     0        hac            Mean     1.050       0.969  1.634
+  airline  60     0        hac          Median     0.801       0.703  1.171
+  airline  60     0        hac       Pool Mean     0.671       0.577  0.971
+  airline  60     0        hac     Pool Median     0.667       0.576  0.965
+  airline  60     0        hac Pool IC Weights     0.680       0.575  0.978
+  airline  60     0       none    IC Selection     0.698       0.593  1.000
+  airline  60     0       none      IC Weights     0.680       0.575  0.978
+  airline  60     0       none            Mean     1.050       0.969  1.634
+  airline  60     0       none          Median     0.801       0.703  1.171
+  airline  60     0       none       Pool Mean     0.671       0.576  0.971
+  airline  60     0       none     Pool Median     0.667       0.576  0.966
+  airline  60     0       none Pool IC Weights     0.680       0.575  0.978
+  airline  60     5        hac    IC Selection     0.698       0.593  1.000
+  airline  60     5        hac      IC Weights     0.680       0.575  0.978
+  airline  60     5        hac            Mean     1.550       1.414  2.381
+  airline  60     5        hac          Median     1.359       1.237  2.057
+  airline  60     5        hac       Pool Mean     0.684       0.582  0.980
+  airline  60     5        hac     Pool Median     0.674       0.580  0.972
+  airline  60     5        hac Pool IC Weights     0.680       0.575  0.978
+  airline  60     5       none    IC Selection     0.698       0.593  1.000
+  airline  60     5       none      IC Weights     0.680       0.575  0.978
+  airline  60     5       none            Mean     1.550       1.414  2.381
+  airline  60     5       none          Median     1.359       1.237  2.057
+  airline  60     5       none       Pool Mean     0.679       0.579  0.976
+  airline  60     5       none     Pool Median     0.670       0.576  0.968
+  airline  60     5       none Pool IC Weights     0.680       0.575  0.978
+  airline  60    15        hac    IC Selection     0.699       0.593  1.000
+  airline  60    15        hac      IC Weights     0.680       0.575  0.978
+  airline  60    15        hac            Mean     1.711       1.600  2.664
+  airline  60    15        hac          Median     1.701       1.578  2.623
+  airline  60    15        hac       Pool Mean     0.706       0.599  1.008
+  airline  60    15        hac     Pool Median     0.688       0.581  0.982
+  airline  60    15        hac Pool IC Weights     0.680       0.575  0.978
+  airline  60    15       none    IC Selection     0.699       0.593  1.000
+  airline  60    15       none      IC Weights     0.680       0.575  0.978
+  airline  60    15       none            Mean     1.711       1.600  2.664
+  airline  60    15       none          Median     1.701       1.578  2.623
+  airline  60    15       none       Pool Mean     0.704       0.599  1.006
+  airline  60    15       none     Pool Median     0.686       0.581  0.981
+  airline  60    15       none Pool IC Weights     0.680       0.575  0.978
+  airline 160     0        hac    IC Selection     0.620       0.531  1.000
+  airline 160     0        hac      IC Weights     0.616       0.532  0.994
+  airline 160     0        hac            Mean     1.026       0.936  1.768
+  airline 160     0        hac          Median     0.795       0.683  1.290
+  airline 160     0        hac       Pool Mean     0.635       0.536  1.015
+  airline 160     0        hac     Pool Median     0.620       0.528  0.996
+  airline 160     0        hac Pool IC Weights     0.616       0.532  0.994
+  airline 160     0       none    IC Selection     0.620       0.531  1.000
+  airline 160     0       none      IC Weights     0.616       0.532  0.994
+  airline 160     0       none            Mean     1.026       0.936  1.768
+  airline 160     0       none          Median     0.795       0.683  1.290
+  airline 160     0       none       Pool Mean     0.632       0.536  1.011
+  airline 160     0       none     Pool Median     0.618       0.527  0.994
+  airline 160     0       none Pool IC Weights     0.616       0.532  0.994
+  airline 160     5        hac    IC Selection     0.620       0.531  1.000
+  airline 160     5        hac      IC Weights     0.616       0.532  0.994
+  airline 160     5        hac            Mean     1.459       1.333  2.498
+  airline 160     5        hac          Median     1.593       1.448  2.699
+  airline 160     5        hac       Pool Mean     0.648       0.550  1.038
+  airline 160     5        hac     Pool Median     0.626       0.539  1.005
+  airline 160     5        hac Pool IC Weights     0.616       0.532  0.994
+  airline 160     5       none    IC Selection     0.620       0.531  1.000
+  airline 160     5       none      IC Weights     0.616       0.532  0.994
+  airline 160     5       none            Mean     1.459       1.333  2.498
+  airline 160     5       none          Median     1.593       1.448  2.699
+  airline 160     5       none       Pool Mean     0.646       0.545  1.035
+  airline 160     5       none     Pool Median     0.624       0.534  1.002
+  airline 160     5       none Pool IC Weights     0.616       0.532  0.994
+  airline 160    15        hac    IC Selection     0.620       0.531  1.000
+  airline 160    15        hac      IC Weights     0.616       0.532  0.994
+  airline 160    15        hac            Mean     1.696       1.547  2.931
+  airline 160    15        hac          Median     1.850       1.721  3.203
+  airline 160    15        hac       Pool Mean     0.664       0.568  1.064
+  airline 160    15        hac     Pool Median     0.638       0.550  1.021
+  airline 160    15        hac Pool IC Weights     0.616       0.532  0.994
+  airline 160    15       none    IC Selection     0.620       0.531  1.000
+  airline 160    15       none      IC Weights     0.616       0.532  0.994
+  airline 160    15       none            Mean     1.696       1.547  2.931
+  airline 160    15       none          Median     1.850       1.721  3.203
+  airline 160    15       none       Pool Mean     0.664       0.566  1.064
+  airline 160    15       none     Pool Median     0.638       0.552  1.022
+  airline 160    15       none Pool IC Weights     0.616       0.532  0.994
+ relGeoLo relGeoHi relEMSE relEMSELo relEMSEHi
+    1.000    1.000   1.000     1.000     1.000
+    0.970    0.987   0.948     0.940     0.956
+    1.575    1.674   2.212     2.130     2.297
+    1.107    1.161   1.194     1.165     1.224
+    0.949    0.986   0.918     0.902     0.934
+    0.967    1.002   0.953     0.938     0.968
+    0.970    0.987   0.948     0.940     0.956
+    1.000    1.000   1.000     1.000     1.000
+    0.970    0.987   0.948     0.940     0.956
+    1.575    1.674   2.212     2.130     2.297
+    1.107    1.161   1.194     1.165     1.224
+    0.949    0.985   0.918     0.903     0.934
+    0.965    1.000   0.953     0.939     0.968
+    0.970    0.987   0.948     0.940     0.956
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.988   0.948     0.940     0.956
+    2.326    2.521   4.694     4.428     4.975
+    1.984    2.135   3.426     3.259     3.602
+    0.957    0.996   0.931     0.914     0.949
+    0.969    1.005   0.955     0.940     0.971
+    0.971    0.988   0.948     0.940     0.956
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.988   0.948     0.940     0.956
+    2.326    2.521   4.694     4.428     4.975
+    1.984    2.135   3.426     3.259     3.602
+    0.957    0.997   0.931     0.914     0.948
+    0.969    1.005   0.954     0.939     0.969
+    0.971    0.988   0.948     0.940     0.956
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.988   0.948     0.941     0.956
+    2.555    2.763   5.543     5.239     5.865
+    2.486    2.676   5.182     4.928     5.449
+    1.019    1.066   1.026     1.004     1.049
+    0.990    1.031   0.985     0.967     1.004
+    0.971    0.988   0.948     0.941     0.956
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.988   0.948     0.941     0.956
+    2.555    2.763   5.543     5.239     5.865
+    2.486    2.676   5.182     4.928     5.449
+    1.018    1.065   1.025     1.003     1.047
+    0.989    1.030   0.985     0.967     1.003
+    0.971    0.988   0.948     0.941     0.956
+    1.000    1.000   1.000     1.000     1.000
+    0.989    1.001   0.979     0.974     0.983
+    1.809    1.929   2.840     2.729     2.955
+    1.143    1.197   1.264     1.234     1.295
+    0.984    1.009   0.968     0.959     0.977
+    0.990    1.014   0.984     0.975     0.994
+    0.989    1.001   0.979     0.974     0.983
+    1.000    1.000   1.000     1.000     1.000
+    0.989    1.001   0.979     0.974     0.983
+    1.809    1.929   2.840     2.729     2.955
+    1.143    1.197   1.264     1.234     1.295
+    0.985    1.009   0.967     0.958     0.976
+    0.991    1.015   0.984     0.974     0.993
+    0.989    1.001   0.979     0.974     0.983
+    1.000    1.000   1.000     1.000     1.000
+    0.989    1.001   0.979     0.974     0.983
+    2.651    2.873   6.002     5.664     6.360
+    2.659    2.867   5.858     5.551     6.183
+    0.987    1.014   0.975     0.964     0.985
+    0.990    1.015   0.987     0.976     0.997
+    0.989    1.001   0.979     0.974     0.983
+    1.000    1.000   1.000     1.000     1.000
+    0.989    1.001   0.979     0.974     0.983
+    2.651    2.873   6.002     5.664     6.360
+    2.659    2.867   5.858     5.551     6.183
+    0.989    1.015   0.975     0.965     0.985
+    0.991    1.016   0.987     0.977     0.997
+    0.989    1.001   0.979     0.974     0.983
+    1.000    1.000   1.000     1.000     1.000
+    0.989    1.001   0.979     0.974     0.983
+    2.940    3.176   7.168     6.781     7.577
+    3.172    3.414   8.135     7.722     8.569
+    0.994    1.023   0.989     0.978     1.000
+    0.992    1.019   0.992     0.982     1.003
+    0.989    1.001   0.979     0.974     0.983
+    1.000    1.000   1.000     1.000     1.000
+    0.989    1.001   0.979     0.974     0.983
+    2.940    3.176   7.168     6.781     7.577
+    3.172    3.414   8.135     7.722     8.569
+    0.994    1.024   0.988     0.977     0.999
+    0.992    1.019   0.992     0.981     1.003
+    0.989    1.001   0.979     0.974     0.983
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   1.002     0.999     1.004
+    1.758    1.848   2.909     2.810     3.012
+    1.090    1.122   1.207     1.185     1.229
+    1.006    1.025   1.055     1.046     1.064
+    1.007    1.028   1.062     1.052     1.072
+    0.995    1.002   1.002     0.999     1.004
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   1.002     0.999     1.004
+    1.758    1.848   2.909     2.810     3.012
+    1.090    1.122   1.207     1.185     1.229
+    1.006    1.026   1.055     1.046     1.064
+    1.008    1.029   1.063     1.052     1.073
+    0.995    1.002   1.002     0.999     1.004
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   1.002     0.999     1.004
+    2.700    2.898   6.872     6.494     7.273
+    2.182    2.317   4.490     4.299     4.689
+    1.010    1.031   1.067     1.056     1.077
+    1.008    1.029   1.063     1.052     1.074
+    0.995    1.002   1.002     0.999     1.004
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   1.002     0.999     1.004
+    2.700    2.898   6.872     6.494     7.273
+    2.182    2.317   4.490     4.299     4.689
+    1.009    1.030   1.066     1.055     1.076
+    1.007    1.028   1.061     1.051     1.071
+    0.995    1.002   1.002     0.999     1.004
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   1.002     0.999     1.004
+    2.987    3.198   8.296     7.860     8.756
+    2.716    2.883   6.797     6.517     7.090
+    1.048    1.073   1.124     1.110     1.139
+    1.018    1.040   1.077     1.064     1.089
+    0.995    1.002   1.002     0.999     1.004
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   1.002     0.999     1.004
+    2.987    3.198   8.296     7.860     8.756
+    2.716    2.883   6.797     6.517     7.090
+    1.047    1.073   1.124     1.110     1.139
+    1.018    1.040   1.076     1.064     1.089
+    0.995    1.002   1.002     0.999     1.004
+    1.000    1.000   1.000     1.000     1.000
+    0.999    1.004   0.999     0.997     1.001
+    1.841    1.937   3.286     3.174     3.403
+    1.033    1.053   1.081     1.070     1.092
+    1.005    1.016   1.015     1.012     1.019
+    1.003    1.014   1.012     1.008     1.015
+    0.999    1.004   0.999     0.997     1.001
+    1.000    1.000   1.000     1.000     1.000
+    0.999    1.004   0.999     0.997     1.001
+    1.841    1.937   3.286     3.174     3.403
+    1.033    1.053   1.081     1.070     1.092
+    1.004    1.016   1.015     1.011     1.019
+    1.003    1.014   1.012     1.009     1.016
+    0.999    1.004   0.999     0.997     1.001
+    1.000    1.000   1.000     1.000     1.000
+    0.999    1.004   0.999     0.997     1.001
+    2.905    3.120   8.184     7.725     8.671
+    2.510    2.665   6.030     5.766     6.307
+    1.005    1.017   1.015     1.011     1.019
+    1.004    1.015   1.009     1.006     1.013
+    0.999    1.004   0.999     0.997     1.001
+    1.000    1.000   1.000     1.000     1.000
+    0.999    1.004   0.999     0.997     1.001
+    2.905    3.120   8.184     7.725     8.671
+    2.510    2.665   6.030     5.766     6.307
+    1.005    1.017   1.015     1.011     1.019
+    1.004    1.015   1.010     1.006     1.013
+    0.999    1.004   0.999     0.997     1.001
+    1.000    1.000   1.000     1.000     1.000
+    0.999    1.004   0.999     0.997     1.001
+    3.229    3.455   9.941     9.418    10.493
+    3.066    3.251   8.848     8.479     9.233
+    1.006    1.018   1.017     1.013     1.022
+    1.002    1.014   1.008     1.005     1.012
+    0.999    1.004   0.999     0.997     1.001
+    1.000    1.000   1.000     1.000     1.000
+    0.999    1.004   0.999     0.997     1.001
+    3.229    3.455   9.941     9.418    10.493
+    3.066    3.251   8.848     8.479     9.233
+    1.006    1.018   1.017     1.013     1.022
+    1.003    1.014   1.008     1.005     1.012
+    0.999    1.004   0.999     0.997     1.001
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.997   0.974     0.966     0.981
+    1.851    1.961   3.154     3.019     3.295
+    1.362    1.439   1.806     1.732     1.882
+    1.050    1.092   1.114     1.087     1.141
+    1.046    1.084   1.091     1.066     1.116
+    0.983    0.997   0.974     0.966     0.981
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.997   0.974     0.966     0.981
+    1.851    1.961   3.154     3.019     3.295
+    1.362    1.439   1.806     1.732     1.882
+    1.047    1.089   1.108     1.082     1.135
+    1.045    1.082   1.086     1.062     1.111
+    0.983    0.997   0.974     0.967     0.981
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.997   0.974     0.966     0.981
+    2.715    2.923   6.679     6.289     7.093
+    2.245    2.397   4.571     4.345     4.808
+    1.074    1.119   1.165     1.135     1.196
+    1.070    1.111   1.143     1.115     1.171
+    0.983    0.997   0.974     0.966     0.981
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.997   0.974     0.966     0.981
+    2.715    2.923   6.679     6.289     7.093
+    2.245    2.397   4.571     4.345     4.808
+    1.074    1.118   1.164     1.134     1.194
+    1.069    1.109   1.140     1.112     1.168
+    0.983    0.997   0.974     0.966     0.981
+    1.000    1.000   1.000     1.000     1.000
+    0.984    0.997   0.974     0.967     0.981
+    3.033    3.257   8.215     7.752     8.705
+    2.968    3.179   7.865     7.440     8.313
+    1.145    1.197   1.323     1.285     1.362
+    1.110    1.156   1.237     1.203     1.271
+    0.984    0.997   0.974     0.967     0.981
+    1.000    1.000   1.000     1.000     1.000
+    0.984    0.997   0.974     0.967     0.981
+    3.033    3.257   8.215     7.752     8.705
+    2.968    3.179   7.865     7.440     8.313
+    1.143    1.194   1.316     1.278     1.355
+    1.109    1.154   1.233     1.200     1.267
+    0.984    0.997   0.974     0.967     0.981
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   0.997     0.994     1.000
+    2.241    2.392   4.537     4.320     4.765
+    1.758    1.889   2.940     2.774     3.116
+    1.089    1.139   1.262     1.223     1.301
+    1.028    1.058   1.089     1.067     1.111
+    0.995    1.002   0.997     0.994     1.000
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   0.997     0.994     1.000
+    2.241    2.392   4.537     4.320     4.765
+    1.758    1.889   2.940     2.774     3.116
+    1.073    1.118   1.215     1.183     1.247
+    1.024    1.052   1.076     1.057     1.096
+    0.995    1.002   0.997     0.994     1.000
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   0.997     0.994     1.000
+    3.108    3.360   8.725     8.208     9.275
+    3.171    3.417   8.919     8.402     9.468
+    1.124    1.183   1.346     1.298     1.395
+    1.051    1.088   1.139     1.111     1.167
+    0.995    1.002   0.997     0.994     1.000
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   0.997     0.994     1.000
+    3.108    3.360   8.725     8.208     9.275
+    3.171    3.417   8.919     8.402     9.468
+    1.114    1.170   1.321     1.277     1.366
+    1.044    1.078   1.125     1.099     1.151
+    0.995    1.002   0.997     0.994     1.000
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   0.997     0.994     1.000
+    3.587    3.877  11.427    10.746    12.152
+    3.787    4.080  12.535    11.814    13.300
+    1.177    1.243   1.447     1.390     1.505
+    1.122    1.174   1.290     1.249     1.333
+    0.995    1.002   0.997     0.994     1.000
+    1.000    1.000   1.000     1.000     1.000
+    0.995    1.002   0.997     0.994     1.000
+    3.587    3.877  11.427    10.746    12.152
+    3.787    4.080  12.535    11.814    13.300
+    1.165    1.228   1.422     1.369     1.477
+    1.105    1.154   1.259     1.220     1.299
+    0.995    1.002   0.997     0.994     1.000
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.993   0.971     0.964     0.977
+    1.631    1.730   2.461     2.357     2.570
+    1.442    1.527   1.972     1.888     2.060
+    0.946    0.978   0.893     0.874     0.912
+    0.943    0.977   0.881     0.862     0.901
+    0.983    0.993   0.971     0.965     0.977
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.993   0.971     0.964     0.977
+    1.631    1.730   2.461     2.357     2.570
+    1.442    1.527   1.972     1.888     2.060
+    0.945    0.977   0.891     0.872     0.910
+    0.944    0.978   0.882     0.863     0.902
+    0.983    0.993   0.971     0.965     0.977
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.993   0.971     0.964     0.977
+    2.360    2.542   5.091     4.799     5.401
+    2.004    2.132   3.647     3.481     3.821
+    0.967    1.003   0.935     0.913     0.958
+    0.954    0.989   0.902     0.882     0.923
+    0.983    0.993   0.971     0.964     0.977
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.993   0.971     0.964     0.977
+    2.360    2.542   5.091     4.799     5.401
+    2.004    2.132   3.647     3.481     3.821
+    0.965    1.001   0.931     0.909     0.953
+    0.953    0.988   0.899     0.879     0.919
+    0.983    0.993   0.971     0.964     0.977
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.993   0.971     0.965     0.977
+    2.562    2.748   5.920     5.602     6.256
+    2.512    2.686   5.689     5.402     5.992
+    1.105    1.152   1.212     1.175     1.250
+    1.007    1.046   1.017     0.991     1.044
+    0.983    0.993   0.971     0.965     0.977
+    1.000    1.000   1.000     1.000     1.000
+    0.983    0.993   0.971     0.965     0.977
+    2.562    2.748   5.920     5.602     6.256
+    2.512    2.686   5.689     5.402     5.992
+    1.098    1.145   1.201     1.165     1.238
+    1.004    1.043   1.011     0.986     1.038
+    0.983    0.993   0.971     0.965     0.977
+    1.000    1.000   1.000     1.000     1.000
+    0.993    0.998   0.991     0.988     0.995
+    1.581    1.707   2.305     2.165     2.453
+    1.571    1.699   2.296     2.153     2.450
+    0.905    0.942   0.839     0.814     0.865
+    0.912    0.953   0.843     0.814     0.874
+    0.993    0.998   0.991     0.988     0.995
+    1.000    1.000   1.000     1.000     1.000
+    0.993    0.998   0.991     0.988     0.995
+    1.581    1.707   2.305     2.165     2.453
+    1.571    1.699   2.296     2.153     2.450
+    0.901    0.935   0.836     0.813     0.860
+    0.911    0.948   0.844     0.819     0.871
+    0.993    0.998   0.991     0.988     0.995
+    1.000    1.000   1.000     1.000     1.000
+    0.993    0.998   0.991     0.988     0.995
+    2.143    2.357   4.278     3.948     4.635
+    2.171    2.365   4.296     4.004     4.608
+    0.901    0.938   0.829     0.803     0.855
+    0.899    0.941   0.814     0.785     0.844
+    0.993    0.998   0.991     0.988     0.995
+    1.000    1.000   1.000     1.000     1.000
+    0.993    0.998   0.991     0.988     0.995
+    2.143    2.357   4.278     3.948     4.635
+    2.171    2.365   4.296     4.004     4.608
+    0.895    0.932   0.821     0.797     0.846
+    0.895    0.935   0.809     0.781     0.837
+    0.993    0.998   0.991     0.988     0.995
+    1.000    1.000   1.000     1.000     1.000
+    0.993    0.998   0.991     0.988     0.995
+    2.408    2.622   5.286     4.925     5.674
+    2.485    2.707   5.574     5.191     5.986
+    0.913    0.950   0.851     0.826     0.877
+    0.890    0.927   0.802     0.777     0.828
+    0.993    0.998   0.991     0.988     0.995
+    1.000    1.000   1.000     1.000     1.000
+    0.993    0.998   0.991     0.988     0.995
+    2.408    2.622   5.286     4.925     5.674
+    2.485    2.707   5.574     5.191     5.986
+    0.910    0.947   0.843     0.818     0.869
+    0.891    0.930   0.800     0.774     0.827
+    0.993    0.998   0.991     0.988     0.995
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.986   0.952     0.945     0.959
+    1.587    1.682   2.164     2.093     2.237
+    1.143    1.199   1.216     1.184     1.248
+    0.955    0.989   0.911     0.897     0.924
+    0.949    0.981   0.902     0.890     0.914
+    0.971    0.986   0.952     0.945     0.959
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.986   0.952     0.945     0.959
+    1.587    1.682   2.164     2.093     2.237
+    1.143    1.199   1.216     1.184     1.248
+    0.954    0.988   0.910     0.896     0.923
+    0.950    0.982   0.902     0.890     0.914
+    0.971    0.986   0.952     0.945     0.959
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.986   0.952     0.945     0.959
+    2.291    2.474   4.484     4.249     4.732
+    1.989    2.128   3.371     3.232     3.515
+    0.962    0.998   0.921     0.905     0.937
+    0.955    0.989   0.907     0.894     0.921
+    0.971    0.986   0.952     0.945     0.959
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.986   0.952     0.945     0.959
+    2.291    2.474   4.484     4.249     4.732
+    1.989    2.128   3.371     3.232     3.515
+    0.959    0.994   0.918     0.903     0.932
+    0.952    0.985   0.903     0.891     0.915
+    0.971    0.986   0.952     0.945     0.959
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.985   0.952     0.944     0.959
+    2.568    2.764   5.443     5.167     5.734
+    2.534    2.715   5.232     4.997     5.478
+    0.989    1.028   0.962     0.945     0.979
+    0.965    1.000   0.920     0.906     0.934
+    0.971    0.985   0.952     0.944     0.959
+    1.000    1.000   1.000     1.000     1.000
+    0.971    0.985   0.952     0.944     0.959
+    2.568    2.764   5.443     5.167     5.734
+    2.534    2.715   5.232     4.997     5.478
+    0.987    1.026   0.959     0.943     0.976
+    0.964    0.998   0.918     0.904     0.931
+    0.971    0.985   0.952     0.944     0.959
+    1.000    1.000   1.000     1.000     1.000
+    0.988    0.999   0.982     0.977     0.987
+    1.712    1.825   2.687     2.582     2.796
+    1.256    1.325   1.544     1.492     1.599
+    1.000    1.031   1.033     1.017     1.049
+    0.985    1.007   0.990     0.979     1.003
+    0.988    0.999   0.982     0.977     0.987
+    1.000    1.000   1.000     1.000     1.000
+    0.988    0.999   0.982     0.977     0.987
+    1.712    1.825   2.687     2.582     2.796
+    1.256    1.325   1.544     1.492     1.599
+    0.996    1.026   1.027     1.012     1.042
+    0.983    1.005   0.984     0.973     0.996
+    0.988    0.999   0.982     0.977     0.987
+    1.000    1.000   1.000     1.000     1.000
+    0.988    0.999   0.982     0.977     0.987
+    2.404    2.595   5.085     4.803     5.384
+    2.600    2.802   5.770     5.461     6.096
+    1.020    1.055   1.064     1.047     1.082
+    0.993    1.017   1.002     0.989     1.015
+    0.988    0.999   0.982     0.977     0.987
+    1.000    1.000   1.000     1.000     1.000
+    0.988    0.999   0.982     0.977     0.987
+    2.404    2.595   5.085     4.803     5.384
+    2.600    2.802   5.770     5.461     6.096
+    1.018    1.052   1.061     1.043     1.078
+    0.991    1.014   1.000     0.988     1.013
+    0.988    0.999   0.982     0.977     0.987
+    1.000    1.000   1.000     1.000     1.000
+    0.988    0.999   0.982     0.977     0.987
+    2.823    3.042   6.779     6.410     7.168
+    3.086    3.325   7.955     7.518     8.417
+    1.045    1.084   1.119     1.097     1.141
+    1.007    1.035   1.033     1.017     1.049
+    0.988    0.999   0.982     0.977     0.987
+    1.000    1.000   1.000     1.000     1.000
+    0.988    0.999   0.982     0.977     0.987
+    2.823    3.042   6.779     6.410     7.168
+    3.086    3.325   7.955     7.518     8.417
+    1.045    1.083   1.115     1.093     1.137
+    1.009    1.036   1.030     1.015     1.046
+    0.988    0.999   0.982     0.977     0.987
+
+==== Part B: regret over the best top-k-by-AICc mean ====
+ scenario obs extra correction          method regret regretSE regretMedian
+     AAdA  60     0        hac    IC Selection  0.155    0.007        0.066
+     AAdA  60     0        hac      IC Weights  0.138    0.006        0.072
+     AAdA  60     0        hac            Mean  0.504    0.009        0.487
+     AAdA  60     0        hac          Median  0.239    0.009        0.156
+     AAdA  60     0        hac       Pool Mean  0.122    0.005        0.067
+     AAdA  60     0        hac     Pool Median  0.137    0.006        0.072
+     AAdA  60     0        hac Pool IC Weights  0.138    0.006        0.072
+     AAdA  60     0       none    IC Selection  0.155    0.007        0.066
+     AAdA  60     0       none      IC Weights  0.138    0.006        0.072
+     AAdA  60     0       none            Mean  0.504    0.009        0.487
+     AAdA  60     0       none          Median  0.239    0.009        0.156
+     AAdA  60     0       none       Pool Mean  0.122    0.005        0.067
+     AAdA  60     0       none     Pool Median  0.135    0.006        0.072
+     AAdA  60     0       none Pool IC Weights  0.138    0.006        0.072
+     AAdA  60     5        hac    IC Selection  0.174    0.008        0.075
+     AAdA  60     5        hac      IC Weights  0.158    0.007        0.076
+     AAdA  60     5        hac            Mean  1.059    0.018        0.994
+     AAdA  60     5        hac          Median  0.862    0.018        0.733
+     AAdA  60     5        hac       Pool Mean  0.153    0.007        0.075
+     AAdA  60     5        hac     Pool Median  0.158    0.006        0.082
+     AAdA  60     5        hac Pool IC Weights  0.158    0.007        0.076
+     AAdA  60     5       none    IC Selection  0.174    0.008        0.075
+     AAdA  60     5       none      IC Weights  0.158    0.007        0.076
+     AAdA  60     5       none            Mean  1.059    0.018        0.994
+     AAdA  60     5       none          Median  0.862    0.018        0.733
+     AAdA  60     5       none       Pool Mean  0.153    0.007        0.075
+     AAdA  60     5       none     Pool Median  0.157    0.006        0.082
+     AAdA  60     5       none Pool IC Weights  0.158    0.007        0.076
+     AAdA  60    15        hac    IC Selection  0.168    0.008        0.075
+     AAdA  60    15        hac      IC Weights  0.152    0.007        0.076
+     AAdA  60    15        hac            Mean  1.190    0.018        1.159
+     AAdA  60    15        hac          Median  1.163    0.019        1.082
+     AAdA  60    15        hac       Pool Mean  0.197    0.008        0.115
+     AAdA  60    15        hac     Pool Median  0.177    0.008        0.090
+     AAdA  60    15        hac Pool IC Weights  0.152    0.007        0.076
+     AAdA  60    15       none    IC Selection  0.168    0.008        0.075
+     AAdA  60    15       none      IC Weights  0.152    0.007        0.076
+     AAdA  60    15       none            Mean  1.190    0.018        1.159
+     AAdA  60    15       none          Median  1.163    0.019        1.082
+     AAdA  60    15       none       Pool Mean  0.196    0.008        0.115
+     AAdA  60    15       none     Pool Median  0.176    0.008        0.090
+     AAdA  60    15       none Pool IC Weights  0.152    0.007        0.076
+     AAdA 160     0        hac    IC Selection  0.108    0.006        0.040
+     AAdA 160     0        hac      IC Weights  0.101    0.005        0.043
+     AAdA 160     0        hac            Mean  0.568    0.011        0.541
+     AAdA 160     0        hac          Median  0.214    0.009        0.118
+     AAdA 160     0        hac       Pool Mean  0.099    0.005        0.048
+     AAdA 160     0        hac     Pool Median  0.105    0.005        0.047
+     AAdA 160     0        hac Pool IC Weights  0.101    0.005        0.043
+     AAdA 160     0       none    IC Selection  0.108    0.006        0.040
+     AAdA 160     0       none      IC Weights  0.101    0.005        0.043
+     AAdA 160     0       none            Mean  0.568    0.011        0.541
+     AAdA 160     0       none          Median  0.214    0.009        0.118
+     AAdA 160     0       none       Pool Mean  0.100    0.005        0.048
+     AAdA 160     0       none     Pool Median  0.106    0.005        0.047
+     AAdA 160     0       none Pool IC Weights  0.101    0.005        0.043
+     AAdA 160     5        hac    IC Selection  0.120    0.006        0.041
+     AAdA 160     5        hac      IC Weights  0.114    0.006        0.045
+     AAdA 160     5        hac            Mean  1.122    0.020        1.035
+     AAdA 160     5        hac          Median  1.176    0.023        1.025
+     AAdA 160     5        hac       Pool Mean  0.113    0.005        0.050
+     AAdA 160     5        hac     Pool Median  0.119    0.006        0.050
+     AAdA 160     5        hac Pool IC Weights  0.114    0.006        0.045
+     AAdA 160     5       none    IC Selection  0.120    0.006        0.041
+     AAdA 160     5       none      IC Weights  0.114    0.006        0.045
+     AAdA 160     5       none            Mean  1.122    0.020        1.035
+     AAdA 160     5       none          Median  1.176    0.023        1.025
+     AAdA 160     5       none       Pool Mean  0.114    0.005        0.051
+     AAdA 160     5       none     Pool Median  0.119    0.006        0.050
+     AAdA 160     5       none Pool IC Weights  0.114    0.006        0.045
+     AAdA 160    15        hac    IC Selection  0.120    0.006        0.043
+     AAdA 160    15        hac      IC Weights  0.113    0.006        0.047
+     AAdA 160    15        hac            Mean  1.274    0.019        1.224
+     AAdA 160    15        hac          Median  1.432    0.022        1.327
+     AAdA 160    15        hac       Pool Mean  0.117    0.005        0.060
+     AAdA 160    15        hac     Pool Median  0.120    0.006        0.054
+     AAdA 160    15        hac Pool IC Weights  0.113    0.006        0.047
+     AAdA 160    15       none    IC Selection  0.120    0.006        0.043
+     AAdA 160    15       none      IC Weights  0.113    0.006        0.047
+     AAdA 160    15       none            Mean  1.274    0.019        1.224
+     AAdA 160    15       none          Median  1.432    0.022        1.327
+     AAdA 160    15       none       Pool Mean  0.117    0.005        0.060
+     AAdA 160    15       none     Pool Median  0.120    0.006        0.053
+     AAdA 160    15       none Pool IC Weights  0.113    0.006        0.047
+      ANA  60     0        hac    IC Selection  0.050    0.003        0.015
+      ANA  60     0        hac      IC Weights  0.048    0.002        0.019
+      ANA  60     0        hac            Mean  0.435    0.007        0.435
+      ANA  60     0        hac          Median  0.110    0.004        0.066
+      ANA  60     0        hac       Pool Mean  0.061    0.003        0.028
+      ANA  60     0        hac     Pool Median  0.062    0.003        0.026
+      ANA  60     0        hac Pool IC Weights  0.048    0.002        0.019
+      ANA  60     0       none    IC Selection  0.050    0.003        0.015
+      ANA  60     0       none      IC Weights  0.048    0.002        0.019
+      ANA  60     0       none            Mean  0.435    0.007        0.435
+      ANA  60     0       none          Median  0.110    0.004        0.066
+      ANA  60     0       none       Pool Mean  0.061    0.003        0.028
+      ANA  60     0       none     Pool Median  0.062    0.003        0.027
+      ANA  60     0       none Pool IC Weights  0.048    0.002        0.019
+      ANA  60     5        hac    IC Selection  0.058    0.003        0.017
+      ANA  60     5        hac      IC Weights  0.057    0.003        0.021
+      ANA  60     5        hac            Mean  0.994    0.017        0.952
+      ANA  60     5        hac          Median  0.707    0.013        0.676
+      ANA  60     5        hac       Pool Mean  0.074    0.004        0.031
+      ANA  60     5        hac     Pool Median  0.072    0.004        0.027
+      ANA  60     5        hac Pool IC Weights  0.057    0.003        0.021
+      ANA  60     5       none    IC Selection  0.058    0.003        0.017
+      ANA  60     5       none      IC Weights  0.057    0.003        0.021
+      ANA  60     5       none            Mean  0.994    0.017        0.952
+      ANA  60     5       none          Median  0.707    0.013        0.676
+      ANA  60     5       none       Pool Mean  0.073    0.003        0.031
+      ANA  60     5       none     Pool Median  0.070    0.003        0.027
+      ANA  60     5       none Pool IC Weights  0.057    0.003        0.021
+      ANA  60    15        hac    IC Selection  0.055    0.003        0.019
+      ANA  60    15        hac      IC Weights  0.054    0.003        0.022
+      ANA  60    15        hac            Mean  1.126    0.016        1.126
+      ANA  60    15        hac          Median  0.970    0.013        0.947
+      ANA  60    15        hac       Pool Mean  0.097    0.004        0.049
+      ANA  60    15        hac     Pool Median  0.078    0.004        0.033
+      ANA  60    15        hac Pool IC Weights  0.054    0.003        0.022
+      ANA  60    15       none    IC Selection  0.055    0.003        0.019
+      ANA  60    15       none      IC Weights  0.054    0.003        0.022
+      ANA  60    15       none            Mean  1.126    0.016        1.126
+      ANA  60    15       none          Median  0.970    0.013        0.947
+      ANA  60    15       none       Pool Mean  0.096    0.004        0.049
+      ANA  60    15       none     Pool Median  0.078    0.004        0.033
+      ANA  60    15       none Pool IC Weights  0.054    0.003        0.022
+      ANA 160     0        hac    IC Selection  0.043    0.002        0.016
+      ANA 160     0        hac      IC Weights  0.044    0.002        0.018
+      ANA 160     0        hac            Mean  0.453    0.007        0.449
+      ANA 160     0        hac          Median  0.068    0.003        0.038
+      ANA 160     0        hac       Pool Mean  0.049    0.002        0.021
+      ANA 160     0        hac     Pool Median  0.049    0.002        0.020
+      ANA 160     0        hac Pool IC Weights  0.044    0.002        0.018
+      ANA 160     0       none    IC Selection  0.043    0.002        0.016
+      ANA 160     0       none      IC Weights  0.044    0.002        0.018
+      ANA 160     0       none            Mean  0.453    0.007        0.449
+      ANA 160     0       none          Median  0.068    0.003        0.038
+      ANA 160     0       none       Pool Mean  0.049    0.002        0.020
+      ANA 160     0       none     Pool Median  0.049    0.002        0.020
+      ANA 160     0       none Pool IC Weights  0.044    0.002        0.018
+      ANA 160     5        hac    IC Selection  0.049    0.003        0.017
+      ANA 160     5        hac      IC Weights  0.050    0.003        0.019
+      ANA 160     5        hac            Mean  1.037    0.017        0.973
+      ANA 160     5        hac          Median  0.851    0.016        0.745
+      ANA 160     5        hac       Pool Mean  0.055    0.003        0.022
+      ANA 160     5        hac     Pool Median  0.055    0.003        0.022
+      ANA 160     5        hac Pool IC Weights  0.050    0.003        0.019
+      ANA 160     5       none    IC Selection  0.049    0.003        0.017
+      ANA 160     5       none      IC Weights  0.050    0.003        0.019
+      ANA 160     5       none            Mean  1.037    0.017        0.973
+      ANA 160     5       none          Median  0.851    0.016        0.745
+      ANA 160     5       none       Pool Mean  0.055    0.003        0.022
+      ANA 160     5       none     Pool Median  0.055    0.003        0.022
+      ANA 160     5       none Pool IC Weights  0.050    0.003        0.019
+      ANA 160    15        hac    IC Selection  0.047    0.002        0.019
+      ANA 160    15        hac      IC Weights  0.047    0.002        0.021
+      ANA 160    15        hac            Mean  1.174    0.016        1.152
+      ANA 160    15        hac          Median  1.102    0.016        1.039
+      ANA 160    15        hac       Pool Mean  0.054    0.003        0.025
+      ANA 160    15        hac     Pool Median  0.052    0.003        0.022
+      ANA 160    15        hac Pool IC Weights  0.047    0.002        0.021
+      ANA 160    15       none    IC Selection  0.047    0.002        0.019
+      ANA 160    15       none      IC Weights  0.047    0.002        0.021
+      ANA 160    15       none            Mean  1.174    0.016        1.152
+      ANA 160    15       none          Median  1.102    0.016        1.039
+      ANA 160    15       none       Pool Mean  0.054    0.003        0.025
+      ANA 160    15       none     Pool Median  0.052    0.003        0.022
+      ANA 160    15       none Pool IC Weights  0.047    0.002        0.021
+      MAM  60     0        hac    IC Selection  0.093    0.005        0.019
+      MAM  60     0        hac      IC Weights  0.087    0.004        0.030
+      MAM  60     0        hac            Mean  0.651    0.013        0.597
+      MAM  60     0        hac          Median  0.382    0.014        0.249
+      MAM  60     0        hac       Pool Mean  0.137    0.005        0.078
+      MAM  60     0        hac     Pool Median  0.135    0.006        0.076
+      MAM  60     0        hac Pool IC Weights  0.087    0.004        0.030
+      MAM  60     0       none    IC Selection  0.093    0.005        0.019
+      MAM  60     0       none      IC Weights  0.087    0.004        0.030
+      MAM  60     0       none            Mean  0.651    0.013        0.597
+      MAM  60     0       none          Median  0.382    0.014        0.249
+      MAM  60     0       none       Pool Mean  0.134    0.005        0.076
+      MAM  60     0       none     Pool Median  0.133    0.006        0.074
+      MAM  60     0       none Pool IC Weights  0.087    0.004        0.030
+      MAM  60     5        hac    IC Selection  0.098    0.005        0.021
+      MAM  60     5        hac      IC Weights  0.092    0.005        0.032
+      MAM  60     5        hac            Mean  1.267    0.024        1.135
+      MAM  60     5        hac          Median  0.955    0.020        0.833
+      MAM  60     5        hac       Pool Mean  0.163    0.007        0.096
+      MAM  60     5        hac     Pool Median  0.157    0.006        0.093
+      MAM  60     5        hac Pool IC Weights  0.092    0.005        0.032
+      MAM  60     5       none    IC Selection  0.098    0.005        0.021
+      MAM  60     5       none      IC Weights  0.092    0.005        0.032
+      MAM  60     5       none            Mean  1.267    0.024        1.135
+      MAM  60     5       none          Median  0.955    0.020        0.833
+      MAM  60     5       none       Pool Mean  0.162    0.007        0.096
+      MAM  60     5       none     Pool Median  0.155    0.006        0.092
+      MAM  60     5       none Pool IC Weights  0.092    0.005        0.032
+      MAM  60    15        hac    IC Selection  0.096    0.005        0.020
+      MAM  60    15        hac      IC Weights  0.090    0.004        0.033
+      MAM  60    15        hac            Mean  1.456    0.025        1.347
+      MAM  60    15        hac          Median  1.442    0.026        1.280
+      MAM  60    15        hac       Pool Mean  0.220    0.009        0.131
+      MAM  60    15        hac     Pool Median  0.196    0.009        0.112
+      MAM  60    15        hac Pool IC Weights  0.090    0.004        0.033
+      MAM  60    15       none    IC Selection  0.096    0.005        0.020
+      MAM  60    15       none      IC Weights  0.090    0.004        0.033
+      MAM  60    15       none            Mean  1.456    0.025        1.347
+      MAM  60    15       none          Median  1.442    0.026        1.280
+      MAM  60    15       none       Pool Mean  0.216    0.008        0.131
+      MAM  60    15       none     Pool Median  0.193    0.009        0.112
+      MAM  60    15       none Pool IC Weights  0.090    0.004        0.033
+      MAM 160     0        hac    IC Selection  0.077    0.005        0.010
+      MAM 160     0        hac      IC Weights  0.075    0.005        0.014
+      MAM 160     0        hac            Mean  0.886    0.021        0.747
+      MAM 160     0        hac          Median  0.729    0.029        0.409
+      MAM 160     0        hac       Pool Mean  0.131    0.005        0.070
+      MAM 160     0        hac     Pool Median  0.094    0.005        0.035
+      MAM 160     0        hac Pool IC Weights  0.075    0.005        0.014
+      MAM 160     0       none    IC Selection  0.077    0.005        0.010
+      MAM 160     0       none      IC Weights  0.075    0.005        0.014
+      MAM 160     0       none            Mean  0.886    0.021        0.747
+      MAM 160     0       none          Median  0.729    0.029        0.409
+      MAM 160     0       none       Pool Mean  0.124    0.006        0.060
+      MAM 160     0       none     Pool Median  0.092    0.005        0.035
+      MAM 160     0       none Pool IC Weights  0.075    0.005        0.014
+      MAM 160     5        hac    IC Selection  0.083    0.006        0.012
+      MAM 160     5        hac      IC Weights  0.082    0.006        0.017
+      MAM 160     5        hac            Mean  1.486    0.033        1.280
+      MAM 160     5        hac          Median  1.578    0.037        1.319
+      MAM 160     5        hac       Pool Mean  0.157    0.007        0.081
+      MAM 160     5        hac     Pool Median  0.118    0.006        0.053
+      MAM 160     5        hac Pool IC Weights  0.082    0.006        0.017
+      MAM 160     5       none    IC Selection  0.083    0.006        0.012
+      MAM 160     5       none      IC Weights  0.082    0.006        0.017
+      MAM 160     5       none            Mean  1.486    0.033        1.280
+      MAM 160     5       none          Median  1.578    0.037        1.319
+      MAM 160     5       none       Pool Mean  0.152    0.006        0.079
+      MAM 160     5       none     Pool Median  0.111    0.006        0.048
+      MAM 160     5       none Pool IC Weights  0.082    0.006        0.017
+      MAM 160    15        hac    IC Selection  0.082    0.006        0.011
+      MAM 160    15        hac      IC Weights  0.081    0.005        0.016
+      MAM 160    15        hac            Mean  1.738    0.036        1.580
+      MAM 160    15        hac          Median  1.904    0.039        1.648
+      MAM 160    15        hac       Pool Mean  0.197    0.008        0.109
+      MAM 160    15        hac     Pool Median  0.171    0.008        0.081
+      MAM 160    15        hac Pool IC Weights  0.081    0.005        0.016
+      MAM 160    15       none    IC Selection  0.082    0.006        0.011
+      MAM 160    15       none      IC Weights  0.081    0.005        0.016
+      MAM 160    15       none            Mean  1.738    0.036        1.580
+      MAM 160    15       none          Median  1.904    0.039        1.648
+      MAM 160    15       none       Pool Mean  0.186    0.008        0.106
+      MAM 160    15       none     Pool Median  0.159    0.008        0.075
+      MAM 160    15       none Pool IC Weights  0.081    0.005        0.016
+  MAM-out  60     0        hac    IC Selection  0.168    0.007        0.077
+  MAM-out  60     0        hac      IC Weights  0.156    0.007        0.072
+  MAM-out  60     0        hac            Mean  0.663    0.011        0.643
+  MAM-out  60     0        hac          Median  0.549    0.013        0.469
+  MAM-out  60     0        hac       Pool Mean  0.122    0.005        0.068
+  MAM-out  60     0        hac     Pool Median  0.118    0.006        0.055
+  MAM-out  60     0        hac Pool IC Weights  0.156    0.007        0.072
+  MAM-out  60     0       none    IC Selection  0.168    0.007        0.077
+  MAM-out  60     0       none      IC Weights  0.156    0.007        0.072
+  MAM-out  60     0       none            Mean  0.663    0.011        0.643
+  MAM-out  60     0       none          Median  0.549    0.013        0.469
+  MAM-out  60     0       none       Pool Mean  0.120    0.005        0.067
+  MAM-out  60     0       none     Pool Median  0.118    0.006        0.055
+  MAM-out  60     0       none Pool IC Weights  0.156    0.007        0.072
+  MAM-out  60     5        hac    IC Selection  0.174    0.008        0.081
+  MAM-out  60     5        hac      IC Weights  0.162    0.007        0.075
+  MAM-out  60     5        hac            Mean  1.322    0.024        1.225
+  MAM-out  60     5        hac          Median  1.013    0.019        0.904
+  MAM-out  60     5        hac       Pool Mean  0.157    0.007        0.085
+  MAM-out  60     5        hac     Pool Median  0.142    0.008        0.069
+  MAM-out  60     5        hac Pool IC Weights  0.162    0.007        0.075
+  MAM-out  60     5       none    IC Selection  0.174    0.008        0.081
+  MAM-out  60     5       none      IC Weights  0.162    0.007        0.075
+  MAM-out  60     5       none            Mean  1.322    0.024        1.225
+  MAM-out  60     5       none          Median  1.013    0.019        0.904
+  MAM-out  60     5       none       Pool Mean  0.152    0.007        0.083
+  MAM-out  60     5       none     Pool Median  0.137    0.008        0.069
+  MAM-out  60     5       none Pool IC Weights  0.162    0.007        0.075
+  MAM-out  60    15        hac    IC Selection  0.168    0.007        0.077
+  MAM-out  60    15        hac      IC Weights  0.156    0.007        0.073
+  MAM-out  60    15        hac            Mean  1.458    0.023        1.374
+  MAM-out  60    15        hac          Median  1.436    0.024        1.306
+  MAM-out  60    15        hac       Pool Mean  0.290    0.011        0.171
+  MAM-out  60    15        hac     Pool Median  0.206    0.011        0.096
+  MAM-out  60    15        hac Pool IC Weights  0.156    0.007        0.073
+  MAM-out  60    15       none    IC Selection  0.168    0.007        0.077
+  MAM-out  60    15       none      IC Weights  0.156    0.007        0.073
+  MAM-out  60    15       none            Mean  1.458    0.023        1.374
+  MAM-out  60    15       none          Median  1.436    0.024        1.306
+  MAM-out  60    15       none       Pool Mean  0.281    0.011        0.168
+  MAM-out  60    15       none     Pool Median  0.201    0.011        0.095
+  MAM-out  60    15       none Pool IC Weights  0.156    0.007        0.073
+  MAM-out 160     0        hac    IC Selection  0.261    0.011        0.133
+  MAM-out 160     0        hac      IC Weights  0.256    0.011        0.128
+  MAM-out 160     0        hac            Mean  0.861    0.019        0.776
+  MAM-out 160     0        hac          Median  0.977    0.028        0.732
+  MAM-out 160     0        hac       Pool Mean  0.185    0.009        0.088
+  MAM-out 160     0        hac     Pool Median  0.210    0.012        0.088
+  MAM-out 160     0        hac Pool IC Weights  0.256    0.011        0.128
+  MAM-out 160     0       none    IC Selection  0.261    0.011        0.133
+  MAM-out 160     0       none      IC Weights  0.256    0.011        0.128
+  MAM-out 160     0       none            Mean  0.861    0.019        0.776
+  MAM-out 160     0       none          Median  0.977    0.028        0.732
+  MAM-out 160     0       none       Pool Mean  0.169    0.007        0.079
+  MAM-out 160     0       none     Pool Median  0.186    0.009        0.081
+  MAM-out 160     0       none Pool IC Weights  0.256    0.011        0.128
+  MAM-out 160     5        hac    IC Selection  0.274    0.012        0.133
+  MAM-out 160     5        hac      IC Weights  0.269    0.012        0.130
+  MAM-out 160     5        hac            Mean  1.493    0.033        1.332
+  MAM-out 160     5        hac          Median  1.524    0.032        1.335
+  MAM-out 160     5        hac       Pool Mean  0.192    0.009        0.101
+  MAM-out 160     5        hac     Pool Median  0.207    0.011        0.091
+  MAM-out 160     5        hac Pool IC Weights  0.269    0.012        0.130
+  MAM-out 160     5       none    IC Selection  0.274    0.012        0.133
+  MAM-out 160     5       none      IC Weights  0.269    0.012        0.130
+  MAM-out 160     5       none            Mean  1.493    0.033        1.332
+  MAM-out 160     5       none          Median  1.524    0.032        1.335
+  MAM-out 160     5       none       Pool Mean  0.179    0.009        0.094
+  MAM-out 160     5       none     Pool Median  0.189    0.010        0.082
+  MAM-out 160     5       none Pool IC Weights  0.269    0.012        0.130
+  MAM-out 160    15        hac    IC Selection  0.266    0.012        0.131
+  MAM-out 160    15        hac      IC Weights  0.261    0.011        0.128
+  MAM-out 160    15        hac            Mean  1.682    0.033        1.555
+  MAM-out 160    15        hac          Median  1.782    0.035        1.574
+  MAM-out 160    15        hac       Pool Mean  0.177    0.008        0.113
+  MAM-out 160    15        hac     Pool Median  0.160    0.009        0.086
+  MAM-out 160    15        hac Pool IC Weights  0.261    0.011        0.128
+  MAM-out 160    15       none    IC Selection  0.266    0.012        0.131
+  MAM-out 160    15       none      IC Weights  0.261    0.011        0.128
+  MAM-out 160    15       none            Mean  1.682    0.033        1.555
+  MAM-out 160    15       none          Median  1.782    0.035        1.574
+  MAM-out 160    15       none       Pool Mean  0.174    0.008        0.108
+  MAM-out 160    15       none     Pool Median  0.163    0.010        0.086
+  MAM-out 160    15       none Pool IC Weights  0.261    0.011        0.128
+  airline  60     0        hac    IC Selection  0.134    0.006        0.060
+  airline  60     0        hac      IC Weights  0.116    0.005        0.063
+  airline  60     0        hac            Mean  0.486    0.009        0.463
+  airline  60     0        hac          Median  0.237    0.008        0.153
+  airline  60     0        hac       Pool Mean  0.108    0.004        0.062
+  airline  60     0        hac     Pool Median  0.103    0.005        0.056
+  airline  60     0        hac Pool IC Weights  0.116    0.005        0.063
+  airline  60     0       none    IC Selection  0.134    0.006        0.060
+  airline  60     0       none      IC Weights  0.116    0.005        0.063
+  airline  60     0       none            Mean  0.486    0.009        0.463
+  airline  60     0       none          Median  0.237    0.008        0.153
+  airline  60     0       none       Pool Mean  0.107    0.004        0.063
+  airline  60     0       none     Pool Median  0.104    0.005        0.057
+  airline  60     0       none Pool IC Weights  0.116    0.005        0.063
+  airline  60     5        hac    IC Selection  0.150    0.006        0.072
+  airline  60     5        hac      IC Weights  0.132    0.005        0.074
+  airline  60     5        hac            Mean  1.002    0.019        0.928
+  airline  60     5        hac          Median  0.811    0.016        0.728
+  airline  60     5        hac       Pool Mean  0.136    0.007        0.072
+  airline  60     5        hac     Pool Median  0.126    0.006        0.067
+  airline  60     5        hac Pool IC Weights  0.132    0.005        0.074
+  airline  60     5       none    IC Selection  0.150    0.006        0.072
+  airline  60     5       none      IC Weights  0.132    0.005        0.074
+  airline  60     5       none            Mean  1.002    0.019        0.928
+  airline  60     5       none          Median  0.811    0.016        0.728
+  airline  60     5       none       Pool Mean  0.130    0.006        0.072
+  airline  60     5       none     Pool Median  0.122    0.005        0.065
+  airline  60     5       none Pool IC Weights  0.132    0.005        0.074
+  airline  60    15        hac    IC Selection  0.143    0.006        0.070
+  airline  60    15        hac      IC Weights  0.125    0.005        0.072
+  airline  60    15        hac            Mean  1.156    0.018        1.114
+  airline  60    15        hac          Median  1.146    0.019        1.070
+  airline  60    15        hac       Pool Mean  0.151    0.007        0.083
+  airline  60    15        hac     Pool Median  0.133    0.007        0.064
+  airline  60    15        hac Pool IC Weights  0.125    0.005        0.072
+  airline  60    15       none    IC Selection  0.143    0.006        0.070
+  airline  60    15       none      IC Weights  0.125    0.005        0.072
+  airline  60    15       none            Mean  1.156    0.018        1.114
+  airline  60    15       none          Median  1.146    0.019        1.070
+  airline  60    15       none       Pool Mean  0.149    0.007        0.083
+  airline  60    15       none     Pool Median  0.130    0.006        0.064
+  airline  60    15       none Pool IC Weights  0.125    0.005        0.072
+  airline 160     0        hac    IC Selection  0.107    0.004        0.051
+  airline 160     0        hac      IC Weights  0.103    0.004        0.054
+  airline 160     0        hac            Mean  0.512    0.010        0.476
+  airline 160     0        hac          Median  0.282    0.010        0.199
+  airline 160     0        hac       Pool Mean  0.122    0.005        0.069
+  airline 160     0        hac     Pool Median  0.106    0.004        0.060
+  airline 160     0        hac Pool IC Weights  0.103    0.004        0.054
+  airline 160     0       none    IC Selection  0.107    0.004        0.051
+  airline 160     0       none      IC Weights  0.103    0.004        0.054
+  airline 160     0       none            Mean  0.512    0.010        0.476
+  airline 160     0       none          Median  0.282    0.010        0.199
+  airline 160     0       none       Pool Mean  0.119    0.005        0.067
+  airline 160     0       none     Pool Median  0.105    0.004        0.059
+  airline 160     0       none Pool IC Weights  0.103    0.004        0.054
+  airline 160     5        hac    IC Selection  0.116    0.005        0.054
+  airline 160     5        hac      IC Weights  0.112    0.005        0.058
+  airline 160     5        hac            Mean  0.955    0.019        0.832
+  airline 160     5        hac          Median  1.089    0.021        0.956
+  airline 160     5        hac       Pool Mean  0.144    0.005        0.082
+  airline 160     5        hac     Pool Median  0.122    0.005        0.067
+  airline 160     5        hac Pool IC Weights  0.112    0.005        0.058
+  airline 160     5       none    IC Selection  0.116    0.005        0.054
+  airline 160     5       none      IC Weights  0.112    0.005        0.058
+  airline 160     5       none            Mean  0.955    0.019        0.832
+  airline 160     5       none          Median  1.089    0.021        0.956
+  airline 160     5       none       Pool Mean  0.142    0.005        0.081
+  airline 160     5       none     Pool Median  0.120    0.005        0.066
+  airline 160     5       none Pool IC Weights  0.112    0.005        0.058
+  airline 160    15        hac    IC Selection  0.112    0.005        0.050
+  airline 160    15        hac      IC Weights  0.108    0.005        0.055
+  airline 160    15        hac            Mean  1.187    0.020        1.099
+  airline 160    15        hac          Median  1.342    0.022        1.232
+  airline 160    15        hac       Pool Mean  0.156    0.006        0.091
+  airline 160    15        hac     Pool Median  0.129    0.005        0.070
+  airline 160    15        hac Pool IC Weights  0.108    0.005        0.055
+  airline 160    15       none    IC Selection  0.112    0.005        0.050
+  airline 160    15       none      IC Weights  0.108    0.005        0.055
+  airline 160    15       none            Mean  1.187    0.020        1.099
+  airline 160    15       none          Median  1.342    0.022        1.232
+  airline 160    15       none       Pool Mean  0.156    0.006        0.090
+  airline 160    15       none     Pool Median  0.130    0.005        0.070
+  airline 160    15       none Pool IC Weights  0.108    0.005        0.055
+
+==== Part B: theory check (Mean operator) ====
+ scenario obs extra correction nPool predictedGain holdoutGain agreeHoldout
+     AAdA  60     0        hac   999         0.997       0.886        0.889
+     AAdA  60     0       none  1000         0.997       0.884        0.887
+     AAdA  60     5        hac   999         0.997       0.922        0.925
+     AAdA  60     5       none  1000         0.997       0.923        0.926
+     AAdA  60    15        hac  1000         0.994       0.947        0.947
+     AAdA  60    15       none  1000         0.994       0.947        0.947
+     AAdA 160     0        hac   998         1.000       0.896        0.896
+     AAdA 160     0       none   998         1.000       0.894        0.894
+     AAdA 160     5        hac   998         1.000       0.952        0.952
+     AAdA 160     5       none   998         1.000       0.951        0.951
+     AAdA 160    15        hac   998         1.000       0.965        0.965
+     AAdA 160    15       none   998         1.000       0.965        0.965
+      ANA  60     0        hac  1000         1.000       0.940        0.940
+      ANA  60     0       none  1000         1.000       0.940        0.940
+      ANA  60     5        hac  1000         0.999       0.975        0.974
+      ANA  60     5       none  1000         1.000       0.975        0.975
+      ANA  60    15        hac  1000         0.999       0.989        0.988
+      ANA  60    15       none  1000         0.999       0.989        0.988
+      ANA 160     0        hac  1000         1.000       0.929        0.929
+      ANA 160     0       none  1000         1.000       0.929        0.929
+      ANA 160     5        hac  1000         1.000       0.971        0.971
+      ANA 160     5       none  1000         1.000       0.972        0.972
+      ANA 160    15        hac  1000         1.000       0.986        0.986
+      ANA 160    15       none  1000         1.000       0.986        0.986
+      MAM  60     0        hac  1000         1.000       0.948        0.948
+      MAM  60     0       none  1000         1.000       0.947        0.947
+      MAM  60     5        hac  1000         1.000       0.967        0.967
+      MAM  60     5       none  1000         1.000       0.968        0.968
+      MAM  60    15        hac  1000         1.000       0.982        0.982
+      MAM  60    15       none  1000         1.000       0.981        0.981
+      MAM 160     0        hac  1000         1.000       0.927        0.927
+      MAM 160     0       none  1000         1.000       0.928        0.928
+      MAM 160     5        hac  1000         1.000       0.951        0.951
+      MAM 160     5       none  1000         1.000       0.954        0.954
+      MAM 160    15        hac  1000         1.000       0.973        0.973
+      MAM 160    15       none  1000         1.000       0.974        0.974
+  MAM-out  60     0        hac  1000         0.998       0.947        0.947
+  MAM-out  60     0       none  1000         0.998       0.946        0.944
+  MAM-out  60     5        hac  1000         0.998       0.965        0.963
+  MAM-out  60     5       none  1000         0.998       0.965        0.963
+  MAM-out  60    15        hac  1000         0.998       0.980        0.980
+  MAM-out  60    15       none  1000         0.998       0.981        0.981
+  MAM-out 160     0        hac  1000         0.998       0.874        0.874
+  MAM-out 160     0       none  1000         0.998       0.872        0.874
+  MAM-out 160     5        hac  1000         0.999       0.914        0.915
+  MAM-out 160     5       none  1000         0.999       0.914        0.913
+  MAM-out 160    15        hac  1000         1.000       0.954        0.954
+  MAM-out 160    15       none  1000         1.000       0.954        0.954
+  airline  60     0        hac  1000         0.997       0.891        0.890
+  airline  60     0       none  1000         0.997       0.891        0.890
+  airline  60     5        hac  1000         0.998       0.934        0.936
+  airline  60     5       none  1000         0.998       0.937        0.939
+  airline  60    15        hac  1000         0.997       0.960        0.961
+  airline  60    15       none  1000         0.996       0.962        0.962
+  airline 160     0        hac  1000         1.000       0.852        0.852
+  airline 160     0       none  1000         1.000       0.856        0.856
+  airline 160     5        hac  1000         1.000       0.923        0.923
+  airline 160     5       none  1000         1.000       0.922        0.922
+  airline 160    15        hac  1000         1.000       0.958        0.958
+  airline 160    15       none  1000         1.000       0.957        0.957
+ agreeExpected agreeHoldoutRel agreeExpectedRel OmegaIn   rIn rhoIn
+         0.974           0.852            0.939   0.480 5.691 0.467
+         0.972           0.852            0.939   0.475 5.584 0.468
+         0.992           0.908            0.973   0.402 4.331 0.539
+         0.991           0.908            0.973   0.400 4.326 0.539
+         0.992           0.926            0.987   0.326 4.421 0.598
+         0.992           0.926            0.987   0.325 4.425 0.597
+         0.987           0.898            0.988   0.413 3.753 0.535
+         0.988           0.898            0.988   0.407 3.700 0.539
+         0.997           0.952            0.998   0.344 3.813 0.535
+         0.996           0.952            0.998   0.341 3.789 0.535
+         0.999           0.961            0.999   0.255 4.028 0.520
+         0.999           0.961            0.999   0.254 4.028 0.521
+         0.997           0.932            0.991   0.448 6.285 0.439
+         0.997           0.932            0.991   0.440 6.163 0.441
+         0.998           0.964            0.998   0.392 4.272 0.528
+         0.999           0.964            0.998   0.391 4.266 0.528
+         0.998           0.979            0.999   0.319 4.461 0.578
+         0.998           0.979            0.999   0.318 4.461 0.578
+         0.997           0.937            1.000   0.414 4.872 0.449
+         0.997           0.937            1.000   0.405 4.768 0.452
+         1.000           0.973            1.000   0.369 3.922 0.498
+         1.000           0.973            1.000   0.368 3.917 0.498
+         1.000           0.983            1.000   0.274 4.141 0.502
+         1.000           0.983            1.000   0.274 4.141 0.502
+         0.970           0.931            0.986   0.439 5.041 0.524
+         0.969           0.931            0.986   0.432 5.023 0.523
+         0.986           0.962            0.993   0.387 4.105 0.575
+         0.986           0.962            0.993   0.385 4.097 0.575
+         0.992           0.978            0.994   0.313 4.323 0.606
+         0.991           0.978            0.994   0.310 4.325 0.605
+         0.947           0.953            0.990   0.254 3.090 0.586
+         0.952           0.953            0.990   0.245 3.083 0.587
+         0.972           0.970            0.992   0.228 3.201 0.588
+         0.973           0.970            0.992   0.223 3.183 0.587
+         0.988           0.980            0.996   0.205 3.731 0.568
+         0.988           0.980            0.996   0.198 3.758 0.561
+         0.962             NaN              NaN   0.480 5.665 0.542
+         0.961             NaN              NaN   0.473 5.639 0.538
+         0.978             NaN              NaN   0.384 3.969 0.617
+         0.978             NaN              NaN   0.381 3.969 0.617
+         0.989             NaN              NaN   0.308 3.897 0.693
+         0.989             NaN              NaN   0.304 3.902 0.691
+         0.891             NaN              NaN   0.305 3.130 0.627
+         0.887             NaN              NaN   0.278 3.075 0.617
+         0.935             NaN              NaN   0.271 3.056 0.621
+         0.934             NaN              NaN   0.255 3.036 0.619
+         0.969             NaN              NaN   0.214 3.274 0.635
+         0.968             NaN              NaN   0.206 3.285 0.635
+         0.981             NaN              NaN   0.458 7.107 0.404
+         0.981             NaN              NaN   0.449 7.062 0.406
+         0.995             NaN              NaN   0.386 6.204 0.453
+         0.995             NaN              NaN   0.383 6.175 0.453
+         0.996             NaN              NaN   0.292 6.448 0.496
+         0.995             NaN              NaN   0.291 6.448 0.496
+         0.956             NaN              NaN   0.390 4.683 0.438
+         0.952             NaN              NaN   0.379 4.531 0.444
+         0.975             NaN              NaN   0.328 5.404 0.425
+         0.978             NaN              NaN   0.323 5.367 0.426
+         0.991             NaN              NaN   0.249 6.292 0.423
+         0.992             NaN              NaN   0.247 6.288 0.423

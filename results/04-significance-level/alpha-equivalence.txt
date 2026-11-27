@@ -1,0 +1,322 @@
+==== Implied alpha' of the corrected tests at nominal alpha = .05 (per series)
+          dataset experiment correction medianF   median       Q1       Q3
+         eurostat        ETS        hac    1.78 6.03e-04 2.58e-04 1.59e-03
+         eurostat        ETS         sk    3.67 8.82e-09 9.09e-12 4.02e-07
+         eurostat      ARIMA        hac    1.37 6.27e-03 2.93e-03 1.14e-02
+         eurostat      ARIMA         sk    2.29 2.47e-05 2.18e-06 1.32e-04
+         eurostat      Cross        hac    1.23 1.04e-02 3.24e-03 2.86e-02
+         eurostat      Cross         sk    2.91 3.82e-08 9.31e-10 9.40e-07
+ eurostatPreCOVID        ETS        hac    1.24 1.32e-02 6.04e-03 3.02e-02
+ eurostatPreCOVID        ETS         sk    2.25 3.73e-05 1.95e-07 6.16e-04
+ eurostatPreCOVID      ARIMA        hac    1.04 3.98e-02 2.42e-02 5.00e-02
+ eurostatPreCOVID      ARIMA         sk    1.73 7.18e-04 1.15e-04 2.66e-03
+ eurostatPreCOVID      Cross        hac    1.11 2.39e-02 9.00e-03 5.00e-02
+ eurostatPreCOVID      Cross         sk    2.07 2.04e-05 5.76e-07 3.49e-04
+          tourism        ETS        hac    1.67 1.13e-03 2.69e-04 7.32e-03
+          tourism        ETS         sk    2.59 4.88e-06 3.86e-09 3.97e-04
+          tourism      ARIMA        hac    1.31 8.71e-03 3.16e-03 2.17e-02
+          tourism      ARIMA         sk    1.88 2.89e-04 2.65e-05 2.70e-03
+          tourism      Cross        hac    1.19 1.39e-02 2.56e-03 3.49e-02
+          tourism      Cross         sk    1.92 6.59e-05 8.90e-07 7.66e-04
+      min    max
+ 2.24e-06 0.0202
+ 4.18e-38 0.0093
+ 4.79e-05 0.0500
+ 9.69e-21 0.0196
+ 1.49e-05 0.0500
+ 2.31e-19 0.0132
+ 1.46e-04 0.0500
+ 1.99e-39 0.0404
+ 8.18e-04 0.0500
+ 2.64e-08 0.0258
+ 2.94e-05 0.0500
+ 7.68e-18 0.0126
+ 1.10e-08 0.0500
+ 3.86e-28 0.0388
+ 2.78e-05 0.0500
+ 3.18e-10 0.0500
+ 2.04e-08 0.0500
+ 1.75e-24 0.0371
+
+==== alpha* with the plain test: same mean pool size as the corrected test
+          dataset experiment correction targetSize alphaInterp alphaStar
+         eurostat        ETS        hac       4.42    8.28e-04  8.82e-04
+         eurostat        ETS         sk       5.78    4.64e-10  3.43e-10
+         eurostat      ARIMA        hac       4.76    6.39e-03  5.73e-03
+         eurostat      ARIMA         sk       5.98    1.93e-05  1.84e-05
+         eurostat      Cross        hac      12.83    1.19e-02  1.20e-02
+         eurostat      Cross         sk      18.43    3.43e-08  3.40e-08
+ eurostatPreCOVID        ETS        hac       6.16    1.33e-02  1.24e-02
+ eurostatPreCOVID        ETS         sk       7.70    2.81e-07  3.79e-07
+ eurostatPreCOVID      ARIMA        hac       6.32    3.16e-02  3.34e-02
+ eurostatPreCOVID      ARIMA         sk       7.20    4.70e-04  4.33e-04
+ eurostatPreCOVID      Cross        hac      17.27    1.17e-02  1.19e-02
+ eurostatPreCOVID      Cross         sk      19.86    2.31e-06  2.33e-06
+          tourism        ETS        hac       4.55    2.27e-03  2.35e-03
+          tourism        ETS         sk       5.52    4.51e-06  4.93e-06
+          tourism      ARIMA        hac       4.93    8.57e-03  8.92e-03
+          tourism      ARIMA         sk       5.51    2.90e-04  2.84e-04
+          tourism      Cross        hac      14.41    7.98e-03  8.08e-03
+          tourism      Cross         sk      18.62    3.04e-05  3.00e-05
+ achievedSize medianImplied jaccardMean jaccardMedian identicalShare
+         4.41      6.03e-04       0.969         1.000          0.860
+         5.78      8.82e-09       0.895         1.000          0.571
+         4.76      6.27e-03       0.966         1.000          0.838
+         5.97      2.47e-05       0.936         1.000          0.681
+        12.84      1.04e-02       0.926         0.944          0.473
+        18.43      3.82e-08       0.928         0.950          0.445
+         6.16      1.32e-02       0.950         1.000          0.737
+         7.70      3.73e-05       0.907         1.000          0.647
+         6.32      3.98e-02       0.977         1.000          0.863
+         7.20      7.18e-04       0.960         1.000          0.742
+        17.27      2.39e-02       0.963         1.000          0.658
+        19.86      2.04e-05       0.948         0.950          0.457
+         4.55      1.13e-03       0.935         1.000          0.728
+         5.52      4.88e-06       0.858         0.889          0.475
+         4.93      8.71e-03       0.955         1.000          0.803
+         5.51      2.89e-04       0.938         1.000          0.695
+        14.42      1.39e-02       0.889         0.923          0.348
+        18.62      6.59e-05       0.876         0.929          0.285
+ corPoolSize
+      0.9548
+      0.7778
+      0.9087
+      0.6770
+      0.9142
+      0.8073
+      0.9421
+     -0.0146
+      0.9319
+      0.7156
+      0.8658
+      0.7522
+      0.9291
+      0.7542
+      0.9028
+      0.8519
+      0.8896
+      0.7471
+
+==== Pooled methods: plain at .05, plain at alpha*, corrected (RMSSE)
+     rel* = rel. geo. mean vs IC Selection [CI clustered by country, iid for tourism];
+     ratioStarCorr = geo. mean of RMSSE(plain alpha*) / RMSSE(corrected) [CI]
+          dataset experiment correction          method meanPlain05 meanStar
+         eurostat        ETS        hac       Pool Mean       0.563    0.540
+         eurostat        ETS        hac     Pool Median       0.591    0.570
+         eurostat        ETS        hac Pool IC Weights       0.589    0.589
+         eurostat        ETS         sk       Pool Mean       0.563    0.490
+         eurostat        ETS         sk     Pool Median       0.591    0.481
+         eurostat        ETS         sk Pool IC Weights       0.589    0.589
+         eurostat      ARIMA        hac       Pool Mean       0.423    0.424
+         eurostat      ARIMA        hac     Pool Median       0.426    0.428
+         eurostat      ARIMA        hac Pool IC Weights       0.419    0.419
+         eurostat      ARIMA         sk       Pool Mean       0.423    0.428
+         eurostat      ARIMA         sk     Pool Median       0.426    0.437
+         eurostat      ARIMA         sk Pool IC Weights       0.419    0.419
+         eurostat      Cross        hac       Pool Mean       0.429    0.430
+         eurostat      Cross        hac     Pool Median       0.417    0.420
+         eurostat      Cross        hac Pool IC Weights       0.418    0.417
+         eurostat      Cross         sk       Pool Mean       0.429    0.456
+         eurostat      Cross         sk     Pool Median       0.417    0.427
+         eurostat      Cross         sk Pool IC Weights       0.418    0.418
+ eurostatPreCOVID        ETS        hac       Pool Mean       0.347    0.340
+ eurostatPreCOVID        ETS        hac     Pool Median       0.353    0.343
+ eurostatPreCOVID        ETS        hac Pool IC Weights       0.398    0.398
+ eurostatPreCOVID        ETS         sk       Pool Mean       0.347    0.314
+ eurostatPreCOVID        ETS         sk     Pool Median       0.353    0.299
+ eurostatPreCOVID        ETS         sk Pool IC Weights       0.398    0.398
+ eurostatPreCOVID      ARIMA        hac       Pool Mean       0.281    0.282
+ eurostatPreCOVID      ARIMA        hac     Pool Median       0.282    0.282
+ eurostatPreCOVID      ARIMA        hac Pool IC Weights       0.285    0.285
+ eurostatPreCOVID      ARIMA         sk       Pool Mean       0.281    0.282
+ eurostatPreCOVID      ARIMA         sk     Pool Median       0.282    0.282
+ eurostatPreCOVID      ARIMA         sk Pool IC Weights       0.285    0.285
+ eurostatPreCOVID      Cross        hac       Pool Mean       0.293    0.296
+ eurostatPreCOVID      Cross        hac     Pool Median       0.283    0.291
+ eurostatPreCOVID      Cross        hac Pool IC Weights       0.306    0.304
+ eurostatPreCOVID      Cross         sk       Pool Mean       0.293    0.308
+ eurostatPreCOVID      Cross         sk     Pool Median       0.283    0.286
+ eurostatPreCOVID      Cross         sk Pool IC Weights       0.306    0.304
+          tourism        ETS        hac       Pool Mean       0.874    0.872
+          tourism        ETS        hac     Pool Median       0.899    0.896
+          tourism        ETS        hac Pool IC Weights       0.860    0.860
+          tourism        ETS         sk       Pool Mean       0.874    0.863
+          tourism        ETS         sk     Pool Median       0.899    0.883
+          tourism        ETS         sk Pool IC Weights       0.860    0.860
+          tourism      ARIMA        hac       Pool Mean       0.835    0.834
+          tourism      ARIMA        hac     Pool Median       0.841    0.839
+          tourism      ARIMA        hac Pool IC Weights       0.847    0.847
+          tourism      ARIMA         sk       Pool Mean       0.835    0.833
+          tourism      ARIMA         sk     Pool Median       0.841    0.839
+          tourism      ARIMA         sk Pool IC Weights       0.847    0.847
+          tourism      Cross        hac       Pool Mean       0.864    0.864
+          tourism      Cross        hac     Pool Median       0.878    0.875
+          tourism      Cross        hac Pool IC Weights       0.843    0.838
+          tourism      Cross         sk       Pool Mean       0.864    0.872
+          tourism      Cross         sk     Pool Median       0.878    0.879
+          tourism      Cross         sk Pool IC Weights       0.843    0.842
+ meanCorr relPlain05 relStar relStarLow relStarHigh relCorr relCorrLow
+    0.533      0.977   0.951      0.900       1.005   0.941      0.891
+    0.557      0.999   0.965      0.919       1.014   0.950      0.907
+    0.589      0.998   0.998      0.993       1.003   0.998      0.993
+    0.463      0.977   0.888      0.836       0.943   0.854      0.801
+    0.442      0.999   0.827      0.775       0.882   0.770      0.695
+    0.589      0.998   0.998      0.993       1.003   0.998      0.993
+    0.424      1.003   1.007      0.978       1.037   1.009      0.980
+    0.430      1.014   1.023      0.996       1.050   1.029      1.001
+    0.419      0.997   0.997      0.988       1.006   0.997      0.988
+    0.432      1.003   1.023      0.990       1.057   1.028      0.994
+    0.438      1.014   1.049      1.010       1.091   1.053      1.013
+    0.419      0.997   0.997      0.987       1.006   0.997      0.987
+    0.431      1.054   1.048      0.972       1.131   1.052      0.976
+    0.424      0.999   1.008      0.962       1.056   1.015      0.966
+    0.418      1.001   0.996      0.986       1.006   0.999      0.988
+    0.467      1.054   1.098      1.023       1.178   1.117      1.035
+    0.428      0.999   1.016      0.967       1.066   1.020      0.971
+    0.418      1.001   0.997      0.987       1.006   0.997      0.987
+    0.331      0.881   0.864      0.807       0.925   0.851      0.791
+    0.330      0.879   0.850      0.776       0.930   0.828      0.750
+    0.398      0.984   0.984      0.972       0.995   0.984      0.972
+    0.313      0.881   0.824      0.752       0.902   0.818      0.743
+    0.291      0.879   0.767      0.662       0.889   0.741      0.634
+    0.398      0.984   0.984      0.972       0.995   0.984      0.972
+    0.282      0.978   0.978      0.958       0.999   0.979      0.960
+    0.282      0.977   0.978      0.953       1.005   0.978      0.953
+    0.285      0.991   0.991      0.981       1.001   0.991      0.981
+    0.282      0.978   0.979      0.960       0.999   0.978      0.958
+    0.282      0.977   0.977      0.952       1.002   0.976      0.951
+    0.285      0.991   0.991      0.981       1.001   0.991      0.981
+    0.294      0.945   0.946      0.892       1.004   0.936      0.883
+    0.289      0.912   0.918      0.861       0.979   0.918      0.861
+    0.304      0.989   0.987      0.980       0.995   0.988      0.980
+    0.310      0.945   0.964      0.904       1.028   0.981      0.915
+    0.290      0.912   0.922      0.865       0.984   0.922      0.863
+    0.304      0.989   0.987      0.980       0.995   0.987      0.980
+    0.868      1.016   1.013      0.991       1.036   1.007      0.985
+    0.893      1.048   1.039      1.013       1.064   1.037      1.013
+    0.860      0.992   0.992      0.987       0.997   0.992      0.987
+    0.860      1.016   0.998      0.976       1.022   0.990      0.967
+    0.875      1.048   1.019      0.994       1.044   0.998      0.976
+    0.860      0.992   0.992      0.988       0.997   0.992      0.988
+    0.835      0.988   0.987      0.972       1.002   0.987      0.972
+    0.841      0.995   0.993      0.976       1.010   0.994      0.977
+    0.847      0.996   0.996      0.990       1.002   0.996      0.990
+    0.831      0.988   0.984      0.968       1.001   0.984      0.967
+    0.840      0.995   0.991      0.973       1.010   0.992      0.973
+    0.847      0.996   0.996      0.990       1.003   0.996      0.990
+    0.864      1.036   1.038      1.012       1.065   1.038      1.012
+    0.874      1.047   1.047      1.019       1.076   1.047      1.019
+    0.842      1.012   1.010      0.998       1.022   1.010      1.001
+    0.863      1.036   1.051      1.025       1.078   1.041      1.016
+    0.873      1.047   1.054      1.026       1.083   1.043      1.015
+    0.837      1.012   1.011      1.001       1.020   1.008      1.000
+ relCorrHigh rankPlain05 rankStar rankCorr ratioStarCorr ratioLow ratioHigh
+       0.995        3.50     3.25     3.20         1.010    1.003      1.02
+       0.995        3.55     3.40     3.37         1.016    1.000      1.03
+       1.003        3.78     3.94     3.94         1.000    1.000      1.00
+       0.910        3.50     3.31     3.30         1.040    1.007      1.07
+       0.853        3.55     2.88     2.80         1.074    1.010      1.14
+       1.003        3.78     4.00     3.98         1.000    1.000      1.00
+       1.039        3.05     3.05     3.08         0.998    0.995      1.00
+       1.058        3.37     3.38     3.41         0.994    0.986      1.00
+       1.006        3.02     3.00     2.99         1.000    1.000      1.00
+       1.063        3.05     3.11     3.16         0.996    0.988      1.00
+       1.096        3.37     3.49     3.50         0.996    0.988      1.00
+       1.006        3.02     2.92     2.91         1.000    1.000      1.00
+       1.134        3.67     3.63     3.63         0.996    0.987      1.01
+       1.067        3.28     3.37     3.37         0.993    0.986      1.00
+       1.011        3.46     3.36     3.41         0.997    0.991      1.00
+       1.204        3.67     3.90     3.96         0.983    0.955      1.01
+       1.072        3.28     3.27     3.29         0.995    0.988      1.00
+       1.007        3.46     3.24     3.23         1.000    1.000      1.00
+       0.915        2.81     2.73     2.72         1.016    1.000      1.03
+       0.913        2.92     2.85     2.80         1.027    0.997      1.06
+       0.995        3.73     3.73     3.74         1.000    1.000      1.00
+       0.901        2.81     2.78     2.81         1.007    0.983      1.03
+       0.866        2.92     2.69     2.55         1.035    1.008      1.06
+       0.995        3.73     3.67     3.71         1.000    1.000      1.00
+       0.998        2.81     2.81     2.84         0.999    0.996      1.00
+       1.003        2.98     3.03     2.99         1.001    0.998      1.00
+       1.001        3.07     3.05     3.05         1.000    1.000      1.00
+       0.998        2.81     2.90     2.88         1.001    1.000      1.00
+       1.002        2.98     2.97     2.96         1.001    0.999      1.00
+       1.001        3.07     3.04     3.04         1.000    1.000      1.00
+       0.991        2.92     2.95     2.90         1.012    1.000      1.02
+       0.980        2.81     2.82     2.86         1.000    0.995      1.00
+       0.995        3.38     3.37     3.37         1.000    1.000      1.00
+       1.051        2.92     3.10     3.13         0.983    0.953      1.01
+       0.986        2.81     2.84     2.84         1.000    0.990      1.01
+       0.995        3.38     3.28     3.28         1.000    1.000      1.00
+       1.029        3.33     3.27     3.24         1.006    1.001      1.01
+       1.061        3.72     3.65     3.63         1.002    0.994      1.01
+       0.997        3.16     3.20     3.21         1.000    1.000      1.00
+       1.013        3.33     3.15     3.12         1.009    0.999      1.02
+       1.020        3.72     3.52     3.46         1.021    1.007      1.03
+       0.997        3.16     3.27     3.32         1.000    1.000      1.00
+       1.003        3.17     3.23     3.26         0.999    0.997      1.00
+       1.012        3.37     3.46     3.46         0.999    0.997      1.00
+       1.002        3.33     3.30     3.27         1.000    1.000      1.00
+       1.000        3.17     3.27     3.27         1.001    0.998      1.00
+       1.011        3.37     3.47     3.41         0.999    0.996      1.00
+       1.002        3.33     3.26     3.28         1.000    1.000      1.00
+       1.064        3.62     3.62     3.65         1.000    0.997      1.00
+       1.075        3.76     3.70     3.77         1.001    0.993      1.01
+       1.020        3.42     3.43     3.40         1.000    0.993      1.01
+       1.067        3.62     3.77     3.67         1.010    1.003      1.02
+       1.071        3.76     3.80     3.75         1.011    1.002      1.02
+       1.016        3.42     3.36     3.36         1.003    0.998      1.01
+ winStarShare tieShare
+       0.0532    0.860
+       0.0392    0.860
+       0.0280    0.922
+       0.1569    0.571
+       0.2129    0.571
+       0.0280    0.927
+       0.0840    0.838
+       0.0812    0.838
+       0.0756    0.838
+       0.1681    0.681
+       0.1625    0.689
+       0.1541    0.681
+       0.2801    0.473
+       0.2829    0.487
+       0.1625    0.697
+       0.2857    0.445
+       0.2885    0.451
+       0.0476    0.896
+       0.0924    0.737
+       0.1148    0.737
+       0.1064    0.821
+       0.1681    0.647
+       0.1457    0.647
+       0.0812    0.871
+       0.0756    0.863
+       0.0644    0.863
+       0.0588    0.863
+       0.1232    0.742
+       0.1120    0.742
+       0.1345    0.742
+       0.1148    0.658
+       0.1765    0.658
+       0.0392    0.916
+       0.2577    0.457
+       0.2549    0.457
+       0.0364    0.941
+       0.1148    0.728
+       0.1180    0.728
+       0.0787    0.852
+       0.2262    0.475
+       0.2098    0.475
+       0.1443    0.761
+       0.0918    0.803
+       0.0984    0.803
+       0.0918    0.803
+       0.1410    0.695
+       0.1344    0.705
+       0.1311    0.695
+       0.3115    0.348
+       0.3016    0.348
+       0.0623    0.862
+       0.3213    0.285
+       0.2984    0.289
+       0.0492    0.885

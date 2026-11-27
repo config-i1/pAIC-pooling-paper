@@ -1,0 +1,24 @@
+\begin{table}[!htbp]\footnotesize
+\centering
+\caption{In-sample sign of \eqref{eq:mseDiff} and hold-out gains of Pool Mean over Mean.}
+\label{tab:theory}
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & $\Omega$ & $r$ & $\rho$ & Pool wins \% & Predicted \% & $\kappa$ & AUC & Spearman \\
+\midrule
+ & \multicolumn{8}{c}{Eurostat} \\
+\cmidrule{2-9}
+ETS family & 0.20 & 4.3 & 0.39 & 74 & 99 & 0.04 & 0.56 & 0.34 \\
+ARIMA family & 0.25 & 3.6 & 0.51 & 94 & 100 & 0.00 & 0.88 & 0.57 \\
+Across families (qpAICc) & 0.33 & 4.3 & 0.49 & 87 & 98 & 0.17 & 0.78 & 0.57 \\
+\midrule
+ & \multicolumn{8}{c}{Eurostat, pre-COVID window} \\
+\cmidrule{2-9}
+ETS family & 0.40 & 27.8 & 0.24 & 92 & 99 & 0.11 & 0.84 & 0.65 \\
+ARIMA family & 0.38 & 18.6 & 0.32 & 98 & 99 & -0.01 & 0.98 & 0.60 \\
+Across families (qpAICc) & 0.47 & 20.7 & 0.34 & 97 & 99 & 0.10 & 0.94 & 0.72 \\
+\bottomrule
+\end{tabular}
+\end{table}

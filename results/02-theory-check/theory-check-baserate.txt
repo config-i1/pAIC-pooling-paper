@@ -1,0 +1,81 @@
+
+#### Classification of the hold-out sign by D_in > 0 ####
+          dataset experiment  operator   n baseRate predicted agree   kappa  TP FP FN  TN lossSens lossPrec  auc spearman spearmanWin spearmanLoss spearmanR
+         eurostat        ETS      Mean 357     0.73     0.989  0.74  0.0598 261 92  0   4    0.042     1.00 0.56    0.356       0.521       0.0497    0.3203
+         eurostat        ETS ICWeights 168     0.54     0.298  0.40 -0.1631  20 30 71  47    0.610     0.40 0.53    0.111      -0.445       0.6557   -0.1051
+         eurostat      ARIMA      Mean 357     0.94     0.997  0.94  0.0784 334 22  0   1    0.043     1.00 0.88    0.580       0.521       0.6107    0.5818
+         eurostat      ARIMA ICWeights 308     0.39     0.451  0.57  0.1307  64 75 56 113    0.601     0.67 0.59    0.202       0.115       0.1784    0.0805
+         eurostat      Cross      Mean 357     0.86     0.983  0.87  0.1566 307 44  1   5    0.102     0.83 0.76    0.562       0.523       0.2102    0.5610
+         eurostat      Cross ICWeights 126     0.43     0.270  0.65  0.2524  22 12 32  60    0.833     0.65 0.65    0.265      -0.284       0.3513   -0.0122
+ eurostatPreCOVID        ETS      Mean 357     0.92     0.992  0.92  0.1156 328 26  1   2    0.071     0.67 0.82    0.657       0.627       0.3027    0.6771
+ eurostatPreCOVID        ETS ICWeights  53     0.40     0.321  0.51 -0.0600   6 11 15  21    0.656     0.58 0.54    0.091      -0.342       0.1785    0.0457
+ eurostatPreCOVID      ARIMA      Mean 357     0.99     0.994  0.99 -0.0068 352  3  2   0    0.000     0.00 0.96    0.603       0.594       1.0000    0.5918
+ eurostatPreCOVID      ARIMA ICWeights 134     0.41     0.388  0.51 -0.0107  21 31 34  48    0.608     0.59 0.49    0.040       0.042       0.1258    0.0505
+ eurostatPreCOVID      Cross      Mean 357     0.96     0.986  0.96  0.1939 340 12  3   2    0.143     0.40 0.95    0.697       0.661       0.3143    0.7023
+ eurostatPreCOVID      Cross ICWeights  17     0.35     0.059  0.71  0.2056   1  0  5  11    1.000     0.69 0.61    0.233      -0.029       0.2364    0.0809
+          tourism        ETS      Mean 305     0.83     0.967  0.81  0.0424 245 50  7   3    0.057     0.30 0.73    0.691       0.740      -0.1215    0.6800
+          tourism        ETS ICWeights  64     0.58     0.438  0.61  0.2337  20  8 17  19    0.704     0.53 0.62    0.259       0.085       0.3376    0.2737
+          tourism      ARIMA      Mean 305     0.86     0.993  0.86  0.0313 260 43  1   1    0.023     0.50 0.75    0.692       0.711      -0.0526    0.6951
+          tourism      ARIMA ICWeights 174     0.47     0.506  0.64  0.2878  54 34 28  58    0.630     0.67 0.67    0.233       0.076      -0.1144   -0.0096
+          tourism      Cross      Mean 305     0.79     0.816  0.88  0.6269 227 22 14  42    0.656     0.75 0.91    0.834       0.783       0.5285    0.8405
+          tourism      Cross ICWeights  27     0.19     0.037  0.85  0.2895   1  0  4  22    1.000     0.85 0.64    0.126       0.200      -0.0051    0.2131
+
+#### Calibration: Mean operator, by quintile of D_in (gain = relative MSE reduction) ####
+          dataset experiment quintile medianDIn winRate medianGain meanGain
+         eurostat        ETS       Q1      0.60    0.61      0.242    0.431
+         eurostat        ETS       Q2      1.38    0.77      1.083    1.405
+         eurostat        ETS       Q3      2.42    0.73      1.299    5.000
+         eurostat        ETS       Q4      3.70    0.75      1.345    2.012
+         eurostat        ETS       Q5      8.85    0.79      3.460    8.592
+         eurostat      ARIMA       Q1      0.55    0.76      1.391    3.869
+         eurostat      ARIMA       Q2      1.16    0.93      2.796    5.273
+         eurostat      ARIMA       Q3      1.83    0.99      4.989    6.938
+         eurostat      ARIMA       Q4      3.17    1.00      5.660    9.723
+         eurostat      ARIMA       Q5      7.86    1.00     23.531   29.218
+         eurostat      Cross       Q1      0.54    0.58      0.340    0.864
+         eurostat      Cross       Q2      1.35    0.92      1.804    1.996
+         eurostat      Cross       Q3      2.29    0.93      2.291    3.970
+         eurostat      Cross       Q4      3.97    0.97      4.454    7.548
+         eurostat      Cross       Q5      7.91    0.92      5.763   16.770
+ eurostatPreCOVID        ETS       Q1      2.60    0.75      1.002    2.407
+ eurostatPreCOVID        ETS       Q2      8.93    0.93      3.943    6.881
+ eurostatPreCOVID        ETS       Q3     17.23    0.97      5.974    7.206
+ eurostatPreCOVID        ETS       Q4     26.40    0.96      6.000   10.431
+ eurostatPreCOVID        ETS       Q5     60.34    1.00     18.782   26.648
+ eurostatPreCOVID      ARIMA       Q1      1.94    0.96      3.858   10.072
+ eurostatPreCOVID      ARIMA       Q2      5.51    1.00     15.951   25.405
+ eurostatPreCOVID      ARIMA       Q3      8.88    1.00     13.277   50.572
+ eurostatPreCOVID      ARIMA       Q4     15.17    1.00     19.433   37.997
+ eurostatPreCOVID      ARIMA       Q5     35.17    1.00     48.615   83.496
+ eurostatPreCOVID      Cross       Q1      2.18    0.81      1.562    3.324
+ eurostatPreCOVID      Cross       Q2      6.28    1.00      7.106    9.606
+ eurostatPreCOVID      Cross       Q3     10.77    1.00      7.857   11.209
+ eurostatPreCOVID      Cross       Q4     17.69    1.00     16.775   30.091
+ eurostatPreCOVID      Cross       Q5     37.27    1.00     27.586   44.132
+          tourism        ETS       Q1      0.10    0.62      0.066    0.120
+          tourism        ETS       Q2      0.37    0.75      0.209    0.290
+          tourism        ETS       Q3      0.71    0.90      0.515    1.393
+          tourism        ETS       Q4      1.24    0.87      1.315    1.904
+          tourism        ETS       Q5      2.89    0.98      2.968    5.021
+          tourism      ARIMA       Q1      0.16    0.70      0.222    1.079
+          tourism      ARIMA       Q2      0.40    0.75      0.461    0.475
+          tourism      ARIMA       Q3      0.70    0.90      1.095    2.546
+          tourism      ARIMA       Q4      1.23    0.92      1.856    4.655
+          tourism      ARIMA       Q5      2.58    1.00      6.281   10.912
+          tourism      Cross       Q1     -0.14    0.25     -0.118   -0.038
+          tourism      Cross       Q2      0.25    0.84      0.134    0.186
+          tourism      Cross       Q3      0.66    0.90      0.504    1.237
+          tourism      Cross       Q4      1.27    0.97      1.618    3.117
+          tourism      Cross       Q5      2.81    1.00      6.073    8.029
+
+#### Threshold on D_in by Youden's J, half-split, test-half averages over 200 splits ####
+          dataset experiment threshold predicted agree naive kappa lossSens lossPrec
+         eurostat        ETS      2.32      0.62  0.58  0.73 0.065     0.43    0.328
+         eurostat      ARIMA      1.11      0.72  0.76  0.94 0.234     0.85    0.194
+         eurostat      Cross      1.20      0.75  0.78  0.86 0.330     0.63    0.356
+ eurostatPreCOVID        ETS      7.33      0.75  0.78  0.92 0.239     0.68    0.227
+ eurostatPreCOVID      ARIMA      1.01      0.95  0.95  0.99 0.115     0.57    0.077
+ eurostatPreCOVID      Cross      3.41      0.86  0.88  0.96 0.316     0.86    0.233
+          tourism        ETS      0.45      0.65  0.70  0.82 0.248     0.63    0.324
+          tourism      ARIMA      0.53      0.60  0.66  0.86 0.212     0.71    0.257
+          tourism      Cross      0.17      0.73  0.85  0.79 0.589     0.77    0.626

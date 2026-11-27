@@ -1,0 +1,14 @@
+           dataset experiment   n  p qMean qMedian wBestMean wBestMedian
+1         eurostat      ARIMA 357 16  4.23       4     0.771       0.845
+2 eurostatPreCOVID      ARIMA 357 16  6.17       6     0.670       0.673
+3         eurostat      Cross 357 36 11.46      12     0.820       0.927
+4 eurostatPreCOVID      Cross 357 36 16.41      17     0.917       1.000
+5         eurostat        ETS 357 15  3.57       3     0.878       0.902
+6 eurostatPreCOVID        ETS 357 15  5.62       6     0.792       0.820
+  effNMean effNMedian excludedZero excludedMedian excludedMedianNonzero
+1     1.76       1.37       0.0392       5.30e-04              7.44e-04
+2     2.09       1.98       0.3529       1.92e-05              7.80e-04
+3     1.67       1.16       0.5294       1.18e-09              2.38e-02
+4     1.31       1.00       0.9272       5.60e-22              3.91e-04
+5     1.29       1.22       0.5350       7.52e-13              2.12e-02
+6     1.57       1.45       0.8487       2.27e-17              3.53e-07

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]\footnotesize
+\centering
+\caption{Pools and IC weights at $\alpha=0.05$, means over series. Effective: $1/\sum w_i^2$; $1-\Omega$: IC weight outside the pool.}
+\label{tab:pools}
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & & \multicolumn{4}{c}{IC Weights} \\
+\cmidrule{4-7}
+ & Candidates & Pool size & Best & Effective & $1-\Omega \approx 0$ (\%) & Median $1-\Omega$ \\
+\midrule
+ETS family & 15 & 3.57 & 0.88 & 1.29 & 54 & 0.02 \\
+ARIMA family & 16 & 4.23 & 0.77 & 1.76 & 4 & $<0.01$ \\
+Across families (qpAICc) & 36 & 11.46 & 0.82 & 1.67 & 53 & 0.02 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,32 @@
+\begin{table}[!htbp]\footnotesize
+\centering
+\caption{Sensitivity to the significance level $\alpha$ of the pooling test (Eurostat): average pool size and mean RMSSE of the pooled combinations.}
+\label{tab:alpha}
+\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{lrrrr}
+\toprule
+ & $\alpha=0.01$ & $\alpha=0.05$ & $\alpha=0.1$ & $\alpha=0.25$ \\
+\midrule
+ & \multicolumn{4}{c}{ETS family} \\
+\cmidrule{2-5}
+Average pool size & 4.0 & 3.6 & 3.4 & 3.1 \\
+Pool Mean & 0.555 & 0.563 & 0.568 & 0.572 \\
+Pool Median & 0.591 & 0.591 & 0.596 & 0.592 \\
+Pool IC Weights & 0.589 & 0.589 & 0.591 & 0.593 \\
+\midrule
+ & \multicolumn{4}{c}{ARIMA family} \\
+\cmidrule{2-5}
+Average pool size & 4.7 & 4.2 & 4.0 & 3.6 \\
+Pool Mean & 0.424 & 0.423 & 0.423 & 0.422 \\
+Pool Median & 0.428 & 0.426 & 0.427 & 0.425 \\
+Pool IC Weights & 0.419 & 0.419 & 0.420 & 0.420 \\
+\midrule
+ & \multicolumn{4}{c}{Across families (qpAICc)} \\
+\cmidrule{2-5}
+Average pool size & 13.0 & 11.5 & 10.6 & 9.4 \\
+Pool Mean & 0.430 & 0.429 & 0.432 & 0.430 \\
+Pool Median & 0.420 & 0.417 & 0.418 & 0.420 \\
+Pool IC Weights & 0.417 & 0.418 & 0.418 & 0.420 \\
+\bottomrule
+\end{tabular}
+\end{table}

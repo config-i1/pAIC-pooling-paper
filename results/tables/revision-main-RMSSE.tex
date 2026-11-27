@@ -1,0 +1,42 @@
+\begin{table}[!htbp]\footnotesize
+\centering
+\caption{RMSSE across the 357 Eurostat series.}
+\label{tab:mainRMSSE}
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrcr}
+\toprule
+ & Q1 & Median & Mean & Q3 & Avg rank & Rel. geo. mean [95\% CI] & Win \% \\
+\midrule
+ & \multicolumn{7}{c}{ETS family} \\
+\cmidrule{2-8}
+IC Selection & 0.286 & 0.463 & 0.592 & 0.697 & 3.64 & 1.000 [1.000, 1.000] & -- \\
+IC Weights & 0.286 & 0.459 & 0.589 & 0.686 & 3.79 & 0.998 [0.993, 1.003] & 45.7 \\
+Mean & 0.436 & 0.607 & 0.665 & 0.831 & 5.41 & 1.311 [1.155, 1.489] & 25.8 \\
+Median & \textbf{0.284} & 0.499 & 0.607 & 0.830 & 4.32 & 1.042 [0.952, 1.140] & 39.5 \\
+Pool Mean & \textbf{0.284} & \textbf{0.448} & \textbf{0.563} & \textbf{0.676} & \textbf{3.50} & \textbf{0.977} [0.921, 1.035] & \textbf{52.9} \\
+Pool Median & 0.285 & 0.452 & 0.591 & 0.710 & 3.55 & 0.999 [0.949, 1.052] & 52.4 \\
+Pool IC Weights & 0.286 & 0.459 & 0.589 & 0.687 & 3.78 & 0.998 [0.993, 1.002] & 46.8 \\
+\midrule
+ & \multicolumn{7}{c}{ARIMA family} \\
+\cmidrule{2-8}
+IC Selection & \textbf{0.206} & 0.350 & 0.420 & 0.555 & 3.35 & 1.000 [1.000, 1.000] & -- \\
+IC Weights & \textbf{0.206} & \textbf{0.349} & \textbf{0.419} & \textbf{0.554} & \textbf{2.99} & \textbf{0.997} [0.987, 1.006] & \textbf{59.9} \\
+Mean & 0.578 & 0.763 & 0.880 & 1.027 & 6.33 & 2.384 [2.069, 2.748] & 7.8 \\
+Median & 0.540 & 0.662 & 0.744 & 0.860 & 5.90 & 2.079 [1.805, 2.394] & 8.4 \\
+Pool Mean & 0.212 & 0.359 & 0.423 & 0.569 & 3.05 & 1.003 [0.975, 1.031] & 51.0 \\
+Pool Median & 0.214 & 0.366 & 0.426 & 0.570 & 3.37 & 1.014 [0.990, 1.040] & 45.4 \\
+Pool IC Weights & \textbf{0.206} & \textbf{0.349} & \textbf{0.419} & \textbf{0.554} & 3.02 & \textbf{0.997} [0.988, 1.006] & \textbf{59.9} \\
+\midrule
+ & \multicolumn{7}{c}{Across families (qpAICc)} \\
+\cmidrule{2-8}
+IC Selection & 0.225 & 0.348 & 0.420 & \textbf{0.531} & 3.61 & 1.000 [1.000, 1.000] & -- \\
+IC Weights & 0.225 & \textbf{0.343} & 0.418 & 0.538 & \textbf{3.17} & \textbf{0.997} [0.987, 1.006] & \textbf{54.1} \\
+Mean & 0.460 & 0.640 & 0.711 & 0.878 & 6.33 & 1.923 [1.684, 2.197] & 11.5 \\
+Median & 0.252 & 0.419 & 0.501 & 0.658 & 4.47 & 1.193 [1.118, 1.275] & 32.2 \\
+Pool Mean & 0.237 & 0.376 & 0.429 & 0.537 & 3.67 & 1.054 [0.980, 1.133] & 46.5 \\
+Pool Median & \textbf{0.211} & 0.358 & \textbf{0.417} & 0.549 & 3.28 & 0.999 [0.955, 1.044] & 53.5 \\
+Pool IC Weights & 0.230 & 0.346 & 0.418 & 0.539 & 3.46 & 1.001 [0.989, 1.012] & 47.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
