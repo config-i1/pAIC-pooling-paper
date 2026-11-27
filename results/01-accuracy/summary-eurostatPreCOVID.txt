@@ -1,0 +1,209 @@
+==== eurostatPreCOVID: 357 of 357 series, h=12 ====
+Failed fits (model: count): none
+--- ETS / RMSSE (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.183 0.288 0.404 0.527 4.084   1.000      0.000     
+IC Weights      0.177 0.292 0.398 0.518 3.588   0.984      0.599     
+Mean            0.511 0.642 0.692 0.818 6.406   2.127      0.106     
+Median          0.189 0.317 0.437 0.563 4.468   1.069      0.417     
+Pool Mean       0.158 0.270 0.347 0.411 2.811   0.881      0.681     
+Pool Median     0.156 0.256 0.353 0.423 2.917   0.879      0.664     
+Pool IC Weights 0.177 0.292 0.398 0.518 3.725   0.984      0.599     
+--- ETS / SAME (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.074 0.184 0.309 0.417 4.513   1.000      0.000     
+IC Weights      0.071 0.169 0.301 0.396 4.007   0.939      0.608     
+Mean            0.091 0.168 0.288 0.357 4.521   0.972      0.476     
+Median          0.058 0.141 0.253 0.353 3.723   0.777      0.583     
+Pool Mean       0.061 0.151 0.257 0.340 3.455   0.862      0.633     
+Pool Median     0.063 0.160 0.263 0.344 3.707   0.821      0.588     
+Pool IC Weights 0.071 0.169 0.301 0.396 4.074   0.939      0.608     
+Nemenyi RMSSE mean ranks: Pool Mean=2.81; Pool Median=2.92; IC Weights=3.59; Pool IC Weights=3.73; IC Selection=4.08; Median=4.47; Mean=6.41
+Not significantly different from best: Pool Mean, Pool Median
+Alpha sensitivity (ETS): mean pool size 0.01=6.3; 0.05=5.6; 0.1=5.4; 0.25=4.9
+                0.01  0.05  0.1   0.25 
+Pool Mean       0.338 0.347 0.351 0.354
+Pool Median     0.341 0.353 0.360 0.368
+Pool IC Weights 0.398 0.398 0.398 0.398
+--- ARIMA / RMSSE (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.141 0.230 0.288 0.348 3.345   1.000      0.000     
+IC Weights      0.141 0.230 0.285 0.349 3.066   0.991      0.580     
+Mean            0.694 0.867 0.990 1.154 6.812   3.965      0.022     
+Median          0.563 0.738 0.803 0.972 5.927   3.211      0.042     
+Pool Mean       0.139 0.228 0.281 0.339 2.807   0.978      0.569     
+Pool Median     0.139 0.230 0.282 0.338 2.978   0.977      0.552     
+Pool IC Weights 0.141 0.230 0.285 0.349 3.066   0.991      0.574     
+--- ARIMA / SAME (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.049 0.125 0.200 0.277 3.305   1.000      0.000     
+IC Weights      0.048 0.123 0.195 0.277 3.196   1.000      0.535     
+Mean            0.368 0.575 0.767 1.002 6.269   5.532      0.104     
+Median          0.344 0.497 0.589 0.791 5.697   4.464      0.118     
+Pool Mean       0.043 0.128 0.192 0.261 3.104   0.915      0.524     
+Pool Median     0.043 0.125 0.193 0.262 3.297   0.947      0.485     
+Pool IC Weights 0.048 0.124 0.195 0.277 3.132   0.994      0.535     
+Nemenyi RMSSE mean ranks: Pool Mean=2.81; Pool Median=2.98; IC Weights=3.07; Pool IC Weights=3.07; IC Selection=3.34; Median=5.93; Mean=6.81
+Not significantly different from best: Pool Mean, Pool Median, IC Weights, Pool IC Weights
+Alpha sensitivity (ARIMA): mean pool size 0.01=6.6; 0.05=6.2; 0.1=5.9; 0.25=5.3
+                0.01  0.05  0.1   0.25 
+Pool Mean       0.282 0.281 0.281 0.281
+Pool Median     0.282 0.282 0.281 0.282
+Pool IC Weights 0.285 0.285 0.285 0.285
+--- Cross / RMSSE (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.152 0.228 0.309 0.372 3.936   1.000      0.000     
+IC Weights      0.150 0.221 0.304 0.359 3.326   0.987      0.625     
+Mean            0.557 0.703 0.781 0.949 6.818   3.027      0.034     
+Median          0.172 0.265 0.356 0.467 4.807   1.161      0.308     
+Pool Mean       0.136 0.222 0.293 0.360 2.924   0.945      0.599     
+Pool Median     0.131 0.210 0.283 0.348 2.807   0.912      0.644     
+Pool IC Weights 0.150 0.221 0.306 0.359 3.382   0.989      0.627     
+--- Cross / SAME (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.041 0.122 0.217 0.273 3.889   1.000      0.000     
+IC Weights      0.043 0.116 0.212 0.265 3.367   0.978      0.602     
+Mean            0.220 0.372 0.510 0.697 6.289   3.707      0.115     
+Median          0.051 0.142 0.243 0.324 4.171   1.227      0.434     
+Pool Mean       0.039 0.132 0.217 0.270 3.504   1.032      0.507     
+Pool Median     0.043 0.120 0.202 0.268 3.373   1.002      0.532     
+Pool IC Weights 0.043 0.116 0.214 0.265 3.408   0.980      0.602     
+Nemenyi RMSSE mean ranks: Pool Median=2.81; Pool Mean=2.92; IC Weights=3.33; Pool IC Weights=3.38; IC Selection=3.94; Median=4.81; Mean=6.82
+Not significantly different from best: Pool Median, Pool Mean
+Alpha sensitivity (Cross): mean pool size 0.01=17.3; 0.05=16.4; 0.1=15.8; 0.25=14.6
+                0.01  0.05  0.1   0.25 
+Pool Mean       0.296 0.293 0.293 0.292
+Pool Median     0.291 0.283 0.289 0.275
+Pool IC Weights 0.304 0.306 0.306 0.306
+--- CrossRel / RMSSE (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.172 0.276 0.359 0.421 3.909   1.000      0.000     
+IC Weights      0.170 0.272 0.355 0.413 3.688   0.989      0.552     
+Mean            0.557 0.703 0.781 0.949 6.709   2.610      0.070     
+Median          0.172 0.265 0.356 0.467 4.515   1.001      0.395     
+Pool Mean       0.136 0.224 0.291 0.362 2.790   0.814      0.658     
+Pool Median     0.131 0.208 0.275 0.344 2.675   0.779      0.683     
+Pool IC Weights 0.168 0.271 0.354 0.413 3.714   0.985      0.546     
+--- CrossRel / SAME (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.062 0.165 0.267 0.333 4.035   1.000      0.000     
+IC Weights      0.057 0.154 0.260 0.325 3.679   0.967      0.583     
+Mean            0.220 0.372 0.510 0.697 6.126   2.746      0.176     
+Median          0.051 0.142 0.243 0.324 3.950   0.909      0.504     
+Pool Mean       0.041 0.132 0.213 0.268 3.314   0.792      0.577     
+Pool Median     0.041 0.120 0.194 0.268 3.129   0.738      0.608     
+Pool IC Weights 0.055 0.149 0.258 0.325 3.768   0.954      0.583     
+Nemenyi RMSSE mean ranks: Pool Median=2.68; Pool Mean=2.79; IC Weights=3.69; Pool IC Weights=3.71; IC Selection=3.91; Median=4.52; Mean=6.71
+Not significantly different from best: Pool Median, Pool Mean
+Alpha sensitivity (CrossRel): mean pool size 0.01=17.2; 0.05=16.2; 0.1=15.7; 0.25=14.7
+                0.01  0.05  0.1   0.25 
+Pool Mean       0.293 0.291 0.292 0.291
+Pool Median     0.283 0.275 0.288 0.275
+Pool IC Weights 0.354 0.354 0.354 0.354
+Pool composition Cross (mean count; share of series with >=1): ETS 7.24 1.00; ARIMA 7.35 1.00; CES 0.84 0.83; Theta 0.98 0.98
+Pool composition CrossRel (mean count; share of series with >=1): ETS 7.18 1.00; ARIMA 7.18 1.00; CES 0.87 0.85; Theta 0.98 0.98
+--- Capacity ETS: mean (s.e.) over series
+                SL 0.9        SL 0.95       SL 0.99       LostSales 0.9
+IC Selection    0.969 (0.009) 0.980 (0.007) 0.992 (0.005) 0.010 (0.005)
+IC Weights      0.966 (0.010) 0.980 (0.007) 0.992 (0.005) 0.010 (0.005)
+Mean            0.994 (0.004) 0.997 (0.003) 1.000 (0.000) 0.002 (0.002)
+Median          0.986 (0.006) 0.989 (0.006) 0.994 (0.004) 0.006 (0.004)
+Pool Mean       0.972 (0.009) 0.980 (0.007) 0.994 (0.004) 0.009 (0.005)
+Pool Median     0.969 (0.009) 0.978 (0.008) 0.992 (0.005) 0.010 (0.005)
+Pool IC Weights 0.966 (0.010) 0.980 (0.007) 0.992 (0.005) 0.010 (0.005)
+                LostSales 0.95 LostSales 0.99 Unsold 0.9    Unsold 0.95  
+IC Selection    0.007 (0.004)  0.004 (0.003)  0.409 (0.020) 0.536 (0.023)
+IC Weights      0.007 (0.004)  0.005 (0.003)  0.407 (0.020) 0.532 (0.023)
+Mean            0.001 (0.001)  0.000 (0.000)  1.782 (0.031) 2.172 (0.033)
+Median          0.004 (0.003)  0.002 (0.002)  0.917 (0.050) 1.155 (0.058)
+Pool Mean       0.007 (0.004)  0.004 (0.003)  0.413 (0.018) 0.536 (0.021)
+Pool Median     0.007 (0.004)  0.004 (0.003)  0.419 (0.020) 0.546 (0.022)
+Pool IC Weights 0.007 (0.004)  0.005 (0.003)  0.407 (0.020) 0.532 (0.023)
+                Unsold 0.99  
+IC Selection    0.792 (0.031)
+IC Weights      0.789 (0.031)
+Mean            2.603 (0.042)
+Median          1.562 (0.072)
+Pool Mean       0.800 (0.030)
+Pool Median     0.811 (0.031)
+Pool IC Weights 0.789 (0.031)
+--- Capacity ARIMA: mean (s.e.) over series
+                SL 0.9        SL 0.95       SL 0.99       LostSales 0.9
+IC Selection    0.978 (0.008) 0.986 (0.006) 0.994 (0.004) 0.008 (0.004)
+IC Weights      0.983 (0.007) 0.986 (0.006) 0.994 (0.004) 0.008 (0.004)
+Mean            0.992 (0.005) 0.997 (0.003) 1.000 (0.000) 0.002 (0.001)
+Median          0.989 (0.006) 0.997 (0.003) 0.997 (0.003) 0.003 (0.003)
+Pool Mean       0.983 (0.007) 0.986 (0.006) 0.994 (0.004) 0.008 (0.004)
+Pool Median     0.980 (0.007) 0.986 (0.006) 0.994 (0.004) 0.008 (0.004)
+Pool IC Weights 0.983 (0.007) 0.986 (0.006) 0.994 (0.004) 0.008 (0.004)
+                LostSales 0.95 LostSales 0.99 Unsold 0.9    Unsold 0.95  
+IC Selection    0.006 (0.004)  0.004 (0.003)  0.476 (0.019) 0.604 (0.022)
+IC Weights      0.006 (0.004)  0.004 (0.003)  0.469 (0.018) 0.598 (0.022)
+Mean            0.000 (0.000)  0.000 (0.000)  1.031 (0.023) 1.518 (0.025)
+Median          0.002 (0.002)  0.001 (0.001)  0.819 (0.020) 1.309 (0.024)
+Pool Mean       0.006 (0.004)  0.004 (0.003)  0.459 (0.017) 0.588 (0.021)
+Pool Median     0.006 (0.004)  0.004 (0.003)  0.462 (0.017) 0.591 (0.021)
+Pool IC Weights 0.006 (0.004)  0.004 (0.003)  0.469 (0.018) 0.598 (0.022)
+                Unsold 0.99  
+IC Selection    0.867 (0.030)
+IC Weights      0.861 (0.029)
+Mean            1.957 (0.032)
+Median          1.752 (0.032)
+Pool Mean       0.850 (0.029)
+Pool Median     0.858 (0.029)
+Pool IC Weights 0.862 (0.029)
+--- Capacity Cross: mean (s.e.) over series
+                SL 0.9        SL 0.95       SL 0.99       LostSales 0.9
+IC Selection    0.871 (0.018) 0.913 (0.015) 0.972 (0.009) 0.024 (0.008)
+IC Weights      0.874 (0.018) 0.916 (0.015) 0.972 (0.009) 0.024 (0.008)
+Mean            0.989 (0.006) 0.997 (0.003) 1.000 (0.000) 0.002 (0.002)
+Median          0.986 (0.006) 0.986 (0.006) 0.994 (0.004) 0.007 (0.004)
+Pool Mean       0.975 (0.008) 0.986 (0.006) 0.994 (0.004) 0.009 (0.005)
+Pool Median     0.978 (0.008) 0.986 (0.006) 0.994 (0.004) 0.008 (0.004)
+Pool IC Weights 0.874 (0.018) 0.916 (0.015) 0.972 (0.009) 0.024 (0.008)
+                LostSales 0.95 LostSales 0.99 Unsold 0.9    Unsold 0.95  
+IC Selection    0.015 (0.006)  0.009 (0.005)  0.335 (0.019) 0.420 (0.022)
+IC Weights      0.015 (0.006)  0.009 (0.005)  0.334 (0.019) 0.418 (0.022)
+Mean            0.001 (0.001)  0.000 (0.000)  1.210 (0.022) 1.635 (0.025)
+Median          0.004 (0.003)  0.002 (0.002)  0.572 (0.019) 0.747 (0.024)
+Pool Mean       0.007 (0.004)  0.004 (0.003)  0.425 (0.017) 0.550 (0.021)
+Pool Median     0.006 (0.004)  0.004 (0.003)  0.444 (0.018) 0.571 (0.022)
+Pool IC Weights 0.015 (0.006)  0.009 (0.005)  0.334 (0.019) 0.418 (0.022)
+                Unsold 0.99  
+IC Selection    0.608 (0.028)
+IC Weights      0.607 (0.028)
+Mean            2.050 (0.032)
+Median          1.081 (0.034)
+Pool Mean       0.806 (0.029)
+Pool Median     0.833 (0.030)
+Pool IC Weights 0.607 (0.028)
+--- Capacity CrossRel: mean (s.e.) over series
+                SL 0.9        SL 0.95       SL 0.99       LostSales 0.9
+IC Selection    0.880 (0.017) 0.924 (0.014) 0.975 (0.008) 0.023 (0.008)
+IC Weights      0.891 (0.017) 0.930 (0.014) 0.980 (0.007) 0.022 (0.008)
+Mean            0.989 (0.006) 0.997 (0.003) 1.000 (0.000) 0.002 (0.002)
+Median          0.986 (0.006) 0.986 (0.006) 0.994 (0.004) 0.007 (0.004)
+Pool Mean       0.975 (0.008) 0.986 (0.006) 0.994 (0.004) 0.009 (0.005)
+Pool Median     0.980 (0.007) 0.986 (0.006) 0.994 (0.004) 0.008 (0.004)
+Pool IC Weights 0.891 (0.017) 0.930 (0.014) 0.980 (0.007) 0.022 (0.008)
+                LostSales 0.95 LostSales 0.99 Unsold 0.9    Unsold 0.95  
+IC Selection    0.015 (0.006)  0.009 (0.005)  0.340 (0.019) 0.454 (0.022)
+IC Weights      0.014 (0.006)  0.008 (0.005)  0.341 (0.018) 0.454 (0.022)
+Mean            0.001 (0.001)  0.000 (0.000)  1.210 (0.022) 1.635 (0.025)
+Median          0.004 (0.003)  0.002 (0.002)  0.572 (0.019) 0.747 (0.024)
+Pool Mean       0.006 (0.004)  0.004 (0.003)  0.424 (0.017) 0.549 (0.021)
+Pool Median     0.006 (0.004)  0.004 (0.003)  0.438 (0.017) 0.568 (0.021)
+Pool IC Weights 0.014 (0.006)  0.008 (0.005)  0.342 (0.018) 0.455 (0.022)
+                Unsold 0.99  
+IC Selection    0.672 (0.030)
+IC Weights      0.675 (0.030)
+Mean            2.050 (0.032)
+Median          1.081 (0.034)
+Pool Mean       0.806 (0.029)
+Pool Median     0.829 (0.029)
+Pool IC Weights 0.676 (0.030)
+Long-run variance factor f of rank series (T_eff = T/f): quartiles by experiment
+    ETS ARIMA Cross CrossRel
+25%   1     1     1        1
+50%   1     1     1        1
+75%   1     1     1        1

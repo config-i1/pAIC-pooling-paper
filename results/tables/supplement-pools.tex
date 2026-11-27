@@ -1,0 +1,49 @@
+\begin{table}[!htbp]
+\footnotesize
+\centering
+\caption{Pools formed by the standard test at the 5\% level: average pool size, percentage of series in which the generating model and the expected-loss oracle are in the pool, percentage of irrelevant models included, of relevant models excluded, and of the added unsuitable models included, and the Jaccard index between the pools of two independent series from the same process. 1000 replications per row.}
+\label{tab:S-pools}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Process & $T$ & Added & $p$ & Pool size & Generating \% & Oracle \% & False incl. \% & False excl. \% & Unsuitable \% & Jaccard \\
+\midrule
+ETS(A,N,A) & 60 & 0 & 15 & 6.60 & 100.0 & 79.4 & 31.2 & 4.7 & -- & 0.77 \\
+ &  & 5 & 20 & 7.82 & 100.0 & 92.1 & 28.5 & 0.7 & 1.9 & 0.84 \\
+ &  & 15 & 30 & 9.55 & 100.0 & 98.4 & 24.3 & 0.0 & 7.0 & 0.84 \\
+ & 160 & 0 & 15 & 6.08 & 100.0 & 70.9 & 26.8 & 4.5 & -- & 0.74 \\
+ &  & 5 & 20 & 7.35 & 100.0 & 90.7 & 25.7 & 0.5 & 0.0 & 0.86 \\
+ &  & 15 & 30 & 8.22 & 100.0 & 99.4 & 19.3 & 0.0 & 0.0 & 0.96 \\
+\midrule
+ETS(A,Ad,A) & 60 & 0 & 15 & 7.12 & 96.6 & 90.6 & 44.0 & 3.4 & -- & 0.78 \\
+ &  & 5 & 20 & 8.00 & 99.3 & 95.8 & 36.9 & 0.7 & 3.7 & 0.82 \\
+ &  & 15 & 30 & 9.75 & 99.9 & 98.3 & 30.2 & 0.1 & 9.2 & 0.79 \\
+ & 160 & 0 & 15 & 6.10 & 98.7 & 90.8 & 36.5 & 1.3 & -- & 0.74 \\
+ &  & 5 & 20 & 6.83 & 99.8 & 96.3 & 30.7 & 0.2 & 0.0 & 0.80 \\
+ &  & 15 & 30 & 7.63 & 100.0 & 98.3 & 22.9 & 0.0 & 0.0 & 0.85 \\
+\midrule
+ETS(M,A,M) & 60 & 0 & 15 & 6.48 & 100.0 & 95.7 & 34.6 & 0.7 & -- & 0.73 \\
+ &  & 5 & 20 & 7.69 & 100.0 & 98.6 & 31.6 & 0.1 & 2.2 & 0.80 \\
+ &  & 15 & 30 & 9.30 & 100.0 & 99.9 & 26.1 & 0.0 & 5.2 & 0.82 \\
+ & 160 & 0 & 15 & 3.67 & 98.0 & 95.6 & 13.0 & 1.0 & -- & 0.74 \\
+ &  & 5 & 20 & 4.45 & 98.3 & 97.0 & 13.7 & 0.9 & 0.0 & 0.71 \\
+ &  & 15 & 30 & 5.93 & 98.3 & 98.8 & 14.1 & 0.9 & 0.0 & 0.68 \\
+\midrule
+ETS(M,A,M), out & 60 & 0 & 13 & 6.15 & -- & 91.9 & -- & -- & -- & 0.83 \\
+ &  & 5 & 18 & 6.86 & -- & 96.8 & -- & -- & 4.2 & 0.87 \\
+ &  & 15 & 28 & 8.52 & -- & 98.9 & -- & -- & 10.2 & 0.79 \\
+ & 160 & 0 & 13 & 3.62 & -- & 60.7 & -- & -- & -- & 0.59 \\
+ &  & 5 & 18 & 4.59 & -- & 75.8 & -- & -- & 0.0 & 0.65 \\
+ &  & 15 & 28 & 5.78 & -- & 91.9 & -- & -- & 0.1 & 0.80 \\
+\midrule
+ARIMA(0,1,1)(0,1,1)$_{12}$ & 60 & 0 & 15 & 6.74 & -- & 85.2 & -- & -- & -- & 0.76 \\
+ &  & 5 & 20 & 7.67 & -- & 93.9 & -- & -- & 1.1 & 0.82 \\
+ &  & 15 & 30 & 8.73 & -- & 98.9 & -- & -- & 2.9 & 0.83 \\
+ & 160 & 0 & 15 & 5.68 & -- & 91.7 & -- & -- & -- & 0.72 \\
+ &  & 5 & 20 & 6.47 & -- & 95.9 & -- & -- & 0.0 & 0.77 \\
+ &  & 15 & 30 & 7.42 & -- & 98.4 & -- & -- & 0.0 & 0.81 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
