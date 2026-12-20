@@ -1,0 +1,31 @@
+\begin{table}[!htbp]\footnotesize
+\centering
+\caption{Standard errors of the capacity planning results of Table~\ref{tab:capacity-combined} (Eurostat, $\alpha = 0.05$): standard deviation over the 357 series divided by the square root of the number of series.}
+\label{tab:capacity-combined-se}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{Achieved service level} & \multicolumn{3}{c}{Scaled lost sales} & \multicolumn{3}{c}{Scaled unsold places} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Target & 0.90 & 0.95 & 0.99 & 0.90 & 0.95 & 0.99 & 0.90 & 0.95 & 0.99 \\
+\midrule
+\multicolumn{10}{l}{Unpooled} \\
+\quad IC Selection & 0.024 & 0.022 & 0.017 & 0.016 & 0.012 & 0.007 & 0.025 & 0.030 & 0.045 \\
+\quad IC Weights & 0.024 & 0.022 & 0.017 & 0.016 & 0.012 & 0.007 & 0.025 & 0.030 & 0.045 \\
+\quad Val Selection & 0.023 & 0.021 & 0.014 & 0.016 & 0.012 & 0.006 & 0.030 & 0.038 & 0.064 \\
+\quad Val Weights & 0.024 & 0.022 & 0.013 & 0.015 & 0.010 & 0.005 & 0.024 & 0.030 & 0.053 \\
+\quad Mean & 0.023 & 0.018 & 0.010 & 0.015 & 0.008 & 0.004 & 0.024 & 0.030 & 0.051 \\
+\quad Median & 0.026 & 0.022 & 0.011 & 0.018 & 0.012 & 0.005 & 0.026 & 0.033 & 0.055 \\
+\midrule
+\multicolumn{10}{l}{Pools from pAICc / qpAICc} \\
+\quad Pool Mean & 0.022 & 0.018 & 0.011 & 0.011 & 0.008 & 0.004 & 0.025 & 0.029 & 0.049 \\
+\quad Pool Median & 0.023 & 0.021 & 0.013 & 0.014 & 0.010 & 0.005 & 0.025 & 0.030 & 0.051 \\
+\quad Pool IC Weights & 0.023 & 0.022 & 0.017 & 0.016 & 0.013 & 0.007 & 0.025 & 0.030 & 0.045 \\
+\midrule
+\multicolumn{10}{l}{Pools from validation MSE} \\
+\quad Pool Mean & 0.024 & 0.021 & 0.012 & 0.014 & 0.010 & 0.005 & 0.025 & 0.030 & 0.051 \\
+\quad Pool Median & 0.023 & 0.021 & 0.013 & 0.014 & 0.010 & 0.004 & 0.025 & 0.029 & 0.050 \\
+\quad Pool IC Weights & 0.023 & 0.021 & 0.017 & 0.015 & 0.012 & 0.007 & 0.025 & 0.030 & 0.045 \\
+\quad Pool Val Weights & 0.024 & 0.021 & 0.013 & 0.014 & 0.010 & 0.005 & 0.025 & 0.030 & 0.052 \\
+\bottomrule
+\end{tabular}
+\end{table}

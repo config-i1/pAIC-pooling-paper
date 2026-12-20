@@ -24,11 +24,30 @@
 #            Rscript experiments/03-dependence-corrections/03-hac-bandwidth.R [size] [real]
 source("R/paths.R")
 stopifnot(Sys.getenv("OPENBLAS_NUM_THREADS")=="1")
+# Pools from pAICc / qpAICc and the seven methods of the paper (no validation fits)
+Sys.setenv(POOL_METHOD="ic")
 suppressMessages({
     source("R/pooling-functions.R")
-    library(doMC)
+    library(foreach)
 })
-registerDoMC(nCores())
+# Parallel backend: doMC (fork-based) on Linux/macOS; on Windows a doParallel socket cluster, whose
+# workers load the shared functions and receive the objects of this script before each parallel loop
+if(.Platform$OS.type=="windows"){
+    suppressMessages(library(doParallel))
+    cl <- parallel::makeCluster(nCores())
+    registerDoParallel(cl)
+    invisible(parallel::clusterCall(cl, setwd, getwd()))
+    invisible(parallel::clusterEvalQ(cl, suppressMessages(source("R/pooling-functions.R"))))
+} else {
+    suppressMessages(library(doMC))
+    registerDoMC(nCores())
+}
+exportToWorkers <- function(){
+    if(exists("cl")){
+        small <- Filter(function(n) object.size(get(n, globalenv())) < 5e7, ls(globalenv()))
+        parallel::clusterExport(cl, small, envir=globalenv())
+    }
+}
 steps <- commandArgs(trailingOnly=TRUE)
 if(length(steps)==0){
     steps <- c("size", "real")
@@ -239,6 +258,7 @@ if("size" %in% steps){
     gridO <- expand.grid(dgp=c("ma1", "ar2", "t3", "sar", "ar1sar"), p=c(5, 15), obs=c(48, 96, 160),
                          stringsAsFactors=FALSE)
     runCell <- function(g, cell, other){
+        exportToWorkers()
         res <- foreach(r=seq_len(nReps), .combine=rbind) %dopar% {
             if(other){
                 set.seed(50000000 + 1000000*cell + r)
@@ -293,19 +313,22 @@ if("real" %in% steps){
     h <- datasets$eurostat$h
     set.seed(20261013)
     subset <- sort(sample(length(series), 60))
+    exportToWorkers()
     scoreList <- foreach(i=subset) %dopar% {
-        fitted <- fitAllModels(series[[i]], h)
+        yIn <- ts(head(as.numeric(series[[i]]), length(series[[i]])-h), start=start(series[[i]]),
+                  frequency=frequency(series[[i]]))
+        fitted <- fitAllModels(yIn)
         fits <- fitted$fits
-        family <- fitted$family
+        family <- fitted$family[names(fits)]
         fittedValues <- sapply(fits, function(x) as.numeric(fitted(x)))
-        errors <- fitted$yInSample - fittedValues
+        errors <- as.numeric(yIn) - fittedValues
         k <- sapply(fits, nparam)
         list(ETS=sapply(fits[family=="ETS"], pAICc), ARIMA=sapply(fits[family=="ARIMA"], pAICc),
              Cross=qpAICcMatrix(errors, k))
     }
     names(scoreList) <- names(series)[subset]
     env <- new.env()
-    load(resultsPath("results-eurostat-hac.Rdata"), envir=env)
+    load(resultsPath("results-eurostat-ic-hac.Rdata"), envir=env)
     realTable <- NULL
     for(s in names(scoreList)){
         stored <- env$results[[s]]
@@ -326,7 +349,14 @@ if("real" %in% steps){
     realSummary <- aggregate(cbind(f, poolSize) ~ candidate + experiment, data=realTable,
                              FUN=function(x) c(median=median(x), mean=mean(x)))
     allStoredF <- t(sapply(env$results, function(r) r$longRunFactor[c("ETS", "ARIMA", "Cross")]))
-    save(scoreList, subset, realTable, realSummary, realCheck, allStoredF,
+    # Lag-12 autocorrelation of the rank series (mean over models), median over series (Supplement S1.2)
+    seasonalACF <- sapply(c("ETS", "ARIMA", "Cross"), function(ex) median(sapply(scoreList, function(s){
+        R <- t(apply(s[[ex]], 1, rank))
+        mean(apply(R, 2, function(z) acf(z, lag.max=12, plot=FALSE)$acf[13]))
+    })))
+    cat("Median lag-12 autocorrelation of the rank series:\n"); print(round(seasonalACF, 2))
+    save(scoreList, subset, realTable, realSummary, realCheck, allStoredF, seasonalACF,
          file=resultsPath("hac-bandwidth-real.Rdata"))
     print(Sys.time() - t0)
 }
+if(exists("cl")) parallel::stopCluster(cl)
