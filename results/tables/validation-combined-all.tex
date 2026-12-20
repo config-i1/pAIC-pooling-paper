@@ -1,0 +1,44 @@
+\begin{table}[!ht]\centering\footnotesize
+\caption{RMSSE and SAME on all 2090 series (Eurostat, tourism and M3 collated). Pools formed by the Nemenyi test ($\alpha=0.05$) on pAICc/qpAICc or on rolling-origin validation MSE (Eurostat and tourism 25, M3 13 rolling origins, 12-step MSE). Rank IC: mean rank among the 7 methods of the pAICc/qpAICc experiment; Rank Val: among the 10 methods of the validation experiment. Bold: best per column. Shaded: within the 5\% Nemenyi critical distance of the best rank (CD = 0.20 for Rank IC, 0.30 for Rank Val).}
+\label{tab:validationCombined-all}
+\begin{tabular}{l*{3}{rrrr}}\toprule
+ & \multicolumn{4}{c}{ETS} & \multicolumn{4}{c}{ARIMA} & \multicolumn{4}{c}{Across families} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Method & Mean & Median & Rank IC & Rank Val & Mean & Median & Rank IC & Rank Val & Mean & Median & Rank IC & Rank Val \\
+\midrule
+\multicolumn{13}{c}{RMSSE} \\ \midrule
+\multicolumn{13}{l}{\textit{Unpooled}} \\
+\quad IC Selection & 1.124 & 0.725 & 4.07 & 5.81 & 1.117 & 0.728 & 4.08 & 5.67 & 1.108 & 0.709 & 4.18 & 5.94 \\
+\quad IC Weights & 1.111 & 0.720 & \cellcolor{gray!20}3.68 & 5.42 & 1.096 & 0.708 & 3.67 & 5.25 & 1.086 & 0.697 & \cellcolor{gray!20}3.75 & 5.47 \\
+\quad Val Selection & 1.119 & 0.699 & -- & 5.39 & 1.156 & 0.719 & -- & 5.48 & 1.164 & 0.708 & -- & 5.68 \\
+\quad Val Weights & 1.095 & 0.707 & -- & 5.32 & 1.093 & 0.712 & -- & 5.22 & 1.077 & 0.693 & -- & 5.18 \\
+\quad Mean & 1.207 & 0.813 & 4.61 & 6.71 & 1.332 & 0.891 & 4.80 & 6.90 & 1.236 & 0.825 & 4.83 & 6.93 \\
+\quad Median & 1.181 & 0.798 & 4.37 & 6.30 & 1.206 & 0.819 & 4.55 & 6.60 & 1.113 & 0.727 & 4.08 & 5.99 \\
+\multicolumn{13}{l}{\textit{Pools from pAICc / qpAICc}} \\
+\quad Pool Mean & 1.110 & 0.720 & \cellcolor{gray!20}\textbf{3.62} & -- & 1.087 & \textbf{0.695} & \cellcolor{gray!20}\textbf{3.44} & -- & 1.087 & 0.687 & \cellcolor{gray!20}\textbf{3.63} & -- \\
+\quad Pool Median & 1.122 & 0.727 & 3.83 & -- & 1.093 & 0.705 & 3.64 & -- & 1.080 & 0.690 & \cellcolor{gray!20}\textbf{3.63} & -- \\
+\quad Pool IC Weights & 1.111 & 0.720 & \cellcolor{gray!20}3.82 & -- & 1.096 & 0.709 & 3.82 & -- & 1.088 & 0.696 & 3.89 & -- \\
+\multicolumn{13}{l}{\textit{Pools from validation MSE}} \\
+\quad Pool Mean & \textbf{1.073} & 0.688 & -- & \cellcolor{gray!20}4.94 & \textbf{1.074} & 0.697 & -- & \cellcolor{gray!20}4.79 & \textbf{1.056} & \textbf{0.674} & -- & \cellcolor{gray!20}4.71 \\
+\quad Pool Median & 1.078 & 0.687 & -- & \cellcolor{gray!20}5.00 & 1.082 & 0.704 & -- & 5.13 & 1.064 & 0.679 & -- & 4.97 \\
+\quad Pool IC Weights & 1.095 & 0.708 & -- & 5.39 & 1.094 & 0.703 & -- & 5.27 & 1.087 & 0.690 & -- & 5.52 \\
+\quad Pool Val Weights & 1.075 & \textbf{0.685} & -- & \cellcolor{gray!20}\textbf{4.72} & 1.076 & \textbf{0.695} & -- & \cellcolor{gray!20}\textbf{4.68} & 1.059 & 0.677 & -- & \cellcolor{gray!20}\textbf{4.61} \\
+\midrule
+\multicolumn{13}{c}{SAME} \\ \midrule
+\multicolumn{13}{l}{\textit{Unpooled}} \\
+\quad IC Selection & 0.990 & 0.470 & 4.17 & 5.87 & 1.005 & 0.473 & 4.18 & 5.83 & 0.989 & 0.441 & 4.24 & 5.92 \\
+\quad IC Weights & 0.970 & 0.449 & \cellcolor{gray!20}\textbf{3.86} & 5.57 & 0.976 & 0.448 & \cellcolor{gray!20}3.86 & 5.47 & 0.957 & 0.422 & \cellcolor{gray!20}3.91 & 5.55 \\
+\quad Val Selection & 0.976 & 0.411 & -- & 5.46 & 1.050 & 0.456 & -- & 5.59 & 1.066 & 0.455 & -- & 5.76 \\
+\quad Val Weights & 0.945 & 0.408 & -- & \cellcolor{gray!20}5.42 & 0.953 & 0.432 & -- & \cellcolor{gray!20}5.15 & 0.935 & 0.401 & -- & \cellcolor{gray!20}5.25 \\
+\quad Mean & 1.000 & 0.453 & \cellcolor{gray!20}4.04 & 5.82 & 1.166 & 0.547 & 4.32 & 6.12 & 1.059 & 0.474 & 4.35 & 6.12 \\
+\quad Median & 0.988 & 0.448 & \cellcolor{gray!20}4.01 & 5.70 & 1.017 & 0.496 & 4.08 & 5.81 & 0.955 & 0.421 & \cellcolor{gray!20}3.84 & 5.51 \\
+\multicolumn{13}{l}{\textit{Pools from pAICc / qpAICc}} \\
+\quad Pool Mean & 0.974 & 0.448 & \cellcolor{gray!20}3.93 & -- & 0.962 & 0.434 & \cellcolor{gray!20}\textbf{3.75} & -- & 0.961 & 0.426 & \cellcolor{gray!20}3.84 & -- \\
+\quad Pool Median & 0.985 & 0.454 & 4.07 & -- & 0.971 & 0.447 & \cellcolor{gray!20}3.88 & -- & 0.947 & 0.420 & \cellcolor{gray!20}\textbf{3.82} & -- \\
+\quad Pool IC Weights & 0.970 & 0.449 & \cellcolor{gray!20}3.92 & -- & 0.977 & 0.449 & \cellcolor{gray!20}3.94 & -- & 0.957 & 0.426 & 4.01 & -- \\
+\multicolumn{13}{l}{\textit{Pools from validation MSE}} \\
+\quad Pool Mean & \textbf{0.927} & \textbf{0.405} & -- & \cellcolor{gray!20}5.23 & \textbf{0.941} & \textbf{0.418} & -- & \cellcolor{gray!20}5.11 & \textbf{0.915} & \textbf{0.391} & -- & \cellcolor{gray!20}5.05 \\
+\quad Pool Median & 0.934 & 0.414 & -- & \cellcolor{gray!20}5.20 & 0.947 & 0.424 & -- & 5.37 & 0.921 & 0.402 & -- & \cellcolor{gray!20}5.19 \\
+\quad Pool IC Weights & 0.955 & 0.439 & -- & 5.58 & 0.971 & 0.443 & -- & 5.48 & 0.959 & 0.421 & -- & 5.65 \\
+\quad Pool Val Weights & 0.932 & \textbf{0.405} & -- & \cellcolor{gray!20}\textbf{5.15} & 0.942 & 0.422 & -- & \cellcolor{gray!20}\textbf{5.07} & 0.918 & 0.395 & -- & \cellcolor{gray!20}\textbf{4.98} \\
+\bottomrule\end{tabular}\end{table}

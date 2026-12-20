@@ -1,204 +1,149 @@
-#### experiments/09-tables-figures/01-tables-figures.R -- LaTeX tables and figures of the paper ####
-# What:    Writes the accuracy tables of Section 5 of the revised paper (and a few tables used only
-#          in the response to the reviewers) and prints summaries quoted in the text and in the
-#          response. The capacity-planning table and figure are written by
-#          experiments/06-capacity-planning/capacity-planning.R, the three-panel Nemenyi figure by
-#          02-nemenyi-figure.R.
-# Inputs:  results/01-accuracy/{metrics,results}-<dataset>[-hac].Rdata (experiments/01-accuracy),
-#          results/03-dependence-corrections/{metrics,results}-<dataset>-sk.Rdata (when MAIN_CORRECTION=sk),
-#          results/02-theory-check/theoryCheck-<dataset>.Rdata (experiments/02-theory-check),
-#          data/eurostatDataZoo.Rdata (country of each series, for clustered CIs)
-# Outputs: results/tables/revision-main-RMSSE.tex  (tab:mainRMSSE)  results/tables/revision-main-SAME.tex (tab:mainSAME)
-#          results/tables/revision-robust.tex      (tab:robust)     results/tables/revision-tourism.tex   (response letter, R1.M7)
-#          results/tables/revision-alpha.tex       (not in the paper; superseded by fig:alphaPath)
-#          results/tables/revision-theory.tex      (response letter, R1.M1)
-#          results/figures/revision-Nemenyi-{ETS,ARIMA,Cross}.pdf (single panels; the paper uses
-#          results/figures/revision-Nemenyi.pdf of 02-nemenyi-figure.R)
-# Usage:   Rscript experiments/09-tables-figures/01-tables-figures.R   (from the repository root)
-#          MAIN_CORRECTION=none|hac|sk selects the pooling test of the main results (default none:
-#          plain Nemenyi test); the robustness and tourism tables show the other two as alternatives.
-source("R/paths.R")
-suppressMessages(library(greybox))
-source("R/pooling-functions.R")
-source("R/table-functions.R")
-writeAccuracyTable <- function(d, metric, file, caption, label, clusters=NULL){
-    e <- loadMetrics(d)
-    lines <- c("\\begin{table}[!htbp]\\footnotesize", "\\centering",
-               paste0("\\caption{", caption, "}"), paste0("\\label{", label, "}"),
-               "\\renewcommand{\\arraystretch}{0.85}", "\\setlength{\\tabcolsep}{4pt}", "\\begin{tabular}{lrrrrrcr}", "\\toprule",
-               " & Q1 & Median & Mean & Q3 & Avg rank & Rel. geo. mean [95\\% CI] & Win \\% \\\\",
-               "\\midrule")
-    for(ex in experiments){
-        a <- accuracyTable(e[[metric]][,,ex,"0.05"], clusters)
-        cols <- list(boldBest(a$Q1), boldBest(a$Median), boldBest(a$Mean), boldBest(a$Q3),
-                     boldBest(a$Rank, 2),
-                     paste0(boldBest(a$Rel), " [", fmt(a$RelLow), ", ", fmt(a$RelHigh), "]"),
-                     ifelse(names(a$Win)=="IC Selection", "--", boldBest(a$Win, 1, max)))
-        cols <- lapply(cols, setNames, methodsNames)
-        lines <- c(lines, paste0(" & \\multicolumn{7}{c}{", experimentLabels[ex], "} \\\\"),
-                   "\\cmidrule{2-8}")
-        for(m in methodsNames){
-            lines <- c(lines, paste0(m, " & ", paste(sapply(cols, function(x) x[m]), collapse=" & "), " \\\\"))
-        }
-        if(ex!=tail(experiments, 1)) lines <- c(lines, "\\midrule")
+#### experiments/09-tables-figures/01-tables-figures.R -- accuracy tables (Tables 2 and 5) ####
+# RMSSE and SAME panels with the unpooled methods, the pAICc/qpAICc pools and the validation pools
+# side by side for ETS, ARIMA and across families. Statistics: Mean, Median and two mean ranks.
+# Each pooling experiment is ranked as its own comparison set, as in the paper:
+#   Rank IC  : IC Selection, IC Weights, Mean, Median + the 3 pAICc/qpAICc pools      (k = 7)
+#   Rank Val : the 6 unpooled methods (incl. Val Selection/Weights) + the 4 validation pools (k = 10)
+# Each set has its own 5% Nemenyi critical distance (CD), given in the caption; shaded ranks are
+# within one CD of the best rank of that column (its top group).
+# One table per dataset (Eurostat, tourism, M3) and one for all series collated: the per-series
+# errors of the three datasets are stacked and every statistic, rank and CD is computed on the
+# stacked set (not averaged over the per-dataset results).
+# Sources: results/01-accuracy/metrics-<d>.Rdata (validation pools) and
+#          metrics-<d>-ic.Rdata (pAICc/qpAICc pools), both from experiments/01-accuracy.
+#          The unpooled methods are taken from the validation run.
+# Outputs: results/tables/validation-combined-<d>.tex and .pdf, <d> in eurostat, tourism, m3, all,
+#          eurostatPreCOVID and eurostat-hac (the last two RMSSE only)
+# Usage (from the project root): Rscript experiments/09-tables-figures/01-tables-figures.R
+suppressMessages(source("R/pooling-functions.R"))
+alpha <- "0.05"
+metrics <- c("RMSSE","SAME")
+loadM <- function(f){ e <- new.env(); load(resultsPath(f), e); e }
+stackM <- function(envs) { out <- new.env()
+  for(mt in metrics){ arrs <- lapply(envs, function(e) e[[mt]])
+    out[[mt]] <- array(unlist(lapply(seq_len(prod(dim(arrs[[1]])[-1])), function(j)
+      unlist(lapply(arrs, function(a) matrix(a, nrow(a))[, j])))),
+      c(sum(sapply(arrs, nrow)), dim(arrs[[1]])[-1]), dimnames=c(list(NULL), dimnames(arrs[[1]])[-1])) }
+  out }
+dsets <- list(
+  eurostat = list(label="the 357 Eurostat series", d="eurostat", val="25 rolling origins, 12-step MSE"),
+  tourism  = list(label="the 305 tourism monthly series", d="tourism", val="25 rolling origins, 12-step MSE"),
+  m3       = list(label="the 1428 M3 monthly series", d="m3", val="13 rolling origins, 12-step MSE"),
+  all      = list(label="all 2090 series (Eurostat, tourism and M3 collated)", d=c("eurostat","tourism","m3"),
+                  val="Eurostat and tourism 25, M3 13 rolling origins, 12-step MSE"),
+  # Robustness (RMSSE only): pre-COVID window, and the HAC-adjusted Nemenyi test
+  eurostatPreCOVID = list(label="the 357 Eurostat series, pre-COVID window (2012-2019)", d="eurostatPreCOVID",
+                          val="25 rolling origins, 12-step MSE", metrics="RMSSE"),
+  "eurostat-hac"   = list(label="the 357 Eurostat series, HAC-adjusted Nemenyi test", d="eurostat-hac",
+                          dic="eurostat-ic-hac", val="25 rolling origins, 12-step MSE", metrics="RMSSE"))
+fams <- c(ETS="ETS", ARIMA="ARIMA", Cross="Across families")
+unpooled <- c("IC Selection","IC Weights","Val Selection","Val Weights","Mean","Median")
+icPools  <- c("Pool Mean","Pool Median","Pool IC Weights")
+valPools <- c("Pool Mean","Pool Median","Pool IC Weights","Pool Val Weights")
+groups <- list(list(label="Unpooled", src="v", m=unpooled),
+               list(label="Pools from pAICc / qpAICc", src="p", m=icPools),
+               list(label="Pools from validation MSE", src="v", m=valPools))
+makeTable <- function(tag, ds){
+V <- lapply(ds$d, function(d) loadM(paste0("metrics-", d, ".Rdata")))
+dic <- if(is.null(ds$dic)) paste0(ds$d, "-ic") else ds$dic
+P <- lapply(dic, function(d) loadM(paste0("metrics-", d, ".Rdata")))
+v <- if(length(V)==1) V[[1]] else stackM(V)
+p <- if(length(P)==1) P[[1]] else stackM(P)
+rowLab <- unlist(lapply(groups, `[[`, "m"))
+nr <- length(rowLab); src <- rep(sapply(groups, `[[`, "src"), sapply(groups, function(g) length(g$m)))
+grpOf <- rep(seq_along(groups), sapply(groups, function(g) length(g$m)))
+sets <- list(IC = which(grpOf==2 | (grpOf==1 & !rowLab %in% c("Val Selection","Val Weights"))),
+             Val = which(grpOf %in% c(1,3)))
+stats <- c("Mean","Median","Rank IC","Rank Val")
+metrics <- if(is.null(ds$metrics)) c("RMSSE","SAME") else ds$metrics
+N <- dim(v$RMSSE)[1]
+cdOf <- function(k) qtukey(0.95, k, Inf)/sqrt(2) * sqrt(k*(k+1)/(6*N))
+CD <- sapply(sets, function(s) cdOf(length(s)))
+tab <- array(NA, c(nr, length(stats), length(fams), length(metrics)), dimnames=list(rowLab, stats, names(fams), metrics))
+top <- array(FALSE, c(nr, 2, length(fams), length(metrics)), dimnames=list(rowLab, names(sets), names(fams), metrics))
+for(mt in metrics) for(ex in names(fams)){
+  M <- sapply(seq_len(nr), function(i) list(v=v, p=p)[[src[i]]][[mt]][, rowLab[i], ex, alpha])
+  tab[, "Mean", ex, mt] <- colMeans(M); tab[, "Median", ex, mt] <- apply(M, 2, median)
+  for(s in names(sets)){ idx <- sets[[s]]
+    r <- colMeans(t(apply(M[, idx], 1, rank)))
+    tab[idx, paste("Rank", s), ex, mt] <- r
+    top[idx, s, ex, mt] <- r <= min(r) + CD[s] }
+}
+fmt <<- function(x, d=3) ifelse(is.na(x), "--", formatC(x, format="f", digits=d))
+isBest <- function(x, d) !is.na(x) & fmt(x, d) == fmt(min(x, na.rm=TRUE), d)
+cell <- function(i, s, ex, mt){
+  d <- ifelse(grepl("Rank", s), 2, 3); x <- tab[, s, ex, mt]
+  list(txt=fmt(x[i], d), bold=isBest(x, d)[i],
+       shade=grepl("Rank", s) && !is.na(x[i]) && top[i, sub("Rank ", "", s), ex, mt])
+}
+nc <- length(stats)*length(fams)
+capCD <- sprintf("Nemenyi critical distances (alpha = 0.05): %s for Rank IC, %s for Rank Val.", fmt(CD["IC"],2), fmt(CD["Val"],2))
+
+## LaTeX (shading needs \usepackage[table]{xcolor})
+tex <- c("\\begin{table}[!ht]\\centering\\footnotesize",
+  sprintf("\\caption{%s on %s. Pools formed by the Nemenyi test ($\\alpha=0.05$) on pAICc/qpAICc or on rolling-origin validation MSE (%s). Rank IC: mean rank among the 7 methods of the pAICc/qpAICc experiment; Rank Val: among the 10 methods of the validation experiment. Bold: best per column. Shaded: within the 5\\%% Nemenyi critical distance of the best rank (CD = %s for Rank IC, %s for Rank Val).}", paste(metrics, collapse=" and "), ds$label, ds$val, fmt(CD["IC"],2), fmt(CD["Val"],2)),
+  paste0("\\label{tab:validationCombined-", tag, "}"),
+  "\\begin{tabular}{l*{3}{rrrr}}\\toprule",
+  paste0(" & ", paste0("\\multicolumn{4}{c}{", fams, "}", collapse=" & "), " \\\\"),
+  "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\\cmidrule(lr){10-13}",
+  paste0("Method & ", paste(rep(stats, 3), collapse=" & "), " \\\\"))
+for(mt in metrics){
+  tex <- c(tex, "\\midrule", paste0("\\multicolumn{", nc+1, "}{c}{", mt, "} \\\\ \\midrule"))
+  for(g in seq_along(groups)){
+    tex <- c(tex, paste0("\\multicolumn{", nc+1, "}{l}{\\textit{", groups[[g]]$label, "}} \\\\"))
+    for(i in which(grpOf==g)){
+      cells <- unlist(lapply(names(fams), function(ex) sapply(stats, function(s){
+        cc <- cell(i, s, ex, mt); x <- cc$txt
+        if(cc$bold) x <- paste0("\\textbf{", x, "}")
+        if(cc$shade) x <- paste0("\\cellcolor{gray!20}", x)
+        x })))
+      tex <- c(tex, paste0("\\quad ", rowLab[i], " & ", paste(cells, collapse=" & "), " \\\\"))
     }
-    lines <- c(lines, "\\bottomrule", "\\end{tabular}", "\\end{table}")
-    writeLines(lines, file)
+  }
 }
+tex <- c(tex, "\\bottomrule\\end{tabular}\\end{table}")
+writeLines(tex, tablePath(paste0("validation-combined-", tag, ".tex")))
 
-#### Robustness table: mean RMSSE (average rank) for several datasets / pooling variants ####
-writeRobustTable <- function(datasets, file, caption, label){
-    lines <- c("\\begin{table}[!htbp]\\footnotesize", "\\centering",
-               paste0("\\caption{", caption, "}"), paste0("\\label{", label, "}"),
-               "\\renewcommand{\\arraystretch}{0.85}", "\\begin{tabular}{lccc}", "\\toprule",
-               " & ETS family & ARIMA family & Across families \\\\", "\\midrule")
-    for(i in seq_along(datasets)){
-        e <- loadMetrics(datasets[i])
-        cells <- sapply(experiments, function(ex){
-            M <- e$RMSSE[,,ex,"0.05"]
-            boldBest(colMeans(M))
-        })
-        rownames(cells) <- methodsNames
-        lines <- c(lines, paste0(" & \\multicolumn{3}{c}{", names(datasets)[i], "} \\\\"), "\\cmidrule{2-4}",
-                   paste0(methodsNames, " & ", apply(cells, 1, paste, collapse=" & "), " \\\\"))
-        if(i < length(datasets)) lines <- c(lines, "\\midrule")
+## PDF preview (base R, no LaTeX needed)
+for(dev in "pdf"){
+W <- 9.5; H <- ifelse(length(metrics)==2, 8.8, 5.0)
+if(dev=="pdf") pdf(tablePath(paste0("validation-combined-", tag, ".pdf")), width=W, height=H, family="Helvetica") else png(tablePath(paste0("validation-combined-", tag, ".png")), width=W, height=H, units="in", res=150)
+par(mar=c(0,0,0,0)); plot.new()
+x0 <- 0.25; w <- (0.99 - x0)/nc; xs <- x0 + w*(seq_len(nc) - 0.5)
+y <- 0.98; dy <- 0.0272*8.8/H
+text(0.01, y, paste(paste(metrics, collapse=" and "), "on", ds$label, "- pAICc/qpAICc pools vs validation-MSE pools"), adj=0, cex=0.85)
+y <- y - dy*0.9
+text(0.01, y, paste0("Nemenyi test, alpha = 0.05; validation: ", ds$val, ". Rank IC: ranked among the 7 methods of the pAICc/qpAICc experiment;"), adj=0, cex=0.6)
+y <- y - dy*0.6
+text(0.01, y, "Rank Val: among the 10 methods of the validation experiment. Bold: best. Shaded: within one critical distance of the best rank.", adj=0, cex=0.6)
+y <- y - dy*0.6
+text(0.01, y, capCD, adj=0, cex=0.6)
+y <- y - dy*0.7; segments(0.01, y, 0.99, y, lwd=1.2); y <- y - dy*0.7
+for(kk in 1:3){ xc <- x0 + w*4*(kk-1); text(xc + w*2, y, fams[kk], cex=0.75)
+  segments(xc + w*0.1, y - dy*0.4, xc + w*3.9, y - dy*0.4, lwd=0.6) }
+y <- y - dy*0.9
+text(0.01, y, "Method", adj=0, cex=0.7)
+text(xs, y, rep(stats, 3), cex=0.7)
+for(mt in metrics){
+  y <- y - dy*0.6; segments(0.01, y, 0.99, y, lwd=0.6); y <- y - dy*0.7
+  text(0.5, y, mt, cex=0.75); y <- y - dy*0.55
+  segments(0.01, y, 0.99, y, lwd=0.6); y <- y - dy*0.7
+  for(g in seq_along(groups)){
+    text(0.01, y, groups[[g]]$label, adj=0, font=3, cex=0.7); y <- y - dy*0.9
+    for(i in which(grpOf==g)){
+      text(0.025, y, rowLab[i], adj=0, cex=0.7)
+      j <- 0
+      for(ex in names(fams)) for(s in stats){ j <- j + 1; cc <- cell(i, s, ex, mt)
+        if(cc$shade) rect(xs[j]-w*0.45, y-dy*0.4, xs[j]+w*0.45, y+dy*0.4, col="grey85", border=NA)
+        text(xs[j], y, cc$txt, cex=0.7, font=ifelse(cc$bold, 2, 1)) }
+      y <- y - dy*0.8
     }
-    lines <- c(lines, "\\bottomrule", "\\end{tabular}", "\\end{table}")
-    writeLines(lines, file)
+  }
+  y <- y + dy*0.2
 }
-
-#### Significance level table: pool size and mean RMSSE of the pooled methods ####
-writeAlphaTable <- function(d, file, caption, label){
-    e <- loadMetrics(d)
-    load(resultsPath(paste0("results-", d, ".Rdata")))
-    lines <- c("\\begin{table}[!htbp]\\footnotesize", "\\centering",
-               paste0("\\caption{", caption, "}"), paste0("\\label{", label, "}"),
-               "\\renewcommand{\\arraystretch}{0.85}", "\\begin{tabular}{lrrrr}", "\\toprule",
-               paste0(" & ", paste(paste0("$\\alpha=", alphas, "$"), collapse=" & "), " \\\\"), "\\midrule")
-    for(ex in experiments){
-        poolSizes <- sapply(alphas, function(a) mean(sapply(results, function(r) length(r$pools[[ex]][[as.character(a)]]))))
-        lines <- c(lines, paste0(" & \\multicolumn{4}{c}{", experimentLabels[ex], "} \\\\"), "\\cmidrule{2-5}",
-                   paste0("Average pool size & ", paste(fmt(poolSizes, 1), collapse=" & "), " \\\\"))
-        for(m in c("Pool Mean", "Pool Median", "Pool IC Weights")){
-            lines <- c(lines, paste0(m, " & ", paste(fmt(colMeans(e$RMSSE[, m, ex, ])), collapse=" & "), " \\\\"))
-        }
-        if(ex!=tail(experiments, 1)) lines <- c(lines, "\\midrule")
-    }
-    lines <- c(lines, "\\bottomrule", "\\end{tabular}", "\\end{table}")
-    writeLines(lines, file)
+segments(0.01, y, 0.99, y, lwd=1.2)
+invisible(dev.off())
 }
-
-#### Theory-to-data table (equal weights operator) ####
-# Kappa of two logical vectors
-kappa <- function(pred, act){
-    po <- mean(pred==act)
-    pe <- mean(pred)*mean(act) + mean(!pred)*mean(!act)
-    if(pe==1) return(NA_real_)
-    (po-pe)/(1-pe)
+cat(tag, ": N =", N, " CD =", round(CD, 3), " last y:", round(y, 3), "\n")
 }
-# AUC of score for the positive class (Mann-Whitney)
-auc <- function(score, positive){
-    n1 <- sum(positive); n0 <- sum(!positive)
-    if(n1==0 || n0==0) return(NA_real_)
-    (sum(rank(score)[positive]) - n1*(n1+1)/2)/(n1*n0)
-}
-theorySummary <- function(d){
-    load(resultsPath(paste0("theoryCheck-", d, suffix, ".Rdata")))
-    out <- NULL
-    for(ex in experiments){
-        x <- check[check$experiment==ex & check$operator=="Mean",]
-        w <- check[check$experiment==ex & check$operator=="ICWeights",]
-        win <- x$DOut > 0
-        out <- rbind(out, data.frame(experiment=ex, n=nrow(x), Omega=median(x$Omega), r=median(x$rIn),
-                                     rho=median(x$rhoIn), actual=mean(win)*100,
-                                     predicted=mean(x$DIn>0)*100,
-                                     kappa=kappa(x$DIn>0, win), auc=auc(x$DIn, win),
-                                     spearman=cor(x$DIn, x$DOut, method="spearman"),
-                                     icwExcluded=median(1-w$Omega), icwN=nrow(w)))
-    }
-    out
-}
-fmtU <- function(x, digits) ifelse(is.na(x), "--", fmt(x, digits))
-writeTheoryTable <- function(datasets, file, caption, label){
-    lines <- c("\\begin{table}[!htbp]\\footnotesize", "\\centering",
-               paste0("\\caption{", caption, "}"), paste0("\\label{", label, "}"),
-               "\\renewcommand{\\arraystretch}{0.85}", "\\setlength{\\tabcolsep}{4pt}", "\\begin{tabular}{lrrrrrrrr}", "\\toprule",
-               paste0(" & $\\Omega$ & $r$ & $\\rho$ & Pool wins \\% & Predicted \\% & $\\kappa$ & AUC & ",
-                      "Spearman \\\\"), "\\midrule")
-    for(i in seq_along(datasets)){
-        s <- theorySummary(datasets[i])
-        lines <- c(lines, paste0(" & \\multicolumn{8}{c}{", names(datasets)[i], "} \\\\"), "\\cmidrule{2-9}",
-                   paste0(experimentLabels[s$experiment], " & ", fmt(s$Omega, 2), " & ", fmt(s$r, 1), " & ",
-                          fmt(s$rho, 2), " & ", fmt(s$actual, 0), " & ", fmt(s$predicted, 0), " & ",
-                          fmtU(s$kappa, 2), " & ", fmtU(s$auc, 2), " & ", fmt(s$spearman, 2), " \\\\"))
-        if(i < length(datasets)) lines <- c(lines, "\\midrule")
-    }
-    lines <- c(lines, "\\bottomrule", "\\end{tabular}", "\\end{table}")
-    writeLines(lines, file)
-}
-
-#### Nemenyi plots of RMSSE across series (main results) ####
-plotNemenyi <- function(d, ex, file){
-    e <- loadMetrics(d)
-    test <- rmcb(e$RMSSE[,,ex,"0.05"], outplot="none")
-    pdf(file, width=3, height=8)
-    par(mar=c(8,4,1,1))
-    plot(test, main="", outplot="mcb", ylab="Mean rank")
-    dev.off()
-}
-
-#### Produce everything ####
-mainCorrection <- Sys.getenv("MAIN_CORRECTION", "none")
-suffixes <- c(none="", hac="-hac", sk="-sk")
-stopifnot(mainCorrection %in% names(suffixes))
-suffix <- suffixes[mainCorrection]
-correctionLabels <- c(none="plain Nemenyi test", hac="HAC-corrected Nemenyi test",
-                      sk="sk-corrected Nemenyi test")
-alternatives <- setdiff(names(suffixes), c(mainCorrection, "sk"))
-main <- paste0("eurostat", suffix)
-load(dataPath("eurostatDataZoo.Rdata"))
-countries <- eurostatMapping$geo
-writeAccuracyTable(main, "RMSSE", tablePath("revision-main-RMSSE.tex"),
-                   "RMSSE across the 357 Eurostat series.",
-                   "tab:mainRMSSE", clusters=countries)
-writeAccuracyTable(main, "SAME", tablePath("revision-main-SAME.tex"),
-                   "SAME across the 357 Eurostat series. Columns as in Table~\\ref{tab:mainRMSSE}.",
-                   "tab:mainSAME", clusters=countries)
-writeRobustTable(c(setNames(paste0("eurostat", suffixes[alternatives]),
-                            paste0("Eurostat, ", correctionLabels[alternatives])),
-                   "Eurostat, pre-COVID (2012--2019)"=paste0("eurostatPreCOVID", suffix)),
-                 tablePath("revision-robust.tex"),
-                 "Robustness checks: mean RMSSE across the 357 Eurostat series.",
-                 "tab:robust")
-writeRobustTable(setNames(paste0("tourism", suffixes[c(mainCorrection, alternatives)]),
-                          paste0("Tourism competition, monthly, $h=24$ (",
-                                 correctionLabels[c(mainCorrection, alternatives)], ")")),
-                 tablePath("revision-tourism.tex"),
-                 "Tourism competition data (305 monthly series): mean RMSSE (average rank in parentheses).",
-                 "tab:tourism")
-writeAlphaTable(main, tablePath("revision-alpha.tex"),
-                "Sensitivity to the significance level $\\alpha$ of the pooling test (Eurostat): average pool size and mean RMSSE of the pooled combinations.",
-                "tab:alpha")
-writeTheoryTable(c("Eurostat"="eurostat", "Eurostat, pre-COVID window"="eurostatPreCOVID"),
-                 tablePath("revision-theory.tex"),
-                 "In-sample sign of \\eqref{eq:mseDiff} and hold-out gains of Pool Mean over Mean.",
-                 "tab:theory")
-for(ex in experiments){
-    plotNemenyi(main, ex, figurePath(paste0("revision-Nemenyi-", ex, ".pdf")))
-}
-#### Console summaries quoted in the text and in the response to the reviewers ####
-# Theory summary for the text and the responses
-for(d in c("eurostat", "eurostatPreCOVID", "tourism")){
-    cat("==== ", d, "\n", sep="")
-    print(theorySummary(d), digits=3)
-}
-
-# IC Weights versus IC Selection: share of series with forecasts within 1% at every horizon
-for(d in paste0(c("eurostat", "eurostatPreCOVID", "tourism"), suffix)){
-    load(resultsPath(paste0("results-", d, ".Rdata")))
-    close <- sapply(experiments, function(ex) mean(sapply(results, function(r)
-        max(abs(r$mean[, "IC Weights", ex, "0.05"] / r$mean[, "IC Selection", ex, "0.05"] - 1)) < 0.01)))
-    cat(d, "ICW within 1% of ICS:", round(close*100), "\n")
-}
-load(resultsPath(paste0("theoryCheck-eurostat", suffix, ".Rdata")))
-print(table(check$experiment, check$operator))
+for(tag in names(dsets)) makeTable(tag, dsets[[tag]])
