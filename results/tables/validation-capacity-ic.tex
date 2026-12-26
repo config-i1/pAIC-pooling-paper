@@ -1,0 +1,41 @@
+\begin{table}[!htbp]\footnotesize
+\centering
+\caption{Capacity planning across model families (Eurostat, pAICc / qpAICc pools): mean over series (standard error in parentheses).}
+\label{tab:capacity-ic}
+\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{lccc}
+\toprule
+Target service level & 0.90 & 0.95 & 0.99 \\
+\midrule
+ & \multicolumn{3}{c}{Achieved service level} \\
+\cmidrule{2-4}
+IC Selection & 0.720 (0.024) & 0.784 (0.022) & 0.888 (0.017) \\
+IC Weights & 0.728 (0.024) & 0.790 (0.022) & 0.885 (0.017) \\
+Mean & 0.742 (0.023) & 0.866 (0.018) & \textbf{0.961} (0.010) \\
+Median & 0.616 (0.026) & 0.765 (0.022) & 0.952 (0.011) \\
+Pool Mean & \textbf{0.765} (0.022) & \textbf{0.868} (0.018) & 0.958 (0.011) \\
+Pool Median & 0.754 (0.023) & 0.815 (0.021) & 0.938 (0.013) \\
+Pool IC Weights & 0.734 (0.023) & 0.787 (0.022) & 0.888 (0.017) \\
+\midrule
+ & \multicolumn{3}{c}{Scaled lost sales} \\
+\cmidrule{2-4}
+IC Selection & 0.130 (0.016) & 0.088 (0.012) & 0.035 (0.007) \\
+IC Weights & 0.129 (0.016) & 0.088 (0.012) & 0.035 (0.007) \\
+Mean & 0.116 (0.015) & 0.047 (0.008) & \textbf{0.010} (0.004) \\
+Median & 0.175 (0.018) & 0.085 (0.012) & 0.017 (0.005) \\
+Pool Mean & \textbf{0.083} (0.011) & \textbf{0.043} (0.008) & 0.012 (0.004) \\
+Pool Median & 0.113 (0.014) & 0.065 (0.010) & 0.019 (0.005) \\
+Pool IC Weights & 0.132 (0.016) & 0.091 (0.013) & 0.035 (0.007) \\
+\midrule
+ & \multicolumn{3}{c}{Scaled unsold places} \\
+\cmidrule{2-4}
+IC Selection & 0.453 (0.025) & 0.600 (0.030) & \textbf{1.017} (0.045) \\
+IC Weights & 0.451 (0.025) & 0.601 (0.030) & 1.019 (0.045) \\
+Mean & 0.424 (0.024) & 0.767 (0.030) & 1.508 (0.051) \\
+Median & \textbf{0.379} (0.026) & \textbf{0.587} (0.033) & 1.334 (0.055) \\
+Pool Mean & 0.466 (0.025) & 0.637 (0.029) & 1.242 (0.049) \\
+Pool Median & 0.450 (0.025) & 0.619 (0.030) & 1.217 (0.051) \\
+Pool IC Weights & 0.453 (0.025) & 0.602 (0.030) & 1.025 (0.045) \\
+\bottomrule
+\end{tabular}
+\end{table}

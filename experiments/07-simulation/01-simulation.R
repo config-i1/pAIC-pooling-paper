@@ -1,5 +1,5 @@
 #### experiments/07-simulation/01-simulation.R -- Monte Carlo study of the pooling procedure (optional) ####
-# What:    Controlled simulations requested in the first review round (R1.M2, R1.M7a, R2.11).
+# What:    Monte Carlo study of the Supplementary Material (Sections S1 and S2).
 #          Part A (size): empirical size of the Nemenyi/MCB pooling test (greybox::rmcb), plain
 #            and dependence-corrected (correction="hac"), on T x p score matrices generated
 #            under the null of equal models: score = common AR(1) shock + model-specific AR(1)
@@ -11,7 +11,7 @@
 #            candidates); plain and HAC pooling test. Reports pool size, oracle retention,
 #            false inclusion/exclusion, stability, accuracy of the seven methods, regret
 #            relative to the best top-k-by-AICc subset, and the in-sample theory check
-#            (as in experiments/02-theory-check/01-theory-check.R).
+#            (Equation (16) of the paper).
 # Inputs:  none (all data are simulated; seeds are fixed per cell and replication)
 # Outputs: results/07-simulation/simulation-size.Rdata     (Part A: per-replication results and summary `sizeTable`)
 #          results/07-simulation/simulation-raw/<dgp>-T<obs>.Rdata (Part B fits; intermediate, about 0.6 GB,
@@ -27,11 +27,30 @@
 #          Runtime with 30 workers: about 25 min (size 6 min, fits 13 min, analysis 4 min).
 source("R/paths.R")
 stopifnot(Sys.getenv("OPENBLAS_NUM_THREADS")=="1")
+# Pools from pAICc / qpAICc and the seven methods of the paper (no validation fits)
+Sys.setenv(POOL_METHOD="ic")
 suppressMessages({
     source("R/pooling-functions.R")
-    library(doMC)
+    library(foreach)
 })
-registerDoMC(nCores())
+# Parallel backend: doMC (fork-based) on Linux/macOS; on Windows a doParallel socket cluster, whose
+# workers load the shared functions and receive the objects of this script before each parallel loop
+if(.Platform$OS.type=="windows"){
+    suppressMessages(library(doParallel))
+    cl <- parallel::makeCluster(nCores())
+    registerDoParallel(cl)
+    invisible(parallel::clusterCall(cl, setwd, getwd()))
+    invisible(parallel::clusterEvalQ(cl, suppressMessages(source("R/pooling-functions.R"))))
+} else {
+    suppressMessages(library(doMC))
+    registerDoMC(nCores())
+}
+exportToWorkers <- function(){
+    if(exists("cl")){
+        small <- Filter(function(n) object.size(get(n, globalenv())) < 5e7, ls(globalenv()))
+        parallel::clusterExport(cl, small, envir=globalenv())
+    }
+}
 
 steps <- commandArgs(trailingOnly=TRUE)
 if(length(steps)==0){
@@ -79,6 +98,7 @@ if("size" %in% steps){
     sizeResults <- NULL
     for(cell in seq_len(nrow(gridA))){
         g <- gridA[cell,]
+        exportToWorkers()
         res <- foreach(r=seq_len(nRepsA), .combine=rbind) %dopar% {
             set.seed(1000000*cell + r)
             cbind(rep=r, sizeReplication(g$obs, g$p, g$rho))
@@ -243,6 +263,7 @@ simulationReplication <- function(dgp, obsIn){
 if("fit" %in% steps){
     for(d in seq_along(dgps)){
         for(obsIn in obsGrid){
+            exportToWorkers()
             raw <- foreach(r=seq_len(nRepsB)) %dopar% {
                 set.seed(100000*(10*d + which(obsGrid==obsIn)) + r)
                 simulationReplication(dgps[d], obsIn)
@@ -264,7 +285,7 @@ scenarios <- list(
     "airline"=list(dgp="airline", models=etsPool, relevant=NULL, oracle=NULL)
 )
 
-# Moments of the pooled (S) and excluded (N) combinations; as in experiments/02-theory-check/01-theory-check.R
+# Moments of the pooled (S) and excluded (N) combinations
 decomposition <- function(errors, w, pool){
     inPool <- names(w) %in% pool
     Omega <- sum(w[inPool])
@@ -292,7 +313,7 @@ analyseSeries <- function(x, models, relevant, oracle, poor, correction){
     test <- poolOf(A$scores[, models, drop=FALSE], correction)
     pool <- test$pool
     poolB <- poolOf(x$B$scores[, models, drop=FALSE], correction)$pool
-    comb <- combineMethods(F, ics, pool)
+    comb <- combineMethods(F, ics, NULL, pool)
     rmsse <- sqrt(colMeans((x$yOut - comb)^2)) / scale
     emse <- colMeans((x$mu - comb)^2 + x$v) / scale^2
     # Expected-loss oracle: candidate closest to the conditional mean of the holdout
@@ -355,6 +376,7 @@ if("analyse" %in% steps){
                 parameterRedraws=sum(sapply(raw, "[[", "parameterRedraws")),
                 failures=paste(names(table(unlist(lapply(raw, function(x) c(x$A$failed, x$B$failed))))),
                                collapse=", ")))
+            exportToWorkers()
             rows <- foreach(r=which(ok), .combine=rbind) %dopar% {
                 res <- NULL
                 for(extra in extraSizes){
@@ -441,3 +463,4 @@ if("analyse" %in% steps){
              "", "==== Part B: theory check (Mean operator) ====", fmtTable(theoryTable))
     writeLines(out, resultsPath("summary-simulation.txt"))
 }
+if(exists("cl")) parallel::stopCluster(cl)

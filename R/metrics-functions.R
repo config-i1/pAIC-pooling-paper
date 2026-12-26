@@ -1,14 +1,12 @@
-#### metrics-functions.R -- accuracy metrics and text summary of one results file ####
+#### R/metrics-functions.R -- accuracy metrics of a pooling run ####
 # What:    analyseDataset(d) computes RMSSE and SAME per series, method, experiment and alpha from
 #          the results of a pooling run and writes a plain-text summary (accuracy quartiles, ranks,
-#          Nemenyi test on RMSSE, pool sizes, alpha sensitivity, pool composition, capacity planning
+#          Nemenyi test on RMSSE, pool sizes, alpha sensitivity and pool composition
 #          and the long-run variance factors of the dependence correction).
 #          RMSSE is scaled by sqrt(mean(diff(y)^2)) and SAME by mean(abs(diff(y))), both in-sample.
-# Inputs:  results/<experiment>/results-<d>.Rdata
-# Outputs: results/<experiment>/metrics-<d>.Rdata, results/<experiment>/summary-<d>.txt
-#          (results/01-accuracy for the plain and -hac runs, results/03-dependence-corrections for -sk)
-# Usage:   source("R/metrics-functions.R"); used by experiments/01-accuracy/02-metrics.R and
-#          experiments/03-dependence-corrections/01-sk-correction.R.
+# Inputs:  results/01-accuracy/results-<d>.Rdata
+# Outputs: results/01-accuracy/metrics-<d>.Rdata, results/01-accuracy/summary-<d>.txt
+# Usage:   source("R/metrics-functions.R"); used by experiments/01-accuracy/02-metrics.R.
 source("R/paths.R")
 suppressMessages({
     library(greybox)
@@ -20,7 +18,9 @@ serviceLevels <- c(0.90, 0.95, 0.99)
 analyseDataset <- function(d, plots=FALSE){
     load(resultsPath(paste0("results-", d, ".Rdata")))
     ok <- sapply(results, function(r) is.null(r$error))
-    out <- c(paste0("==== ", d, ": ", sum(ok), " of ", length(ok), " series, h=", h, " ===="))
+    out <- c(paste0("==== ", d, ": ", sum(ok), " of ", length(ok), " series, h=", h,
+                    ", pools: ", if(exists("poolMethod") && poolMethod=="ic") "pAICc/qpAICc" else
+                        paste0("validation MSE, origins=", valOrigins, ", validation horizon=", valHorizon), " ===="))
     if(any(!ok)){
         out <- c(out, paste("Errors:", paste(unique(sapply(results[!ok], "[[", "error")), collapse="; ")))
     }
@@ -67,13 +67,13 @@ analyseDataset <- function(d, plots=FALSE){
         }
         # Pool sizes and alpha sensitivity
         poolSizes <- sapply(alphas, function(a) mean(sapply(results, function(r) length(r$pools[[ex]][[as.character(a)]]))))
-        sens <- sapply(as.character(alphas), function(a) colMeans(RMSSE[, c("Pool Mean", "Pool Median", "Pool IC Weights"), ex, a]))
+        sens <- sapply(as.character(alphas), function(a) colMeans(RMSSE[, intersect(c("Pool Mean", "Pool Median", "Pool IC Weights", "Pool Val Weights"), dimnames(RMSSE)[[2]]), ex, a]))
         out <- c(out, paste0("Alpha sensitivity (", ex, "): mean pool size ",
                              paste(alphas, fmt(poolSizes, 1), sep="=", collapse="; ")),
                  capture.output(print(noquote(apply(sens, 2, fmt)))))
     }
     # Pool composition across families (alpha=0.05)
-    for(ex in c("Cross", "CrossRel")){
+    for(ex in c("Cross")){
         comp <- t(sapply(results, function(r){
             pool <- r$pools[[ex]][["0.05"]]
             table(factor(r$family[pool], levels=c("ETS", "ARIMA", "CES", "Theta")))
@@ -82,30 +82,7 @@ analyseDataset <- function(d, plots=FALSE){
                              paste(colnames(comp), fmt(colMeans(comp), 2), fmt(colMeans(comp > 0), 2),
                                    sep=" ", collapse="; ")))
     }
-    # Capacity planning: one-step empirical quantiles of in-sample combined residuals
-    madScale <- sameScale
-    for(ex in experimentNames){
-        cap <- array(NA, c(nSeries, length(methodsNames), length(serviceLevels), 3),
-                     dimnames=list(NULL, methodsNames, serviceLevels, c("SL", "LostSales", "Unsold")))
-        for(i in seq_len(nSeries)){
-            res <- results[[i]]$combinedResiduals[,,ex]
-            q <- apply(res, 2, quantile, probs=serviceLevels, na.rm=TRUE)
-            capacity <- t(sweep(q, 2, results[[i]]$mean[1,,ex,"0.05"], "+"))
-            a <- holdout[[i]][1]
-            cap[i,,,1] <- a <= capacity
-            cap[i,,,2] <- pmax(0, a - capacity) / madScale[i]
-            cap[i,,,3] <- pmax(0, capacity - a) / madScale[i]
-        }
-        m <- apply(cap, c(2,3,4), mean)
-        se <- apply(cap, c(2,3,4), sd) / sqrt(nSeries)
-        tab <- do.call(cbind, lapply(dimnames(cap)[[4]], function(k)
-            sapply(as.character(serviceLevels), function(s) paste0(fmt(m[,s,k]), " (", fmt(se[,s,k]), ")"))))
-        colnames(tab) <- paste(rep(dimnames(cap)[[4]], each=3), serviceLevels)
-        rownames(tab) <- methodsNames
-        out <- c(out, paste0("--- Capacity ", ex, ": mean (s.e.) over series"),
-                 capture.output(print(noquote(tab))))
-    }
-    if(!is.null(results[[1]]$longRunFactor)){
+    if(!is.null(results[[1]]$longRunFactor) && !all(is.na(sapply(results, "[[", "longRunFactor")))){  # all NA with the plain test
         lrf <- sapply(results, "[[", "longRunFactor")
         out <- c(out, "Long-run variance factor f of rank series (T_eff = T/f): quartiles by experiment",
                  capture.output(print(round(apply(lrf, 1, quantile, c(0.25, 0.5, 0.75)), 2))))

@@ -1,0 +1,68 @@
+\begin{table}[!ht]\centering\footnotesize
+\caption{Relative RMSSE and win rates on the 357 Eurostat series, against IC Selection, Val Selection and the Mean of all models. Rel: geometric mean over series of the ratio of RMSSE to that of the benchmark (below 1 is better). Win: % of series with a lower RMSSE than the benchmark (ties count one half). Bold: best per column and experiment.}
+\label{tab:validationRelative-eurostat}
+\begin{tabular}{l*{3}{rr}}\toprule
+ & \multicolumn{2}{c}{vs IC Selection} & \multicolumn{2}{c}{vs Val Selection} & \multicolumn{2}{c}{vs Mean} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Rel & Win (\%) & Rel & Win (\%) & Rel & Win (\%) \\
+\midrule
+\multicolumn{7}{c}{ETS} \\ \midrule
+\multicolumn{7}{l}{\textit{Unpooled}} \\
+\quad IC Selection & -- & -- & 1.346 & 37.5 & 0.763 & 74.2 \\
+\quad IC Weights & 0.998 & 45.7 & 1.343 & 35.9 & 0.761 & 74.2 \\
+\quad Val Selection & 0.743 & 62.5 & -- & -- & 0.567 & 88.5 \\
+\quad Val Weights & 0.736 & 64.1 & 0.991 & 47.1 & 0.561 & \textbf{93.3} \\
+\quad Mean & 1.311 & 25.8 & 1.765 & 11.5 & -- & -- \\
+\quad Median & 1.042 & 39.5 & 1.402 & 22.7 & 0.795 & 70.9 \\
+\midrule
+\multicolumn{7}{l}{\textit{Pools from pAICc / qpAICc}} \\
+\quad Pool Mean & 0.977 & 52.9 & 1.314 & 40.3 & 0.745 & 73.9 \\
+\quad Pool Median & 0.999 & 53.5 & 1.344 & 39.2 & 0.762 & 73.9 \\
+\quad Pool IC Weights & 0.998 & 46.8 & 1.343 & 36.1 & 0.761 & 74.2 \\
+\midrule
+\multicolumn{7}{l}{\textit{Pools from validation MSE}} \\
+\quad Pool Mean & 0.752 & 65.3 & 1.012 & 44.8 & 0.573 & 88.0 \\
+\quad Pool Median & 0.740 & 66.0 & 0.996 & 51.1 & 0.565 & 89.9 \\
+\quad Pool IC Weights & 0.886 & 48.3 & 1.193 & 39.2 & 0.676 & 80.4 \\
+\quad Pool Val Weights & \textbf{0.715} & \textbf{69.7} & \textbf{0.962} & \textbf{52.1} & \textbf{0.545} & 91.0 \\
+\midrule
+\multicolumn{7}{c}{ARIMA} \\ \midrule
+\multicolumn{7}{l}{\textit{Unpooled}} \\
+\quad IC Selection & -- & -- & 0.996 & 49.3 & 0.419 & 92.2 \\
+\quad IC Weights & 0.996 & 60.2 & 0.993 & 52.7 & 0.418 & 92.7 \\
+\quad Val Selection & 1.004 & 50.7 & -- & -- & 0.421 & 91.6 \\
+\quad Val Weights & 1.032 & 42.3 & 1.028 & 41.5 & 0.433 & \textbf{96.1} \\
+\quad Mean & 2.384 & 7.8 & 2.375 & 8.4 & -- & -- \\
+\quad Median & 2.078 & 8.4 & 2.070 & 11.2 & 0.872 & 68.1 \\
+\midrule
+\multicolumn{7}{l}{\textit{Pools from pAICc / qpAICc}} \\
+\quad Pool Mean & 1.002 & 51.3 & 0.998 & 50.7 & 0.420 & 93.8 \\
+\quad Pool Median & 1.015 & 48.2 & 1.011 & 46.9 & 0.426 & 93.3 \\
+\quad Pool IC Weights & 0.997 & 60.2 & 0.993 & 52.7 & 0.418 & 92.7 \\
+\midrule
+\multicolumn{7}{l}{\textit{Pools from validation MSE}} \\
+\quad Pool Mean & 0.992 & 55.7 & 0.988 & 53.8 & 0.416 & 94.7 \\
+\quad Pool Median & 1.043 & 47.2 & 1.039 & 46.8 & 0.437 & 93.3 \\
+\quad Pool IC Weights & 0.992 & \textbf{61.3} & 0.988 & 53.2 & 0.416 & 93.3 \\
+\quad Pool Val Weights & \textbf{0.981} & 57.4 & \textbf{0.977} & \textbf{57.7} & \textbf{0.411} & 94.7 \\
+\midrule
+\multicolumn{7}{c}{Across families} \\ \midrule
+\multicolumn{7}{l}{\textit{Unpooled}} \\
+\quad IC Selection & -- & -- & 1.025 & 46.6 & 0.521 & 88.5 \\
+\quad IC Weights & 0.997 & 61.8 & 1.022 & 49.2 & 0.519 & 88.5 \\
+\quad Val Selection & 0.975 & 53.4 & -- & -- & 0.508 & 87.7 \\
+\quad Val Weights & 0.948 & 55.7 & 0.972 & 49.9 & 0.493 & \textbf{95.0} \\
+\quad Mean & 1.921 & 11.5 & 1.969 & 12.3 & -- & -- \\
+\quad Median & 1.192 & 32.2 & 1.222 & 27.5 & 0.621 & 90.8 \\
+\midrule
+\multicolumn{7}{l}{\textit{Pools from pAICc / qpAICc}} \\
+\quad Pool Mean & 1.050 & 47.1 & 1.076 & 42.9 & 0.547 & 86.3 \\
+\quad Pool Median & 0.996 & 55.5 & 1.021 & 47.3 & 0.518 & 89.1 \\
+\quad Pool IC Weights & 0.999 & 56.9 & 1.024 & 48.3 & 0.520 & 89.1 \\
+\midrule
+\multicolumn{7}{l}{\textit{Pools from validation MSE}} \\
+\quad Pool Mean & 0.931 & 61.3 & 0.954 & 55.7 & 0.485 & 92.7 \\
+\quad Pool Median & 0.979 & 58.1 & 1.003 & 52.4 & 0.510 & 91.3 \\
+\quad Pool IC Weights & 0.987 & \textbf{62.6} & 1.012 & 50.6 & 0.514 & 89.1 \\
+\quad Pool Val Weights & \textbf{0.914} & 62.5 & \textbf{0.937} & \textbf{56.0} & \textbf{0.476} & 93.0 \\
+\bottomrule\end{tabular}\end{table}
