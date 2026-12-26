@@ -1,0 +1,83 @@
+==== eurostat-ic-hac: 357 of 357 series, h=12, pools: pAICc/qpAICc ====
+Failed fits (model: count): none
+--- ETS / RMSSE (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.286 0.463 0.592 0.697 3.744   1.000      0.000     
+IC Weights      0.286 0.459 0.589 0.686 3.888   0.998      0.457     
+Mean            0.436 0.607 0.665 0.831 5.473   1.311      0.258     
+Median          0.284 0.499 0.607 0.830 4.398   1.042      0.395     
+Pool Mean       0.285 0.431 0.533 0.637 3.200   0.941      0.597     
+Pool Median     0.279 0.439 0.557 0.671 3.367   0.950      0.557     
+Pool IC Weights 0.286 0.459 0.589 0.686 3.930   0.998      0.457     
+--- ETS / SAME (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.154 0.336 0.454 0.579 4.139   1.000      0.000     
+IC Weights      0.155 0.329 0.452 0.576 4.368   1.007      0.431     
+Mean            0.097 0.219 0.330 0.454 3.479   0.704      0.605     
+Median          0.112 0.219 0.329 0.470 3.423   0.709      0.625     
+Pool Mean       0.148 0.343 0.425 0.538 3.999   0.987      0.552     
+Pool Median     0.144 0.326 0.432 0.574 4.165   0.926      0.471     
+Pool IC Weights 0.155 0.329 0.452 0.576 4.427   1.008      0.431     
+Nemenyi RMSSE mean ranks: Pool Mean=3.20; Pool Median=3.37; IC Selection=3.74; IC Weights=3.89; Pool IC Weights=3.93; Median=4.40; Mean=5.47
+Not significantly different from best: Pool Mean, Pool Median
+Alpha sensitivity (ETS): mean pool size 0.01=4.8; 0.05=4.4; 0.1=4.2; 0.25=3.8
+                0.01  0.05  0.1   0.25 
+Pool Mean       0.522 0.533 0.542 0.556
+Pool Median     0.545 0.557 0.572 0.592
+Pool IC Weights 0.589 0.589 0.589 0.589
+--- ARIMA / RMSSE (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.206 0.350 0.420 0.555 3.331   1.000      0.000     
+IC Weights      0.206 0.349 0.419 0.554 2.985   0.996      0.602     
+Mean            0.578 0.763 0.880 1.027 6.328   2.384      0.078     
+Median          0.540 0.662 0.743 0.855 5.896   2.078      0.084     
+Pool Mean       0.217 0.361 0.424 0.569 3.077   1.009      0.501     
+Pool Median     0.221 0.373 0.430 0.576 3.391   1.030      0.448     
+Pool IC Weights 0.206 0.349 0.419 0.554 2.993   0.996      0.602     
+--- ARIMA / SAME (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.083 0.222 0.321 0.440 3.978   1.000      0.000     
+IC Weights      0.083 0.223 0.319 0.439 3.671   1.029      0.594     
+Mean            0.117 0.271 0.435 0.541 4.319   1.231      0.426     
+Median          0.111 0.250 0.351 0.457 4.227   1.196      0.429     
+Pool Mean       0.103 0.227 0.328 0.456 3.957   1.095      0.471     
+Pool Median     0.109 0.246 0.338 0.476 4.195   1.163      0.454     
+Pool IC Weights 0.083 0.222 0.319 0.439 3.654   1.027      0.591     
+Nemenyi RMSSE mean ranks: IC Weights=2.98; Pool IC Weights=2.99; Pool Mean=3.08; IC Selection=3.33; Pool Median=3.39; Median=5.90; Mean=6.33
+Not significantly different from best: IC Weights, Pool IC Weights, Pool Mean, IC Selection, Pool Median
+Alpha sensitivity (ARIMA): mean pool size 0.01=5.3; 0.05=4.8; 0.1=4.5; 0.25=4.1
+                0.01  0.05  0.1   0.25 
+Pool Mean       0.426 0.424 0.424 0.423
+Pool Median     0.432 0.430 0.430 0.427
+Pool IC Weights 0.419 0.419 0.419 0.419
+--- Cross / RMSSE (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.225 0.348 0.420 0.531 3.639   1.000      0.000     
+IC Weights      0.225 0.343 0.418 0.538 3.207   0.997      0.541     
+Mean            0.460 0.639 0.710 0.878 6.317   1.921      0.115     
+Median          0.244 0.421 0.499 0.657 4.468   1.192      0.322     
+Pool Mean       0.235 0.366 0.429 0.525 3.613   1.047      0.479     
+Pool Median     0.216 0.360 0.422 0.544 3.367   1.011      0.521     
+Pool IC Weights 0.228 0.346 0.419 0.538 3.389   0.999      0.507     
+--- Cross / SAME (alpha=0.05)
+                25%   50%   mean  Q3    avgRank relGeoMean winVsICSel
+IC Selection    0.075 0.200 0.310 0.417 4.104   1.000      0.000     
+IC Weights      0.075 0.202 0.309 0.429 3.728   0.999      0.538     
+Mean            0.097 0.227 0.339 0.441 4.252   1.135      0.451     
+Median          0.096 0.212 0.297 0.412 3.714   1.079      0.521     
+Pool Mean       0.100 0.241 0.337 0.473 4.266   1.108      0.459     
+Pool Median     0.093 0.215 0.312 0.473 4.042   1.052      0.490     
+Pool IC Weights 0.076 0.202 0.310 0.430 3.894   1.021      0.493     
+Nemenyi RMSSE mean ranks: IC Weights=3.21; Pool Median=3.37; Pool IC Weights=3.39; Pool Mean=3.61; IC Selection=3.64; Median=4.47; Mean=6.32
+Not significantly different from best: IC Weights, Pool Median, Pool IC Weights, Pool Mean, IC Selection
+Alpha sensitivity (Cross): mean pool size 0.01=14.4; 0.05=12.8; 0.1=12.1; 0.25=10.6
+                0.01  0.05  0.1   0.25 
+Pool Mean       0.432 0.429 0.430 0.432
+Pool Median     0.421 0.422 0.421 0.418
+Pool IC Weights 0.419 0.419 0.417 0.418
+Pool composition Cross (mean count; share of series with >=1): ETS 5.04 1.00; ARIMA 6.44 1.00; CES 0.64 0.63; Theta 0.71 0.71
+Long-run variance factor f of rank series (T_eff = T/f): quartiles by experiment
+     ETS ARIMA Cross
+25% 1.61  1.26  1.08
+50% 1.78  1.37  1.23
+75% 1.92  1.50  1.39

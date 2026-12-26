@@ -15,10 +15,7 @@ if(!file.exists("R/paths.R")){
 resultsFolders <- c(
     "simulation"                        = "07-simulation",
     "^hac-bandwidth-"                   = "03-dependence-corrections",
-    "^sk-|-sk\\.(Rdata|txt)$"           = "03-dependence-corrections",
-    "^alpha-|^full-pool-alpha"          = "04-significance-level",
-    "^pool-stats"                       = "05-pool-statistics",
-    "^theoryCheck|^theory-check"        = "02-theory-check",
+    "^pool-sensitivity-"                = "09-tables-figures",
     "^(results|metrics|summary)-"       = "01-accuracy"
 )
 
