@@ -3,7 +3,7 @@
 Ivan Svetunkov (Lancaster University) and Nikolaos Kourentzes.
 *International Journal of Production Research* (manuscript IJPR-2926).
 
-Repository: `<GITHUB-URL>`
+Repository: <https://github.com/config-i1/pAIC-pooling-paper>
 
 This repository holds the data and code needed to reproduce every table and every empirical figure
 of the paper (Sections 5 and 6) and of its Supplementary Material. The pooling method forms a pool of
