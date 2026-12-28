@@ -1,4 +1,4 @@
-#### experiments/09-tables-figures/01-tables-figures.R -- accuracy tables (Tables 2 and 5) ####
+#### experiments/09-tables-figures/01-tables-figures.R -- accuracy tables (Tables 3-5, B.7, S6, S7) ####
 # RMSSE and SAME panels with the unpooled methods, the pAICc/qpAICc pools and the validation pools
 # side by side for ETS, ARIMA and across families. Statistics: Mean, Median and two mean ranks.
 # Each pooling experiment is ranked as its own comparison set, as in the paper:

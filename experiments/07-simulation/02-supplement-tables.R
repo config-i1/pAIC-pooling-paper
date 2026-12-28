@@ -59,9 +59,7 @@ for(nl in nullLabels){
     }
 }
 writeTable(tablePath("supplement-size.tex"),
-           paste0("Empirical size of the pooling test: percentage of 2000 replications in which at least one ",
-                  "of $p$ equally good models is excluded from the pool, nominal level 5\\%. Columns: number ",
-                  "of observations $T$."),
+           "Empirical size of the pooling test at the nominal 5\\% level, with $p$ equally good models and serially dependent scores. Columns: number of observations $T$.",
            "tab:S-size", "llrrrrrrrrr",
            c(" & & \\multicolumn{3}{c}{Standard test} & \\multicolumn{3}{c}{Newey--West} & \\multicolumn{3}{c}{AR $\\times$ seasonal AR} \\\\",
              "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\\cmidrule(lr){9-11}",
@@ -97,11 +95,7 @@ for(i in seq_len(nrow(pt))){
               ruleBetween(pt, i))
 }
 writeTable(tablePath("supplement-pools.tex"),
-           paste0("Pools formed by the standard test at the 5\\% level: average pool size, percentage of series ",
-                  "in which the generating model and the expected-loss oracle are in the pool, percentage of ",
-                  "irrelevant models included, of relevant models excluded, and of the added unsuitable models ",
-                  "included, and the Jaccard index between the pools of two independent series from the same ",
-                  "process. 1000 replications per row."),
+           "Pool size, retention of the generating model and the expected-loss oracle, false inclusion and exclusion, and stability of the pools formed by the standard test at the 5\\% level, 1000 replications per row. The measures are defined in Section~\\ref{sec:S-dgp}.",
            "tab:S-pools", "lrrrrrrrrrr",
            paste0("Process & $T$ & Added & $p$ & Pool size & Generating \\% & Oracle \\% & False incl. \\% & ",
                   "False excl. \\% & Unsuitable \\% & Jaccard \\\\"),
@@ -122,9 +116,7 @@ for(i in seq_len(nrow(pt))){
     body <- c(body, paste0(rowLabel(pt, i), " & ", paste(cellText, collapse=" & "), " \\\\"), ruleBetween(pt, i))
 }
 writeTable(tablePath("supplement-accuracy.tex"),
-           paste0("Geometric mean of RMSSE relative to IC Selection, with 95\\% confidence interval, pools formed ",
-                  "by the standard test. Values below one favour the method; the best value in each row is in ",
-                  "bold. Pool IC Weights coincides with IC Weights to three decimals in every row and is omitted."),
+           "Geometric mean of RMSSE relative to IC Selection on the simulated series, with 95\\% confidence intervals.",
            "tab:S-accuracy", "lrrrrrrr",
            paste0("Process & $T$ & Added & ", paste(accMethods, collapse=" & "), " \\\\"),
            body, size="\\scriptsize", resize=TRUE)
@@ -142,14 +134,12 @@ for(i in seq_len(nrow(pt))){
     body <- c(body, paste0(rowLabel(pt, i), " & ", paste(cellText, collapse=" & "), " \\\\"), ruleBetween(pt, i))
 }
 writeTable(tablePath("supplement-regret.tex"),
-           paste0("Mean regret: RMSSE of the method minus that of the best feasible subset, the most accurate ",
-                  "mean of the $k$ models with the lowest AICc, $k=1,\\ldots,p$, chosen on the hold-out. ",
-                  "Lowest value in each row in bold."),
+           "Mean regret on the simulated series: RMSSE of the method minus that of the best feasible subset, chosen on the hold-out.",
            "tab:S-regret", "lrrrrrrrr",
            paste0("Process & $T$ & Added & ", paste(regMethods, collapse=" & "), " \\\\"),
            body)
 
-# Theory check (equal weights), as Table 5 of the paper
+# Theory check (equal weights): Condition (16) of the paper
 ps <- perSeries[perSeries$correction==mainCorrection & is.finite(perSeries$DIn) & is.finite(perSeries$DOut),]
 theory <- do.call(rbind, lapply(seq_len(nrow(pt)), function(i){
     x <- ps[ps$scenario==pt$scenario[i] & ps$obs==pt$obs[i] & ps$extra==pt$extra[i],]
@@ -169,12 +159,7 @@ for(i in seq_len(nrow(theory))){
                            fmt(s$spearman, 2), " \\\\"), ruleBetween(pt, i))
 }
 writeTable(tablePath("supplement-theory.tex"),
-           paste0("Condition~(4) of the paper on the simulated series, equal-weights operator, pools formed by ",
-                  "the standard test: in-sample medians of $\\Omega$, $r$ and $\\rho$; percentage of series in ",
-                  "which Pool Mean is more accurate than Mean on the hold-out and in expected loss, and in which ",
-                  "the in-sample condition predicts it; number of hold-out losses and of those predicted; ",
-                  "$\\kappa$ of the predicted and the realised signs; AUC of the in-sample difference for wins ",
-                  "against losses; rank correlation of the in-sample and hold-out differences."),
+           "Condition~(16) of the paper on the simulated series: how well the in-sample condition anticipates the hold-out gains of Pool Mean over Mean.",
            "tab:S-theory", "lrrrrrrrrrrrrr",
            paste0("Process & $T$ & Added & $\\Omega$ & $r$ & $\\rho$ & Wins \\% & Expected \\% & Predicted \\% & ",
                   "Losses & Predicted & $\\kappa$ & AUC & Spearman \\\\"),

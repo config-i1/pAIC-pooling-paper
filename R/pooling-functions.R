@@ -66,7 +66,7 @@ nparam.thetaModel <- function(object, ...){
 }
 
 #### Candidate models ####
-# 15 ETS models (Table 1 of the paper lists the ARIMA specifications below)
+# 15 ETS models (Table 2 of the paper lists the ARIMA specifications below)
 etsPool <- c("ANN", "AAN", "AAdN", "ANA", "AAA", "AAdA",
              "MNN", "MAN", "MAdN", "MNA", "MAA", "MAdA",
              "MNM", "MAM", "MAdM")

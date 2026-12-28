@@ -11,7 +11,7 @@ the candidate models that a Nemenyi/MCB test cannot tell apart from the best one
 pooled forecasts. Two inputs of the test are compared: the per-observation pAICc (qpAICc across model
 families), and the mean squared error of rolling-origin validation forecasts (origins as blocks).
 
-TODO: choose a licence and add a `LICENSE` file.
+Licence: [CC BY 4.0](LICENSE).
 
 ## Layout
 
@@ -39,25 +39,27 @@ path goes through `R/paths.R`, which also creates missing output folders.
 
 ## Requirements
 
-| Package | Notes |
-|---|---|
-| greybox | **required** >= 2.0.10 (checked at start-up): `rmcb(correction="hac")`, `pAICc`. From GitHub `config-i1/greybox` |
-| smooth | `adam()`, `msarima()`, `ces()`. From GitHub `config-i1/smooth` |
-| tsutils | `theta()` |
-| nloptr | optimiser used by smooth |
-| Tcomp | tourism competition data (depends on Mcomp) |
-| Mcomp | M3 competition data |
-| data.table, zoo | data preparation |
-| foreach | |
-| doMC / doParallel | parallel backend: doMC (fork-based) on Linux/macOS, doParallel on Windows |
-| RColorBrewer | figure colours |
+R (>= 4.5) and the following CRAN packages:
+
+| Package | Version | Notes |
+|---|---|---|
+| greybox | 2.0.12 | **required** >= 2.0.10 (checked at start-up): `rmcb(correction="hac")`, `pAICc` |
+| smooth | 4.5.2 | `adam()`, `msarima()`, `ces()` |
+| tsutils | 0.9.5 | `theta()` |
+| nloptr | 2.2.1 | optimiser used by smooth |
+| Tcomp | 1.0.1 | tourism competition data (depends on Mcomp) |
+| Mcomp | 2.8 | M3 competition data |
+| data.table, zoo | 1.18.6.1, 1.9-1 | data preparation |
+| foreach | 1.5.2 | |
+| doMC / doParallel | 1.3.8 / 1.0.17 | parallel backend: doMC (fork-based) on Linux/macOS, doParallel on Windows |
+| RColorBrewer | 1.1-3 | figure colours |
 
 ```r
-install.packages(c("tsutils", "Tcomp", "Mcomp", "data.table", "zoo", "foreach", "doMC", "doParallel",
-                   "RColorBrewer", "remotes"))
-remotes::install_github("config-i1/greybox")
-remotes::install_github("config-i1/smooth")
+install.packages(c("greybox", "smooth", "tsutils", "Tcomp", "Mcomp", "data.table", "zoo", "foreach",
+                   "doMC", "doParallel", "RColorBrewer"))
 ```
+
+The pooling test and the models are also available in Python: `greybox` 1.0.12 and `smooth` 1.3.0 on PyPI.
 
 Other versions of smooth/greybox may change the estimates slightly.
 
@@ -102,17 +104,21 @@ is why they take much longer than the pAICc/qpAICc pools.
 
 | Paper | Label | Output file | Script |
 |---|---|---|---|
-| Accuracy tables (RMSSE and SAME; Eurostat, tourism, M3, all series) | `tab:validationCombined-<d>` | `results/tables/validation-combined-{eurostat,tourism,m3,all}.tex` | `experiments/09-tables-figures/01-tables-figures.R` |
-| Robustness (pre-COVID window; HAC-corrected test) | `tab:validationCombined-<d>` | `results/tables/validation-combined-{eurostatPreCOVID,eurostat-hac}.tex` | `experiments/09-tables-figures/01-tables-figures.R` |
-| Sensitivity to the level of the Nemenyi test | - | `results/figures/validation-sens-eurostat-{ic,validation}.pdf` | `experiments/09-tables-figures/02-pool-sensitivity.R` |
-| Capacity planning table and its standard errors | `tab:capacity-combined`, `tab:capacity-combined-se` | `results/tables/validation-capacity-combined{,-se}.tex` | `experiments/06-capacity-planning/capacity-planning.R` |
-| Capacity planning figure | - | `results/figures/validation-capacity-combined.pdf` | `experiments/06-capacity-planning/capacity-planning.R` |
-| Supplementary: relative RMSSE and win rates | `tab:validationRelative-<d>` | `results/tables/validation-relative-{eurostat,tourism,m3,all}.tex` | `experiments/09-tables-figures/03-relative-tables.R` |
+| Table 3: accuracy, Eurostat | `tab:validationCombined-eurostat` | `results/tables/validation-combined-eurostat.tex` | `experiments/09-tables-figures/01-tables-figures.R` |
+| Table 4: accuracy, Eurostat pre-COVID | `tab:validationCombined-eurostatPreCOVID` | `results/tables/validation-combined-eurostatPreCOVID.tex` | `experiments/09-tables-figures/01-tables-figures.R` |
+| Table 5: accuracy, all series | `tab:validationCombined-all` | `results/tables/validation-combined-all.tex` | `experiments/09-tables-figures/01-tables-figures.R` |
+| Table B.7: accuracy, Eurostat, HAC-corrected test | `tab:validationCombined-eurostat-hac` | `results/tables/validation-combined-eurostat-hac.tex` | `experiments/09-tables-figures/01-tables-figures.R` |
+| Figures 4 and 5: sensitivity to the level of the Nemenyi test | `fig:validationSensIC`, `fig:validationSensVal` | `results/figures/validation-sens-eurostat-{ic,validation}.pdf` | `experiments/09-tables-figures/02-pool-sensitivity.R` |
+| Table 6: capacity planning | `tab:capacity` | `results/tables/validation-capacity-combined.tex` | `experiments/06-capacity-planning/capacity-planning.R` |
+| Figure 6: capacity planning | `fig:CompetitionCapacity` | `results/figures/validation-capacity-combined.pdf` | `experiments/06-capacity-planning/capacity-planning.R` |
 | Supplementary Table S1: size of the pooling test | `tab:S-size` | `results/tables/supplement-size.tex` | `experiments/07-simulation/02-supplement-tables.R` (from `experiments/03-dependence-corrections/03-hac-bandwidth.R size`) |
-| Supplementary Tables S2-S5: pools, accuracy, regret, Equation (16) with known DGPs | `tab:S-pools`, `tab:S-accuracy`, `tab:S-regret`, `tab:S-theory` | `results/tables/supplement-{pools,accuracy,regret,theory}.tex` | `experiments/07-simulation/02-supplement-tables.R` (from `experiments/07-simulation/01-simulation.R`) |
+| Supplementary Tables S2-S5: pools, accuracy, regret, Condition (16) with known DGPs | `tab:S-pools`, `tab:S-accuracy`, `tab:S-regret`, `tab:S-theory` | `results/tables/supplement-{pools,accuracy,regret,theory}.tex` | `experiments/07-simulation/02-supplement-tables.R` (from `experiments/07-simulation/01-simulation.R`) |
+| Supplementary Tables S6-S7: accuracy, tourism and M3 | `tab:validationCombined-tourism`, `tab:validationCombined-m3` | `results/tables/validation-combined-{tourism,m3}.tex` | `experiments/09-tables-figures/01-tables-figures.R` |
+| Supplementary Tables S8-S11: relative RMSSE and win rates | `tab:validationRelative-{eurostat,tourism,m3,all}` | `results/tables/validation-relative-{eurostat,tourism,m3,all}.tex` | `experiments/09-tables-figures/03-relative-tables.R` |
+| Supplementary Table S12: standard errors of Table 6 | `tab:capacity-se` | `results/tables/validation-capacity-combined-se.tex` | `experiments/06-capacity-planning/capacity-planning.R` |
 | Numbers quoted in the text | - | `results/01-accuracy/summary-*.txt`, console output of the scripts | `experiments/01-accuracy/02-metrics.R` |
 
-Figures 1-3 are illustrations of Sections 2-3; no script for them is included. Some captions were
+Figures 1-3 are illustrations of Sections 3-4, and Tables 1-2 describe the data and the ARIMA models; no script for them is included. Some captions were
 edited by hand after generation; the numbers are those written by the scripts.
 
 ## Data

@@ -147,7 +147,7 @@ cap <- paste0("Capacity planning across model families (Eurostat, alpha = 0.05):
               "Mean over ", dim(caps$validation)[1], " series. Best per column in bold: closest to the target for the service level, lowest for the costs.")
 # LaTeX
 L <- c("\\begin{table}[!htbp]\\footnotesize", "\\centering", paste0("\\caption{", cap, "}"),
-       paste0("\\label{tab:capacity-combined", tag, "}"), "\\begin{tabular}{lccccccccc}", "\\toprule",
+       paste0("\\label{tab:capacity", tag, "}"), "\\begin{tabular}{lccccccccc}", "\\toprule",
        " & \\multicolumn{3}{c}{Achieved service level} & \\multicolumn{3}{c}{Scaled lost sales} & \\multicolumn{3}{c}{Scaled unsold places} \\\\",
        "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}",
        paste0("Target & ", paste(rep(fmt(serviceLevels,2),3), collapse=" & "), " \\\\"))
@@ -244,11 +244,11 @@ seOf <- function(cp) apply(cp, c(2,3,4), sd) / sqrt(dim(cp)[1])
 sV <- seOf(caps$validation); sI <- seOf(caps$ic)
 txt <- fmt(rbind(flat(sV, unp), flat(sI, poolI), flat(sV, poolV)))
 best <- matrix(FALSE, nrow(txt), ncol(txt))
-cap <- paste0("Standard errors of the capacity planning results of Table~\\ref{tab:capacity-combined", tag,
+cap <- paste0("Standard errors of the capacity planning results of Table~\\ref{tab:capacity", tag,
               "} (Eurostat, $\\alpha = 0.05$): standard deviation over the ", dim(caps$validation)[1],
               " series divided by the square root of the number of series.")
 L <- c("\\begin{table}[!htbp]\\footnotesize", "\\centering", paste0("\\caption{", cap, "}"),
-       paste0("\\label{tab:capacity-combined-se", tag, "}"), "\\begin{tabular}{lccccccccc}", "\\toprule",
+       paste0("\\label{tab:capacity-se", tag, "}"), "\\begin{tabular}{lccccccccc}", "\\toprule",
        " & \\multicolumn{3}{c}{Achieved service level} & \\multicolumn{3}{c}{Scaled lost sales} & \\multicolumn{3}{c}{Scaled unsold places} \\\\",
        "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}",
        paste0("Target & ", paste(rep(fmt(serviceLevels,2),3), collapse=" & "), " \\\\"))

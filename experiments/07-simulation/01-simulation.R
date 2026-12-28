@@ -24,7 +24,7 @@
 #            Rscript experiments/07-simulation/01-simulation.R [size] [fit] [analyse]   (from the repository root;
 #            all three steps if none are given)
 #          SIM_REPS_A (default 2000) and SIM_REPS_B (default 1000) set the numbers of replications.
-#          Runtime with 30 workers: about 25 min (size 6 min, fits 13 min, analysis 4 min).
+#          Runtime with 30 workers: about 14 min.
 source("R/paths.R")
 stopifnot(Sys.getenv("OPENBLAS_NUM_THREADS")=="1")
 # Pools from pAICc / qpAICc and the seven methods of the paper (no validation fits)

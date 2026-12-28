@@ -9,7 +9,7 @@
 # Usage:   OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 #            NCORES=30 VAL_ORIGINS=25 Rscript experiments/01-accuracy/01-fit-models.R [dataset ...]
 #          Datasets: eurostat (default), eurostatPreCOVID, tourism, m3. POOL_CORRECTION: "none"
-#          (default, plain Nemenyi test as in Table 2) or "hac". POOL_METHOD: "validation" (default)
+#          (default, plain Nemenyi test as in Table 3) or "hac". POOL_METHOD: "validation" (default)
 #          or "ic" (pAICc / qpAICc pools as in the paper; output suffix -ic, no validation fits).
 #          The validation design is set per dataset in buildDatasets(); VAL_ORIGINS / VAL_HORIZON
 #          override it.
@@ -43,7 +43,7 @@ correction <- Sys.getenv("POOL_CORRECTION", "none")
 suffix <- paste0(ifelse(poolMethod=="ic", "-ic", ""), ifelse(correction=="none", "", paste0("-", correction)))
 runDatasets <- commandArgs(trailingOnly=TRUE)
 if(length(runDatasets)==0){
-    # Default: eurostat (Table 2); name eurostatPreCOVID, tourism or m3 on the command line.
+    # Default: eurostat (Table 3); name eurostatPreCOVID, tourism or m3 on the command line.
     runDatasets <- "eurostat"  # names(datasets)
 }
 for(d in runDatasets){
